@@ -105,9 +105,9 @@ function Leadership() {
     const isOpen = openPerson === key;
     return <article className={`org-person org-interactive-person ${level ? `org-${level}` : ''} ${isOpen ? 'org-person-open' : ''}`} key={key}>
       <button className="org-person-toggle" type="button" aria-expanded={isOpen} onClick={() => togglePerson(key)}>
-        <span className="org-index">0{index}</span><small>{role}</small><h3>{name}</h3><span className="org-person-hint">{isOpen ? 'Tutup detail' : 'Lihat detail'}</span>
+        <span className="org-index">0{index}</span><span className="org-person-role">{role}</span><span className="org-person-hint">{isOpen ? 'Tutup detail' : 'Lihat detail'}</span>
       </button>
-      {isOpen && <div className="org-person-details"><span className="org-detail-label">JABATAN</span><strong>{role}</strong></div>}
+      {isOpen && <div className="org-person-details"><span className="org-detail-label">NAMA PENGURUS</span><strong>{name}</strong></div>}
     </article>;
   };
   return <section className="leadership section-pad" id="kepengurusan">
