@@ -167,6 +167,45 @@ function Footer() {
 }
 function App() {
   useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const targets = [
+      ['.hero-copy', 12],
+      ['.hero-art', 34],
+      ['.about-stamp', 18],
+      ['.logo-stage', 22],
+      ['.motion-card:nth-child(1)', 12],
+      ['.motion-card:nth-child(2)', 18]
+    ];
+    let frame = 0;
+    const updateParallax = () => {
+      if (reduceMotion.matches) return;
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const mobile = window.innerWidth <= 720;
+        targets.forEach(([selector, strength]) => {
+          const element = document.querySelector(selector);
+          if (!element) return;
+          const rect = element.getBoundingClientRect();
+          const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          const scale = mobile ? 0.28 : 1;
+          const y = Math.max(-1, Math.min(1, offset)) * -strength * scale;
+          element.style.setProperty('--parallax-y', y.toFixed(2) + 'px');
+        });
+      });
+    };
+    updateParallax();
+    window.addEventListener('scroll', updateParallax, { passive: true });
+    window.addEventListener('resize', updateParallax);
+    reduceMotion.addEventListener?.('change', updateParallax);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateParallax);
+      window.removeEventListener('resize', updateParallax);
+      reduceMotion.removeEventListener?.('change', updateParallax);
+      targets.forEach(([selector]) => document.querySelector(selector)?.style.removeProperty('--parallax-y'));
+    };
+  }, []);
+  useEffect(() => {
     const targets = document.querySelectorAll('.section-intro, .about-stamp, .about-details article, .meaning-item, .motion-card, .principle-grid article, .goals > div, .org-person, .org-department');
     if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver((entries) => {
