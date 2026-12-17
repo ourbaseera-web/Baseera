@@ -16,7 +16,7 @@ function Wordmark({ light = false }) {
   return <a className={`wordmark ${light ? 'wordmark-light' : ''}`} href="#beranda" aria-label="Baseera, kembali ke beranda"><Mark size={42}/><span>aseera</span></a>;
 }
 
-const nav = [['Tentang', '#tentang'], ['Filosofi Logo', '#filosofi'], ['Arah Gerak', '#arah-gerak'], ['Kepengurusan', '#kepengurusan'], ['Kontak', '#kontak']];
+const nav = [['Beranda', '#beranda'], ['Tentang', '#tentang'], ['Filosofi Logo', '#filosofi'], ['Arah Gerak', '#arah-gerak'], ['Kepengurusan', '#kepengurusan'], ['Kontak', '#kontak']];
 
 function Navbar() {
   const [open, setOpen] = useState(false);
@@ -28,23 +28,48 @@ function Navbar() {
       setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
       document.body.classList.toggle('has-scrolled', window.scrollY > 420);
       let current = '#beranda';
-      ['#tentang','#filosofi','#arah-gerak','#kepengurusan','#kontak'].forEach((href) => {
+      nav.forEach(([, href]) => {
         const section = document.querySelector(href);
         if (section && section.getBoundingClientRect().top <= 150) current = href;
       });
       setActive(current);
     };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      window.removeEventListener('keydown', closeOnEscape);
+    };
   }, []);
-  return <header className="navbar"><div className="site-progress" aria-hidden="true"><span style={{width: progress + '%'}}/></div><div className="nav-inner"><Wordmark/>
-    <button className="menu-toggle" aria-label="Buka navigasi" aria-expanded={open} onClick={() => setOpen(!open)}><span/><span/></button>
-    <nav className={open ? 'nav-links nav-open' : 'nav-links'}>{nav.map(([label, href]) => <a key={href} href={href} className={active===href?'nav-active':''} aria-current={active===href?'location':undefined} onClick={() => setOpen(false)}>{label}</a>)}
-      <a className="button button-coral nav-cta" href="#kolaborasi" onClick={() => setOpen(false)}>Mari Terhubung <span>↗</span></a>
-    </nav>
-  </div></header>;
+  const closeMenu = () => setOpen(false);
+  return <header className="navbar">
+    <div className="site-progress" aria-hidden="true"><span style={{width: progress + '%'}}/></div>
+    <div className="nav-inner">
+      <Wordmark/>
+      <nav className={open ? 'nav-links nav-open' : 'nav-links'} aria-label="Navigasi utama">
+        <div className="nav-pill-track">
+          {nav.map(([label, href], index) => <a
+            key={href}
+            href={href}
+            className={active === href ? 'nav-pill nav-active' : 'nav-pill'}
+            aria-current={active === href ? 'location' : undefined}
+            onClick={closeMenu}
+            style={{'--nav-index': index}}
+          >{label}</a>)}
+        </div>
+        <a className="button button-coral nav-cta" href="#kolaborasi" onClick={closeMenu}>Mari Terhubung <span>↗</span></a>
+      </nav>
+      <button className={open ? 'menu-toggle menu-toggle-open' : 'menu-toggle'} type="button" aria-label={open ? 'Tutup navigasi' : 'Buka navigasi'} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span/><span/>
+      </button>
+    </div>
+  </header>;
 }
 
 const tiles = [
