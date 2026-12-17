@@ -316,7 +316,7 @@ body { color: var(--midnight); background: var(--barley); }
 .org-department-label { display:flex; align-items:center; gap:15px; margin:46px 0 22px; }
 .org-department-label .detail-label { white-space:nowrap; color:var(--coral); }
 .org-line { height:1px; background:rgba(15,60,101,.35); flex:1; }
-.org-departments { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.org-departments { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
 .org-department { position:relative; min-height:175px; padding:22px 18px 17px; border:1px solid var(--midnight); background:var(--honey); display:flex; flex-direction:column; align-items:flex-start; }
 .org-department:nth-child(2),.org-department:nth-child(5) { background:var(--midnight); color:var(--barley); }
 .org-department:nth-child(2) .org-index,.org-department:nth-child(5) .org-index { color:var(--honey); }
@@ -338,7 +338,7 @@ body { color: var(--midnight); background: var(--barley); }
   .org-support-card .org-index { left:12px; }
   .org-department-label { margin-top:35px; gap:8px; }
   .org-department-label .detail-label { font-size:7px; letter-spacing:1px; }
-  .org-departments { grid-template-columns:1fr 1fr; gap:8px; }
+  .org-departments { grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
   .org-department { min-height:165px; padding:16px 12px 13px; }
   .org-department .org-index { margin-bottom:13px; }
   .org-department h3 { font-size:13px; }
