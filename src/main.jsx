@@ -90,11 +90,30 @@ const departments = [
   ['Event & Production','Tsaqif Ibrahimovic'],['Digital Systems','Haziq Jiratullah'],['Creative & Media','Muhammad Rafi Aulia'],['Public Relations','Muhammad Rafi Syahid'],['Logistics & Resources','Muhammad Hafiz Putra Susanto']
 ];
 function Leadership() {
-  return <section className="leadership section-pad" id="kepengurusan"><SectionIntro number="05" label="PEOPLE BEHIND BASEERA" title={<>Digerakkan oleh<br/><em>orang-orang bertumbuh.</em></>}><p>Kenali tim yang mengemban amanah dan menggerakkan perjalanan BASEERA.</p></SectionIntro>
-    <div className="team-block"><div className="team-heading"><span className="detail-label">EXECUTIVE BOARD</span><span>01 — 04</span></div><div className="executive-grid">
-      { [['President','Naufal Zahran Daffa'],['Vice President','Muhammad Aldran Adiwangsa Yayin'],['Secretary','Muflih Zidan Fahmi'],['Treasurer','Muhammad Dzaki Ali Syifaa']].map(([role,name],i)=><article className="person-card" key={role}><span>0{i+1}</span><small>{role}</small><h3>{name}</h3></article>)}
-    </div></div>
-    <div className="team-block"><div className="team-heading"><span className="detail-label">DEPARTMENT HEADS</span><span>02 — 05</span></div><div className="department-list">{departments.map(([dept,name],i)=><article key={dept}><span>0{i+1}</span><div><small>CHIEF OF {dept.toUpperCase()}</small><h3>{name}</h3></div><span className="department-arrow">↗</span></article>)}</div></div>
+  const executives = [
+    { role: 'President', name: 'Naufal Zahran Daffa', level: 'president' },
+    { role: 'Vice President', name: 'Muhammad Aldran Adiwangsa Yayin', level: 'vice' }
+  ];
+  const support = [
+    ['Secretary', 'Muflih Zidan Fahmi'],
+    ['Treasurer', 'Muhammad Dzaki Ali Syifaa']
+  ];
+  return <section className="leadership section-pad" id="kepengurusan">
+    <SectionIntro number="05" label="PEOPLE BEHIND BASEERA" title={<>Digerakkan oleh<br/><em>orang-orang bertumbuh.</em></>}><p>Kenali tim yang mengemban amanah dan menggerakkan perjalanan BASEERA.</p></SectionIntro>
+    <div className="org-chart">
+      <div className="org-chart-heading"><span className="detail-label">STRUKTUR KEPENGURUSAN</span><span className="org-chart-caption">BASEERA / ORGANIZATIONAL STRUCTURE</span></div>
+      <div className="org-top">
+        {executives.map((person,i)=><article className={`org-person org-${person.level}`} key={person.role}><span className="org-index">0{i+1}</span><small>{person.role}</small><h3>{person.name}</h3></article>)}
+      </div>
+      <div className="org-connector org-connector-down"><span/></div>
+      <div className="org-support">
+        {support.map(([role,name],i)=><article className="org-person org-support-card" key={role}><span className="org-index">0{i+3}</span><small>{role}</small><h3>{name}</h3></article>)}
+      </div>
+      <div className="org-department-label"><span className="org-line"/><span className="detail-label">KOORDINASI DEPARTEMEN</span><span className="org-line"/></div>
+      <div className="org-departments">
+        {departments.map(([dept,name],i)=><article className="org-department" key={dept}><span className="org-index">0{i+1}</span><span className="org-dept-name">{dept}</span><h3>{name}</h3><span className="org-dept-foot">DEPARTMENT HEAD</span></article>)}
+      </div>
+    </div>
   </section>;
 }
 function Collaboration() {
