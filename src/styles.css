@@ -492,3 +492,24 @@ body { color: var(--midnight); background: var(--barley); }
  .org-support-card .org-person-toggle .org-index { left:12px; }
  .org-department-toggle { min-height:125px; }
 }
+
+
+/* Match executive and support cards to the department disclosure pattern. */
+.org-person-toggle { min-height:146px; padding:21px 16px 17px; }
+.org-person-toggle .org-index { position:static; margin:0 0 20px; }
+.org-person-role { display:block; color:var(--coral); font-size:10px; line-height:1.55; letter-spacing:1px; text-transform:uppercase; font-weight:700; }
+.org-president .org-person-role { color:var(--honey); }
+.org-vice .org-person-role { color:var(--coral); }
+.org-person-hint { margin-top:auto; padding-top:13px; }
+.org-person-details { padding:15px 16px 19px; }
+.org-person-details strong { font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+@media (max-width:1000px) {
+ .org-person-toggle { min-height:140px; padding-left:12px; padding-right:12px; }
+}
+@media (max-width:720px) {
+ .org-person-toggle { min-height:125px; padding:17px 13px 14px; }
+ .org-person-toggle .org-index { margin-bottom:15px; }
+ .org-person-details { padding:13px; }
+ .org-support-card .org-person-toggle { padding-left:13px; }
+ .org-support-card .org-person-toggle .org-index { left:auto; }
+}
