@@ -26,6 +26,7 @@ function Navbar() {
     const update = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+      document.body.classList.toggle('has-scrolled', window.scrollY > 420);
       let current = '#beranda';
       ['#tentang','#filosofi','#arah-gerak','#kepengurusan','#kontak'].forEach((href) => {
         const section = document.querySelector(href);
