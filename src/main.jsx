@@ -90,7 +90,7 @@ const departments = [
   ['Event & Production','Tsaqif Ibrahimovic'],['Digital Systems','Haziq Jiratullah'],['Creative & Media','Muhammad Rafi Aulia'],['Public Relations','Muhammad Rafi Syahid'],['Logistics & Resources','Muhammad Hafiz Putra Susanto']
 ];
 function Leadership() {
-  const [openDepartment, setOpenDepartment] = useState(null);
+  const [openPerson, setOpenPerson] = useState(null);
   const executives = [
     { role: 'President', name: 'Naufal Zahran Daffa', level: 'president' },
     { role: 'Vice President', name: 'Muhammad Aldran Adiwangsa Yayin', level: 'vice' }
@@ -99,25 +99,40 @@ function Leadership() {
     ['Secretary', 'Muflih Zidan Fahmi'],
     ['Treasurer', 'Muhammad Dzaki Ali Syifaa']
   ];
+  const togglePerson = (key) => setOpenPerson(openPerson === key ? null : key);
+  const personCard = (role, name, index, level = '') => {
+    const key = role;
+    const isOpen = openPerson === key;
+    return <article className={`org-person org-interactive-person ${level ? `org-${level}` : ''} ${isOpen ? 'org-person-open' : ''}`} key={key}>
+      <button className="org-person-toggle" type="button" aria-expanded={isOpen} onClick={() => togglePerson(key)}>
+        <span className="org-index">0{index}</span><small>{role}</small><h3>{name}</h3><span className="org-person-hint">{isOpen ? 'Tutup detail' : 'Lihat detail'}</span>
+      </button>
+      {isOpen && <div className="org-person-details"><span className="org-detail-label">JABATAN</span><strong>{role}</strong></div>}
+    </article>;
+  };
   return <section className="leadership section-pad" id="kepengurusan">
     <SectionIntro number="05" label="PEOPLE BEHIND BASEERA" title={<>Digerakkan oleh<br/><em>orang-orang bertumbuh.</em></>}><p>Kenali tim yang mengemban amanah dan menggerakkan perjalanan BASEERA.</p></SectionIntro>
     <div className="org-chart">
       <div className="org-chart-heading"><span className="detail-label">STRUKTUR KEPENGURUSAN</span><span className="org-chart-caption">BASEERA / ORGANIZATIONAL STRUCTURE</span></div>
       <div className="org-top">
-        {executives.map((person,i)=><article className={`org-person org-${person.level}`} key={person.role}><span className="org-index">0{i+1}</span><small>{person.role}</small><h3>{person.name}</h3></article>)}
+        {executives.map((person,i)=>personCard(person.role,person.name,i+1,person.level))}
       </div>
       <div className="org-connector org-connector-down"><span/></div>
       <div className="org-support">
-        {support.map(([role,name],i)=><article className="org-person org-support-card" key={role}><span className="org-index">0{i+3}</span><small>{role}</small><h3>{name}</h3></article>)}
+        {support.map(([role,name],i)=>personCard(role,name,i+3))}
       </div>
       <div className="org-department-label"><span className="org-line"/><span className="detail-label">KOORDINASI DEPARTEMEN</span><span className="org-line"/></div>
       <div className="org-departments">
-        {departments.map(([dept,name],i)=><article className={`org-department ${openDepartment===dept?'org-department-open':''}`} key={dept}>
-          <button className="org-department-toggle" type="button" aria-expanded={openDepartment===dept} onClick={()=>setOpenDepartment(openDepartment===dept?null:dept)}>
-            <span className="org-index">0{i+1}</span><span className="org-dept-name">{dept}</span><span className="org-dept-action">{openDepartment===dept?'−':'+'}</span>
-          </button>
-          {openDepartment===dept&&<div className="org-department-details"><span className="org-detail-label">KETUA DEPARTEMEN</span><strong>{name}</strong></div>}
-        </article>)}
+        {departments.map(([dept,name],i)=>{
+          const key = `department-${dept}`;
+          const isOpen = openPerson === key;
+          return <article className={`org-department ${isOpen?'org-department-open':''}`} key={dept}>
+            <button className="org-department-toggle" type="button" aria-expanded={isOpen} onClick={()=>togglePerson(key)}>
+              <span className="org-index">0{i+1}</span><span className="org-dept-name">{dept}</span><span className="org-dept-hint">{isOpen?'Tutup detail':'Lihat detail'}</span>
+            </button>
+            {isOpen&&<div className="org-department-details"><span className="org-detail-label">KETUA DEPARTEMEN</span><strong>{name}</strong></div>}
+          </article>;
+        })}
       </div>
     </div>
   </section>;
