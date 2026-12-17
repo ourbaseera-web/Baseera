@@ -750,3 +750,145 @@ body { color: var(--midnight); background: var(--barley); }
   height:5px;
   background:var(--coral);
 }
+
+
+/* BASEERA Pill Navigation — capsule geometry, brand palette, no glass gradients. */
+.navbar {
+  height:82px;
+  background:var(--barley);
+  border-bottom:1px solid rgba(15,60,101,.13);
+  z-index:50;
+}
+.nav-inner { gap:24px; }
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,1.7vw,24px);
+}
+.nav-pill-track {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:5px;
+  border:1px solid rgba(15,60,101,.28);
+  border-radius:999px;
+  background:var(--barley);
+}
+.nav-pill {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:0 clamp(11px,1.35vw,19px);
+  border:1px solid transparent;
+  border-radius:999px;
+  color:var(--midnight);
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
+  transition:background .24s ease,color .24s ease,border-color .24s ease,transform .24s cubic-bezier(.2,.7,.2,1);
+}
+.nav-pill:hover {
+  color:var(--coral);
+  transform:translateY(-1px);
+}
+.nav-pill.nav-active {
+  color:var(--midnight);
+  background:var(--honey);
+  border-color:var(--midnight);
+}
+.nav-pill.nav-active:hover { color:var(--midnight); }
+.nav-cta {
+  min-height:46px;
+  padding:0 17px;
+  gap:13px;
+  white-space:nowrap;
+  border:1px solid var(--midnight);
+  border-radius:999px;
+}
+.menu-toggle { display:none; }
+.site-progress { z-index:2; }
+@media (max-width:1000px) and (min-width:721px) {
+  .nav-inner { padding:0 3%; gap:12px; }
+  .nav-links { gap:9px; }
+  .nav-pill-track { gap:2px; padding:4px; }
+  .nav-pill { min-height:35px; padding:0 9px; font-size:9px; }
+  .nav-cta { min-height:40px; padding:0 12px; font-size:10px; gap:7px; }
+  .wordmark { font-size:25px; }
+  .wordmark svg { width:36px; height:36px; }
+}
+@media (max-width:720px) {
+  .navbar { height:70px; }
+  .nav-inner { padding:0 22px; gap:12px; }
+  .wordmark { gap:0; }
+  .wordmark span { display:inline; font-size:25px; }
+  .wordmark svg { width:36px; height:36px; }
+  .menu-toggle {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:6px;
+    width:44px;
+    height:44px;
+    border:1px solid var(--midnight);
+    border-radius:50%;
+    background:var(--barley);
+    padding:12px;
+    cursor:pointer;
+  }
+  .menu-toggle span {
+    display:block;
+    width:100%;
+    height:2px;
+    background:var(--midnight);
+    transition:transform .22s ease;
+  }
+  .menu-toggle-open span:first-child { transform:translateY(4px) rotate(45deg); }
+  .menu-toggle-open span:last-child { transform:translateY(-4px) rotate(-45deg); }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:69px;
+    left:14px;
+    right:14px;
+    padding:14px;
+    background:var(--barley);
+    border:1px solid var(--midnight);
+    border-radius:22px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    animation:baseeraNavDrop .24s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav-links.nav-open { display:flex; }
+  .nav-pill-track {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    padding:0;
+    border:0;
+    background:transparent;
+  }
+  .nav-pill {
+    justify-content:flex-start;
+    min-height:43px;
+    padding:0 14px;
+    border:1px solid rgba(15,60,101,.2);
+    border-radius:14px;
+    font-size:11px;
+  }
+  .nav-pill.nav-active {
+    border-color:var(--midnight);
+    background:var(--honey);
+  }
+  .nav-cta { width:100%; min-height:45px; }
+}
+@keyframes baseeraNavDrop {
+  from { opacity:0; transform:translateY(-7px) scale(.985); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .nav-pill,.menu-toggle span { transition:none; }
+  .nav-links { animation:none; }
+}
