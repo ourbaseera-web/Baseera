@@ -27,3 +27,5 @@ npm run preview
 
 ## Konten yang perlu dikonfirmasi
 Nama program (Majelis Makna, Baca Berdaya, Ruang Sebar) dan deskripsi bidang gerak saat ini adalah placeholder editorial yang mudah diedit di `src/main.jsx`.
+
+Build production dijalankan melalui GitHub Actions pada setiap push ke branch `main`.
