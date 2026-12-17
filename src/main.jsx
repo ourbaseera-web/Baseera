@@ -106,7 +106,11 @@ function Direction() {
   </section></>;
 }
 const departments = [
-  ['Event & Production','Tsaqif Ibrahimovic'],['Digital Systems','Haziq Jiratullah'],['Creative & Media','Muhammad Rafi Aulia'],['Public Relations','Muhammad Rafi Syahid'],['Logistics & Resources','Muhammad Hafiz Putra Susanto']
+  { name:'Event & Production', chief:'Tsaqif Ibrahimovic', members:['Ravi Ramadhan Aviantara Pakaya','Shidqie Kamil Muhammad','Arkaan Muhammad Hafiizh Shabri','Maslamah Syafiq Basalamah'] },
+  { name:'Resources & Logistics', chief:'Muhammad Hafiz Putra Susanto', members:['Amirulhafizh Muhammad Fatih Darul','M. Khikam Muzadi'] },
+  { name:'Public Relations', chief:"Muhammad Rafi' Syahid Putra", members:['Naufal Fakhri Maulana','Abdullah Umair','Roshan Kalevi','Muhammad Kinza'] },
+  { name:'Creative & Media', chief:'Muhammad Rafi Aulia', members:['Muhammad Haikal','Hikam A’thoillah Al Hakim','Gigar Muhammad Razzan','Haikal Baihakki'] },
+  { name:'Digital System', chief:'Haziq Jiratullah', members:['Bhekti Nugroho S','Putra Pandega Halu'] }
 ];
 function Leadership() {
   const [openPerson, setOpenPerson] = useState(null);
@@ -142,14 +146,18 @@ function Leadership() {
       </div>
       <div className="org-department-label"><span className="org-line"/><span className="detail-label">KOORDINASI DEPARTEMEN</span><span className="org-line"/></div>
       <div className="org-departments">
-        {departments.map(([dept,name],i)=>{
-          const key = `department-${dept}`;
+        {departments.map((department,i)=>{
+          const key = `department-${department.name}`;
           const isOpen = openPerson === key;
-          return <article className={`org-department ${isOpen?'org-department-open':''}`} key={dept}>
+          return <article className={`org-department ${isOpen?'org-department-open':''}`} key={department.name}>
             <button className="org-department-toggle" type="button" aria-expanded={isOpen} onClick={()=>togglePerson(key)}>
-              <span className="org-index">0{i+1}</span><span className="org-dept-name">{dept}</span><span className="org-dept-hint">{isOpen?'Tutup detail':'Lihat detail'}</span>
+              <span className="org-index">0{i+1}</span><span className="org-dept-name">{department.name}</span><span className="org-dept-hint">{isOpen?'Tutup detail':'Lihat detail'}</span>
             </button>
-            {isOpen&&<div className="org-department-details"><span className="org-detail-label">KETUA DEPARTEMEN</span><strong>{name}</strong></div>}
+            {isOpen&&<div className="org-department-details">
+              <span className="org-detail-label">KETUA DEPARTEMEN</span><strong>{department.chief}</strong>
+              <span className="org-detail-label org-member-label">ANGGOTA DEPARTEMEN</span>
+              <ul className="org-member-list">{department.members.map(member=><li key={member}>{member}</li>)}</ul>
+            </div>}
           </article>;
         })}
       </div>
