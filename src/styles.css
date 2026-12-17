@@ -243,3 +243,53 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--coral); }
   .department-list article { grid-template-columns: 30px 1fr 20px; gap: 8px; }
   .department-list h3 { font-size: 15px; }
 }
+
+
+/* Brand identity refinement — visual styling only; all page copy and content remain unchanged. */
+:root {
+  --midnight: #0F3C65;
+  --barley: #FFF2CF;
+  --honey: #FFD84D;
+  --coral: #FF5B3E;
+}
+body { color: var(--midnight); background: var(--barley); }
+.navbar { background: var(--barley); border-bottom: 2px solid var(--midnight); }
+.button { border: 1px solid transparent; }
+.button-coral { background: var(--coral); color: var(--midnight); }
+.button-coral:hover { background: var(--honey); color: var(--midnight); border-color: var(--midnight); }
+.hero-copy { background: var(--midnight); }
+.hero h1 em { color: var(--honey); }
+.hero-art { background: var(--honey); }
+.tile { border: 1px solid rgba(15,60,101,.12); }
+.section-kicker span:last-child { color: var(--coral); }
+.about-stamp { background: var(--honey); border: 0; }
+.about-stamp .stamp-cross { color: var(--coral); }
+.about-quote { border-left-color: var(--coral); }
+.philosophy { background: var(--midnight); }
+.logo-stage { background: var(--barley); }
+.meaning-item { border-bottom-color: rgba(255,242,207,.42); }
+.meaning-active { padding-left: 14px; border-left: 3px solid var(--honey); }
+.motion-card { border: 1px solid var(--midnight); }
+.motion-blue h3 em { color: var(--honey); }
+.motion-yellow h3 em { color: var(--coral); }
+.principles { background: var(--honey); }
+.principle-grid article { background: var(--barley); border: 1px solid var(--midnight); }
+.person-card { background: var(--midnight); border-bottom: 4px solid var(--coral); }
+.department-list article { border-bottom-color: rgba(15,60,101,.36); }
+.collaboration {
+  background: var(--honey);
+  color: var(--midnight);
+  border-top: 1px solid var(--midnight);
+  border-bottom: 1px solid var(--midnight);
+}
+.collab-mark { border-color: var(--coral); color: var(--coral); }
+.collaboration .eyebrow { color: var(--coral); }
+.collaboration h2 em { color: var(--coral); }
+.collaboration p { color: var(--midnight); }
+.footer { background: var(--midnight); color: var(--barley); }
+.footer-label, .footer-arabic { color: var(--honey); }
+.footer-nav a:hover, .footer-contact a:hover { color: var(--coral); }
+@media (max-width: 720px) {
+  .meaning-active { padding-left: 10px; }
+  .collaboration { background: var(--honey); }
+}
