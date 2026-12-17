@@ -702,3 +702,24 @@ body { color: var(--midnight); background: var(--barley); }
     transform:none;
   }
 }
+
+
+/* BASEERA signature watermark — an outlined geometric B engraved into section backgrounds. */
+.about,.motion,.principles,.leadership {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='500' viewBox='0 0 420 500'%3E%3Cg fill='none' stroke='%230F3C65' stroke-width='2.2' stroke-opacity='.10'%3E%3Cpath d='M105 55V445 M105 55H222C325 55 325 210 222 210H105 M105 210H242C360 210 360 445 242 445H105'/%3E%3Cpath d='M125 75V425 M125 75H218C298 75 298 190 218 190H125 M125 230H238C332 230 332 425 238 425H125'/%3E%3Cpath d='M72 35H255 M72 465H275' stroke-opacity='.07'/%3E%3Ccircle cx='105' cy='55' r='7'/%3E%3Ccircle cx='105' cy='445' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 7% center;
+  background-size:clamp(220px,34vw,440px) auto;
+}
+.philosophy {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='500' viewBox='0 0 420 500'%3E%3Cg fill='none' stroke='%23FFF2CF' stroke-width='2.2' stroke-opacity='.10'%3E%3Cpath d='M105 55V445 M105 55H222C325 55 325 210 222 210H105 M105 210H242C360 210 360 445 242 445H105'/%3E%3Cpath d='M125 75V425 M125 75H218C298 75 298 190 218 190H125 M125 230H238C332 230 332 425 238 425H125'/%3E%3Cpath d='M72 35H255 M72 465H275' stroke-opacity='.07'/%3E%3Ccircle cx='105' cy='55' r='7'/%3E%3Ccircle cx='105' cy='445' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 7% center;
+  background-size:clamp(220px,34vw,440px) auto;
+}
+@media (max-width:720px) {
+  .about,.philosophy,.motion,.principles,.leadership {
+    background-position:right -42px top 110px;
+    background-size:210px auto;
+  }
+}
