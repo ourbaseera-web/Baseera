@@ -546,3 +546,70 @@ body { color: var(--midnight); background: var(--barley); }
  .reveal-ready,.reveal-ready.is-visible { opacity:1; transform:none; transition:none; }
  .site-progress span { transition:none; }
 }
+
+
+/* HERO → ABOUT → PHILOSOPHY: one connected digital journey.
+   Decorative and interaction-only refinement; all existing content is preserved. */
+.hero { grid-template-columns: 1.04fr .96fr; }
+.hero-copy { padding-right:clamp(34px,6vw,100px); }
+.hero h1 { max-width:700px; }
+.hero-art { isolation:isolate; }
+.hero-art::after {
+  content:""; position:absolute; width:min(43vw,520px); aspect-ratio:1;
+  border:1px solid rgba(15,60,101,.25); border-radius:50%;
+  outline:1px solid rgba(15,60,101,.12); outline-offset:18px;
+  pointer-events:none; z-index:-1; animation:baseeraOrbit 28s linear infinite;
+}
+.tile { animation:baseeraFloat 5s ease-in-out infinite; }
+.tile:nth-child(2),.tile:nth-child(5),.tile:nth-child(8) { animation-delay:-1.6s; }
+.tile:nth-child(3),.tile:nth-child(6),.tile:nth-child(9) { animation-delay:-3.2s; }
+.tile:nth-child(5) { transform:translateY(-7px); }
+.tile:nth-child(5):hover { transform:translateY(-12px) scale(.95); }
+.about { position:relative; isolation:isolate; }
+.about::after {
+  content:""; position:absolute; z-index:-1; bottom:28px; left:8%; right:8%;
+  height:1px; background:rgba(15,60,101,.18);
+}
+.about-stamp {
+  transform:rotate(2deg); transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  outline:1px solid rgba(15,60,101,.18); outline-offset:8px;
+}
+.about-stamp:hover { transform:rotate(0deg) translateY(-6px); }
+.about-stamp .stamp-cross { transition:transform .35s; }
+.about-stamp:hover .stamp-cross { transform:rotate(90deg); }
+.philosophy { isolation:isolate; }
+.philosophy::after {
+  content:""; position:absolute; top:0; left:8%; width:1px; height:58px;
+  background:var(--honey); opacity:.8;
+}
+.philosophy-layout { margin-top:clamp(48px,6vw,78px); }
+.logo-stage { outline:1px solid rgba(255,242,207,.3); outline-offset:10px; }
+.logo-stage-grid {
+  background-image:linear-gradient(rgba(15,60,101,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(15,60,101,.08) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.hero-mark { animation:baseeraMarkIn .8s cubic-bezier(.2,.7,.2,1) both; }
+.meaning-item { transition:padding .25s,border-color .25s,background .25s; }
+.meaning-active { background:rgba(255,242,207,.055); }
+.meaning-active .meaning-copy strong { color:var(--honey); }
+@keyframes baseeraOrbit { to { transform:rotate(360deg); } }
+@keyframes baseeraFloat { 0%,100% { translate:0 0; } 50% { translate:0 -5px; } }
+@keyframes baseeraMarkIn { from { opacity:0; transform:scale(.92) rotate(-3deg); } to { opacity:1; transform:scale(1) rotate(0); } }
+@media (max-width:1000px) {
+  .hero { grid-template-columns:1fr 1fr; }
+  .philosophy-layout { margin-left:0; }
+}
+@media (max-width:720px) {
+  .hero { grid-template-columns:1fr; }
+  .hero-copy { padding-right:28px; }
+  .hero-art::after { width:72vw; }
+  .about::after { left:25px; right:25px; bottom:18px; }
+  .about-stamp { margin:12px auto 0; }
+  .philosophy::after { left:25px; height:38px; }
+  .philosophy-layout { margin-top:48px; gap:38px; }
+  .logo-stage { width:min(100%,430px); justify-self:center; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-art::after,.tile,.hero-mark { animation:none; }
+  .about-stamp,.about-stamp .stamp-cross { transition:none; }
+}
