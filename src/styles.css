@@ -634,3 +634,71 @@ body { color: var(--midnight); background: var(--barley); }
     will-change:auto;
   }
 }
+
+
+/* BASEERA engraved identity — quiet geometric linework, not decorative noise. */
+:root {
+  --engraving: rgba(15,60,101,.095);
+  --engraving-light: rgba(255,242,207,.12);
+}
+.about,.philosophy,.motion,.principles,.leadership {
+  position:relative;
+  isolation:isolate;
+}
+.about::before,.philosophy::before,.motion::before,.principles::before,.leadership::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.52;
+  background-repeat:repeat;
+  background-size:150px 150px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%230F3C65' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M75 17c-17 0-29 12-29 29v18h58V46c0-17-12-29-29-29Z'/%3E%3Cpath d='M75 27c-11 0-19 8-19 19v9h38v-9c0-11-8-19-19-19Z'/%3E%3Cpath d='M28 112h37c6 0 10-4 10-9s-4-9-10-9H28Zm94 0H85c-6 0-10-4-10-9s4-9 10-9h37'/%3E%3Cpath d='m75 76 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.about::before { background-position:18px 12px; opacity:.36; }
+.philosophy::before { background-position:76px 34px; opacity:.25; }
+.motion::before,.leadership::before { background-position:4px 62px; opacity:.28; }
+.principles::before { background-position:42px 16px; opacity:.32; }
+.about > *,.philosophy > *,.motion > *,.principles > *,.leadership > * {
+  position:relative;
+}
+.hero-art::before {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23FFF2CF' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M90 12 103 77 168 90 103 103 90 168 77 103 12 90 77 77Z'/%3E%3Ccircle cx='90' cy='90' r='49'/%3E%3Ccircle cx='90' cy='90' r='35'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:180px 180px;
+}
+.logo-stage::after {
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:1px solid rgba(15,60,101,.18);
+  pointer-events:none;
+}
+.logo-stage { position:relative; }
+.motion-card { position:relative; overflow:hidden; }
+.motion-card::after {
+  content:"";
+  position:absolute;
+  width:190px;
+  height:190px;
+  right:-74px;
+  bottom:-82px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  opacity:.16;
+  box-shadow:0 0 0 14px transparent, 0 0 0 15px currentColor, 0 0 0 29px transparent, 0 0 0 30px currentColor;
+  pointer-events:none;
+}
+@media (max-width:720px) {
+  .about::before,.philosophy::before,.motion::before,.principles::before,.leadership::before {
+    background-size:120px 120px;
+    opacity:.22;
+  }
+  .motion-card::after { width:140px; height:140px; right:-60px; bottom:-65px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .about::before,.philosophy::before,.motion::before,.principles::before,.leadership::before {
+    transform:none;
+  }
+}
