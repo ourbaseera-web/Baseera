@@ -186,3 +186,60 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--coral); }
   .footer-bottom { gap: 15px; flex-direction: column; font-size: 7px; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+
+/* Expanded organization profile */
+.about-quote { color: var(--midnight); font-weight: 600; border-left: 3px solid var(--coral); padding-left: 16px; margin-top: 20px !important; }
+.about-details { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 7%; margin: 35px 0 0 180px; padding-top: 42px; border-top: 1px solid rgba(15,60,101,.28); }
+.about-details article { max-width: 520px; }
+.detail-label { display: block; color: var(--coral); font-size: 8px; letter-spacing: 1.8px; font-weight: 700; }
+.about-details h3,.principle-grid h3 { font-size: clamp(23px,2.5vw,32px); letter-spacing: -1px; line-height: 1.2; margin: 15px 0; }
+.about-details p,.principle-grid p { font-size: 11px; line-height: 2; margin: 0 0 12px; }
+.established { display: inline-block; margin-top: 14px; padding: 10px 13px; background: var(--honey); color: var(--midnight); font-size: 8px; font-weight: 700; letter-spacing: 1.3px; }
+.principles { background: var(--honey); }
+.principles .section-intro h2 em { color: var(--coral); }
+.principle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 55px 0 0 180px; }
+.principle-grid article { border: 1px solid var(--midnight); padding: 27px; min-height: 225px; }
+.principle-grid h3 { max-width: 390px; }
+.principle-grid p { max-width: 420px; }
+.goals { margin: 45px 0 0 180px; border-top: 1px solid rgba(15,60,101,.45); padding-top: 24px; }
+.goals > .detail-label { margin-bottom: 12px; }
+.goals > div { display: grid; grid-template-columns: 55px 1fr; gap: 15px; border-bottom: 1px solid rgba(15,60,101,.3); padding: 17px 0; align-items: baseline; }
+.goals b { color: var(--coral); font-size: 13px; }
+.goals p { font-size: 12px; line-height: 1.8; margin: 0; max-width: 700px; }
+.leadership { background: var(--barley); }
+.team-block { margin: 55px 0 0 180px; }
+.team-heading { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid rgba(15,60,101,.4); }
+.team-heading > span:last-child { font-size: 8px; letter-spacing: 1.4px; }
+.executive-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 16px; }
+.person-card { background: var(--midnight); color: var(--barley); padding: 20px 17px; min-height: 175px; display: flex; flex-direction: column; align-items: flex-start; }
+.person-card > span { color: var(--honey); font-size: 9px; }
+.person-card small { color: var(--honey); font-size: 9px; margin-top: 24px; }
+.person-card h3 { font-size: 16px; line-height: 1.35; font-weight: 500; margin: 8px 0 0; }
+.department-list { border-top: 1px solid rgba(15,60,101,.3); }
+.department-list article { display: grid; grid-template-columns: 48px 1fr 25px; gap: 14px; align-items: center; padding: 19px 8px; border-bottom: 1px solid rgba(15,60,101,.3); }
+.department-list article > span:first-child { color: var(--coral); font-size: 11px; }
+.department-list small { font-size: 8px; letter-spacing: 1.4px; font-weight: 600; }
+.department-list h3 { margin: 5px 0 0; font-size: 17px; font-weight: 500; }
+.department-arrow { color: var(--coral); font-size: 18px; }
+.footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+.footer-contact small { font-size: 9px; opacity: .7; }
+.footer-contact .footer-label { margin-bottom: 10px; }
+.footer-address { font-size: 9px; line-height: 1.8; opacity: .75; max-width: 280px; margin: 9px 0 0; }
+@media (max-width: 1000px) {
+  .about-details,.principle-grid,.goals,.team-block { margin-left: 0; }
+  .executive-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 720px) {
+  .about-details,.principle-grid { grid-template-columns: 1fr; gap: 35px; margin-top: 42px; }
+  .about-details { padding-top: 32px; }
+  .principle-grid { margin-top: 38px; }
+  .principle-grid article { min-height: 0; }
+  .goals { margin-top: 35px; }
+  .team-block { margin-top: 40px; }
+  .executive-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .person-card { padding: 16px 13px; min-height: 160px; }
+  .person-card h3 { font-size: 14px; }
+  .department-list article { grid-template-columns: 30px 1fr 20px; gap: 8px; }
+  .department-list h3 { font-size: 15px; }
+}
