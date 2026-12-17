@@ -90,6 +90,7 @@ const departments = [
   ['Event & Production','Tsaqif Ibrahimovic'],['Digital Systems','Haziq Jiratullah'],['Creative & Media','Muhammad Rafi Aulia'],['Public Relations','Muhammad Rafi Syahid'],['Logistics & Resources','Muhammad Hafiz Putra Susanto']
 ];
 function Leadership() {
+  const [openDepartment, setOpenDepartment] = useState(null);
   const executives = [
     { role: 'President', name: 'Naufal Zahran Daffa', level: 'president' },
     { role: 'Vice President', name: 'Muhammad Aldran Adiwangsa Yayin', level: 'vice' }
@@ -111,7 +112,12 @@ function Leadership() {
       </div>
       <div className="org-department-label"><span className="org-line"/><span className="detail-label">KOORDINASI DEPARTEMEN</span><span className="org-line"/></div>
       <div className="org-departments">
-        {departments.map(([dept,name],i)=><article className="org-department" key={dept}><span className="org-index">0{i+1}</span><span className="org-dept-name">{dept}</span><h3>{name}</h3><span className="org-dept-foot">DEPARTMENT HEAD</span></article>)}
+        {departments.map(([dept,name],i)=><article className={`org-department ${openDepartment===dept?'org-department-open':''}`} key={dept}>
+          <button className="org-department-toggle" type="button" aria-expanded={openDepartment===dept} onClick={()=>setOpenDepartment(openDepartment===dept?null:dept)}>
+            <span className="org-index">0{i+1}</span><span className="org-dept-name">{dept}</span><span className="org-dept-action">{openDepartment===dept?'−':'+'}</span>
+          </button>
+          {openDepartment===dept&&<div className="org-department-details"><span className="org-detail-label">KETUA DEPARTEMEN</span><strong>{name}</strong></div>}
+        </article>)}
       </div>
     </div>
   </section>;
