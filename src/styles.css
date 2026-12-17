@@ -293,3 +293,53 @@ body { color: var(--midnight); background: var(--barley); }
   .meaning-active { padding-left: 10px; }
   .collaboration { background: var(--honey); }
 }
+
+
+/* Leadership — visual hierarchy chart */
+.org-chart { margin: 62px 0 0 180px; padding: 30px; border: 1px solid rgba(15,60,101,.3); background: #fff8e6; position: relative; }
+.org-chart-heading { display:flex; justify-content:space-between; align-items:center; gap:20px; padding-bottom:18px; border-bottom:1px solid rgba(15,60,101,.25); }
+.org-chart-caption { font-size:8px; letter-spacing:1.5px; opacity:.65; }
+.org-top { display:grid; justify-items:center; gap:0; margin:35px auto 0; max-width:440px; }
+.org-person { position:relative; width:100%; padding:21px 24px 23px 70px; border:1px solid var(--midnight); background:var(--barley); color:var(--midnight); min-height:112px; }
+.org-person small { display:block; color:var(--coral); font-size:9px; letter-spacing:1.5px; font-weight:700; text-transform:uppercase; }
+.org-person h3 { font-size:18px; line-height:1.35; font-weight:600; margin:8px 0 0; }
+.org-index { position:absolute; left:22px; top:23px; font-size:11px; font-weight:700; color:var(--coral); }
+.org-president { background:var(--midnight); color:var(--barley); border-color:var(--midnight); }
+.org-president small { color:var(--honey); }
+.org-president .org-index { color:var(--honey); }
+.org-vice { background:var(--honey); }
+.org-connector { height:35px; width:1px; background:var(--midnight); margin:auto; }
+.org-support { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:680px; margin:0 auto; position:relative; }
+.org-support::before { content:''; position:absolute; width:50%; height:1px; background:var(--midnight); top:-18px; left:25%; }
+.org-support-card { min-height:105px; padding-top:18px; }
+.org-support-card .org-index { top:20px; }
+.org-department-label { display:flex; align-items:center; gap:15px; margin:46px 0 22px; }
+.org-department-label .detail-label { white-space:nowrap; color:var(--coral); }
+.org-line { height:1px; background:rgba(15,60,101,.35); flex:1; }
+.org-departments { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.org-department { position:relative; min-height:175px; padding:22px 18px 17px; border:1px solid var(--midnight); background:var(--honey); display:flex; flex-direction:column; align-items:flex-start; }
+.org-department:nth-child(2),.org-department:nth-child(5) { background:var(--midnight); color:var(--barley); }
+.org-department:nth-child(2) .org-index,.org-department:nth-child(5) .org-index { color:var(--honey); }
+.org-department .org-index { position:static; margin-bottom:18px; }
+.org-dept-name { font-size:9px; letter-spacing:1px; text-transform:uppercase; font-weight:700; color:var(--coral); }
+.org-department:nth-child(2) .org-dept-name,.org-department:nth-child(5) .org-dept-name { color:var(--honey); }
+.org-department h3 { font-size:16px; line-height:1.35; margin:7px 0 17px; font-weight:600; }
+.org-dept-foot { margin-top:auto; padding-top:10px; width:100%; border-top:1px solid currentColor; font-size:7px; letter-spacing:1.4px; opacity:.7; }
+@media (max-width:1000px) { .org-chart { margin-left:0; } }
+@media (max-width:720px) {
+  .org-chart { margin:40px 0 0; padding:18px 14px; }
+  .org-chart-heading { align-items:flex-start; flex-direction:column; gap:7px; }
+  .org-top { margin-top:25px; }
+  .org-person { padding:18px 15px 18px 52px; min-height:100px; }
+  .org-index { left:16px; top:19px; }
+  .org-person h3 { font-size:15px; }
+  .org-support { gap:8px; }
+  .org-support-card { padding-left:44px; }
+  .org-support-card .org-index { left:12px; }
+  .org-department-label { margin-top:35px; gap:8px; }
+  .org-department-label .detail-label { font-size:7px; letter-spacing:1px; }
+  .org-departments { grid-template-columns:1fr 1fr; gap:8px; }
+  .org-department { min-height:165px; padding:16px 12px 13px; }
+  .org-department .org-index { margin-bottom:13px; }
+  .org-department h3 { font-size:13px; }
+}
