@@ -466,3 +466,29 @@ body { color: var(--midnight); background: var(--barley); }
  .org-department-toggle .org-index { margin-bottom:15px; }
  .org-department-details { padding:13px; }
 }
+
+
+/* Consistent expandable profiles across the entire leadership structure. */
+.org-interactive-person { padding:0; display:block; min-height:0; }
+.org-person-toggle { width:100%; min-height:112px; padding:21px 24px 18px 70px; border:0; background:transparent; color:inherit; display:flex; flex-direction:column; align-items:flex-start; text-align:left; cursor:pointer; position:relative; }
+.org-person-toggle .org-index { left:22px; top:23px; }
+.org-person-toggle small { display:block; color:var(--coral); font-size:9px; letter-spacing:1.5px; font-weight:700; text-transform:uppercase; }
+.org-president .org-person-toggle small { color:var(--honey); }
+.org-person-toggle h3 { font-size:18px; line-height:1.35; font-weight:600; margin:8px 0 0; }
+.org-person-hint,.org-dept-hint { display:block; margin-top:12px; font-size:8px; line-height:1.4; letter-spacing:1px; text-transform:uppercase; font-weight:700; opacity:.72; }
+.org-person-details { padding:12px 24px 16px 70px; border-top:1px solid currentColor; display:flex; flex-direction:column; gap:6px; animation:deptReveal .2s ease-out; }
+.org-person-details strong { font-size:12px; }
+.org-person-open { outline:2px solid var(--coral); outline-offset:2px; }
+.org-person-toggle:focus-visible { outline:2px solid var(--coral); outline-offset:-4px; }
+.org-department-toggle { min-height:146px; }
+.org-dept-hint { margin-top:auto; padding-top:13px; }
+.org-department-details { animation:deptReveal .2s ease-out; }
+@media (max-width:720px) {
+ .org-person-toggle { min-height:100px; padding:18px 15px 15px 52px; }
+ .org-person-toggle .org-index { left:16px; top:19px; }
+ .org-person-toggle h3 { font-size:15px; }
+ .org-person-details { padding:12px 15px 14px 52px; }
+ .org-support-card .org-person-toggle { padding-left:44px; }
+ .org-support-card .org-person-toggle .org-index { left:12px; }
+ .org-department-toggle { min-height:125px; }
+}
