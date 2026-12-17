@@ -159,7 +159,18 @@ function Leadership() {
     </article>;
   };
   return <section className="leadership section-pad" id="kepengurusan">
-    <SectionIntro number="05" label="PEOPLE BEHIND BASEERA" title={<>Digerakkan oleh<br/><em>semangat dan kebersamaan.</em></>}><p>Kenali tim yang mengemban amanah, mengambil peran, dan berjalan bersama dalam perjalanan BASEERA.</p></SectionIntro>
+    <div className="leadership-hero">
+      <div className="leadership-copy">
+        <div className="leadership-kicker"><span>✳</span> 05 / PEOPLE BEHIND BASEERA</div>
+        <h2>Digerakkan oleh<br/><em>semangat dan kebersamaan.</em></h2>
+        <div className="leadership-rule"><span>✳</span></div>
+        <p>Kenali tim yang mengemban amanah, mengambil peran, dan berjalan bersama dalam perjalanan BASEERA.</p>
+      </div>
+      <div className="leadership-art" aria-hidden="true">
+        <div className="leadership-arch"><span className="leadership-star">✦</span><div className="leadership-people"><i/><i/><i/><i/><i/></div></div>
+        <span className="leadership-art-note">ONE TEAM · SHARED PURPOSE</span>
+      </div>
+    </div>
     <div className="org-chart">
       <div className="org-chart-heading"><span className="detail-label">STRUKTUR KEPENGURUSAN</span><span className="org-chart-caption">BASEERA / ORGANIZATIONAL STRUCTURE</span></div>
       <div className="org-top">
