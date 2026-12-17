@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
@@ -20,9 +20,27 @@ const nav = [['Tentang', '#tentang'], ['Filosofi Logo', '#filosofi'], ['Arah Ger
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-  return <header className="navbar"><div className="nav-inner"><Wordmark/>
+  const [active, setActive] = useState('#beranda');
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+      let current = '#beranda';
+      ['#tentang','#filosofi','#arah-gerak','#kepengurusan','#kontak'].forEach((href) => {
+        const section = document.querySelector(href);
+        if (section && section.getBoundingClientRect().top <= 150) current = href;
+      });
+      setActive(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+  }, []);
+  return <header className="navbar"><div className="site-progress" aria-hidden="true"><span style={{width: progress + '%'}}/></div><div className="nav-inner"><Wordmark/>
     <button className="menu-toggle" aria-label="Buka navigasi" aria-expanded={open} onClick={() => setOpen(!open)}><span/><span/></button>
-    <nav className={open ? 'nav-links nav-open' : 'nav-links'}>{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+    <nav className={open ? 'nav-links nav-open' : 'nav-links'}>{nav.map(([label, href]) => <a key={href} href={href} className={active===href?'nav-active':''} aria-current={active===href?'location':undefined} onClick={() => setOpen(false)}>{label}</a>)}
       <a className="button button-coral nav-cta" href="#kolaborasi" onClick={() => setOpen(false)}>Mari Terhubung <span>↗</span></a>
     </nav>
   </div></header>;
@@ -146,5 +164,21 @@ function Footer() {
     <div className="footer-contact"><span className="footer-label">HUBUNGI BASEERA</span><a href="tel:+6281292796558">+62 812-9279-6558</a><small>Muhammad Rafi Syahid</small><a href="mailto:our.baseera@gmail.com">our.baseera@gmail.com ↗</a><p className="footer-address">Jl. Basuki Rahmat, Gang SMA 3, Perumahan Rabbani Residence Blok D7, Kelurahan Tegal Besar, Kecamatan Kaliwates, Kabupaten Jember.</p><span className="footer-arabic" lang="ar">بصيرة</span></div>
   </div><div className="footer-bottom"><span>© {new Date().getFullYear()} BASEERA. ALL RIGHTS RESERVED.</span><span>SEE BEYOND THE SURFACE.</span></div></footer>;
 }
-function App() { return <><Navbar/><main><Hero/><About/><Philosophy/><Direction/><Leadership/><Collaboration/></main><Footer/></>; }
+function App() {
+  useEffect(() => {
+    const targets = document.querySelectorAll('.section-intro, .about-stamp, .about-details article, .meaning-item, .motion-card, .principle-grid article, .goals > div, .org-person, .org-department');
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    targets.forEach((target) => { target.classList.add('reveal-ready'); observer.observe(target); });
+    return () => observer.disconnect();
+  }, []);
+  return <><Navbar/><main><Hero/><About/><Philosophy/><Direction/><Leadership/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
+}
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
