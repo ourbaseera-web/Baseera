@@ -40,15 +40,15 @@ function Navbar() {
 }
 
 const tiles = [
-  { kind: 'eye', bg: C.yellow, fg: C.blue, alt: C.coral },
+  { kind: 'eye', bg: C.yellow, fg: C.coral, alt: C.blue },
   { kind: 'arch', bg: C.cream, fg: C.blue, alt: C.yellow },
-  { kind: 'steps', bg: C.coral, fg: C.cream, alt: C.yellow },
-  { kind: 'star', bg: C.blue, fg: C.yellow, alt: C.cream },
+  { kind: 'steps', bg: C.coral, fg: C.yellow, alt: C.cream },
+  { kind: 'star', bg: C.blue, fg: C.cream, alt: C.yellow },
   { kind: 'letter', bg: C.cream, fg: C.blue, alt: C.coral },
   { kind: 'arch', bg: C.yellow, fg: C.blue, alt: C.coral },
   { kind: 'steps', bg: C.blue, fg: C.cream, alt: C.yellow },
-  { kind: 'eye', bg: C.coral, fg: C.cream, alt: C.yellow },
-  { kind: 'star', bg: C.yellow, fg: C.blue, alt: C.coral }
+  { kind: 'eye', bg: C.coral, fg: C.yellow, alt: C.cream },
+  { kind: 'star', bg: C.yellow, fg: C.coral, alt: C.blue }
 ];
 
 function TileArt({ kind, fg }) {
