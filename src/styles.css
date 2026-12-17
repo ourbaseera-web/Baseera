@@ -613,3 +613,24 @@ body { color: var(--midnight); background: var(--barley); }
   .hero-art::after,.tile,.hero-mark { animation:none; }
   .about-stamp,.about-stamp .stamp-cross { transition:none; }
 }
+
+
+/* Subtle scroll parallax — depth without distracting from the content. */
+.hero-copy,.hero-art,.about-stamp,.logo-stage,.motion-card {
+  translate:0 var(--parallax-y,0px);
+  transition:translate .12s linear;
+}
+.hero-copy,.hero-art { will-change:translate; }
+.about-stamp,.logo-stage,.motion-card { will-change:translate; }
+@media (max-width:720px) {
+  .hero-copy,.hero-art,.about-stamp,.logo-stage,.motion-card {
+    transition:none;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-copy,.hero-art,.about-stamp,.logo-stage,.motion-card {
+    translate:none !important;
+    transition:none !important;
+    will-change:auto;
+  }
+}
