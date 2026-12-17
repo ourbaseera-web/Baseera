@@ -68,7 +68,7 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--coral); }
 .philosophy .section-intro h2 em { color: var(--honey); }
 .philosophy-layout { margin: 65px 0 0 180px; display: grid; grid-template-columns: minmax(300px,.9fr) 1.1fr; gap: 9%; align-items: center; }
 .logo-stage { aspect-ratio: 1; max-width: 430px; background: var(--barley); color: var(--midnight); display: grid; place-items: center; position: relative; overflow: hidden; }
-.logo-stage-grid { position: absolute; inset: 0; opacity: .3; background-image: linear-gradient(to right, transparent calc(100% - 1px), var(--midnight) 1px),linear-gradient(to bottom, transparent calc(100% - 1px), var(--midnight) 1px); background-size: 25% 25%; }
+.logo-stage-grid { position: absolute; inset: 0; opacity: .3; border: 1px solid var(--midnight); background-color: transparent; }
 .hero-mark { position: relative; z-index: 1; width: min(68%,360px); height: auto; }
 .stage-label,.stage-arabic { position: absolute; z-index: 2; font-size: 8px; letter-spacing: 1.5px; }
 .stage-label { bottom: 17px; left: 18px; }
