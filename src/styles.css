@@ -343,3 +343,101 @@ body { color: var(--midnight); background: var(--barley); }
   .org-department .org-index { margin-bottom:13px; }
   .org-department h3 { font-size:13px; }
 }
+
+
+/* BASEERA visual polish — editorial rhythm, clearer hierarchy, and responsive finish.
+   Visual-only overrides: existing copy, names, links, and information are untouched. */
+:root { scroll-behavior:smooth; }
+.navbar { backdrop-filter: none; }
+.nav-inner { max-width:1360px; }
+.wordmark { letter-spacing:-1.8px; }
+.nav-links { gap:clamp(14px,2vw,30px); }
+.nav-links > a:not(.button) { font-size:11px; letter-spacing:.15px; }
+.nav-cta { min-height:44px; padding:0 17px; }
+.hero { min-height:min(760px,calc(100svh - 82px)); }
+.hero-copy { padding-top:100px; padding-bottom:100px; }
+.hero h1 { letter-spacing:-7px; line-height:.91; }
+.hero-description { font-size:14px; max-width:360px; }
+.hero-art { isolation:isolate; }
+.hero-art::before { content:""; position:absolute; inset:22px; border:1px solid rgba(15,60,101,.35); pointer-events:none; z-index:-1; }
+.tile-grid { gap:10px; }
+.tile { position:relative; }
+.tile:nth-child(5) { transform:translateY(-7px); }
+.tile:nth-child(5):hover { transform:translateY(-10px) scale(.95); }
+.art-note { padding-top:13px; border-top:1px solid rgba(15,60,101,.35); }
+.section-pad { padding-top:clamp(82px,9vw,126px); padding-bottom:clamp(82px,9vw,126px); }
+.section-intro { align-items:start; }
+.section-kicker { border-top:1px solid rgba(15,60,101,.35); padding-top:14px; }
+.section-kicker span:last-child { line-height:1.7; }
+.section-intro h2 { letter-spacing:-2.8px; }
+.intro-body { font-size:13px; line-height:2.05; }
+.about { position:relative; }
+.about-stamp { max-width:300px; width:100%; padding:28px; display:flex; flex-direction:column; justify-content:center; gap:15px; }
+.about-stamp strong { font-size:clamp(20px,2.2vw,29px); line-height:1.2; letter-spacing:-.8px; }
+.about-details { gap:9%; }
+.about-details article { padding-top:4px; }
+.about-details h3,.principle-grid h3 { letter-spacing:-1.3px; }
+.philosophy { position:relative; overflow:hidden; }
+.philosophy::before { content:"B."; position:absolute; right:-.04em; top:-.38em; font-size:clamp(240px,42vw,620px); line-height:1; font-weight:700; letter-spacing:-.09em; color:rgba(255,242,207,.035); pointer-events:none; }
+.philosophy > * { position:relative; }
+.logo-stage { border:1px solid rgba(15,60,101,.2); }
+.logo-stage-grid { opacity:.55; }
+.meaning-item { transition:padding .2s,border-color .2s; }
+.meaning-copy p { font-size:12px; }
+.motion-cards { gap:14px; }
+.motion-card { min-height:500px; padding:34px; transition:transform .22s; }
+.motion-card:hover { transform:translateY(-5px); }
+.arch-symbol { max-width:220px; height:160px; }
+.principle-grid { gap:0; border-top:1px solid var(--midnight); border-bottom:1px solid var(--midnight); }
+.principle-grid article { border:0; padding:32px; min-height:240px; }
+.principle-grid article + article { border-left:1px solid var(--midnight); }
+.goals { padding-top:28px; }
+.goals > div { grid-template-columns:64px 1fr; }
+.org-chart { padding:clamp(20px,3vw,38px); }
+.org-chart-heading { padding-bottom:20px; }
+.org-person,.org-department { transition:transform .2s,border-color .2s; }
+.org-person:hover,.org-department:hover { transform:translateY(-3px); }
+.org-department { min-width:0; }
+.org-department h3 { overflow-wrap:anywhere; }
+.collaboration { position:relative; overflow:hidden; grid-template-columns:90px 1fr auto; }
+.collab-mark { transition:transform .25s; }
+.collaboration:hover .collab-mark { transform:rotate(45deg); }
+.collaboration .button { border:1px solid var(--midnight); }
+.footer { padding-top:78px; }
+.footer-main { gap:7%; }
+.footer-bottom { letter-spacing:1.7px; }
+:focus-visible { outline:2px solid var(--coral); outline-offset:4px; }
+@media (max-width:1000px) {
+  .hero { min-height:620px; }
+  .hero h1 { letter-spacing:-5px; }
+  .org-departments { gap:8px; }
+  .org-department { padding-left:12px; padding-right:12px; }
+  .org-department h3 { font-size:14px; }
+}
+@media (max-width:720px) {
+  .hero { min-height:0; }
+  .hero-copy { min-height:570px; padding:70px 28px 86px; }
+  .hero h1 { letter-spacing:-4px; }
+  .hero-art { min-height:390px; }
+  .hero-art::before { inset:14px; }
+  .tile-grid { width:min(100%,440px); gap:6px; }
+  .section-pad { padding:78px 25px; }
+  .section-intro h2 { letter-spacing:-1.9px; }
+  .about-stamp { max-width:230px; padding:23px; }
+  .about-details { gap:30px; }
+  .philosophy::before { top:0; right:-.1em; }
+  .motion-card { min-height:430px; padding:27px; }
+  .principle-grid { grid-template-columns:1fr; }
+  .principle-grid article { padding:25px 20px; min-height:0; }
+  .principle-grid article + article { border-left:0; border-top:1px solid var(--midnight); }
+  .org-chart { overflow:hidden; }
+  .org-departments { display:flex; overflow-x:auto; padding:2px 2px 12px; scroll-snap-type:x mandatory; }
+  .org-department { flex:0 0 155px; min-height:170px; scroll-snap-align:start; }
+  .org-department h3 { font-size:14px; }
+  .collaboration { grid-template-columns:58px 1fr; }
+  .collaboration .button { grid-column:2; }
+  .footer { padding-top:58px; }
+}
+@media (hover:none) {
+  .motion-card:hover,.org-person:hover,.org-department:hover { transform:none; }
+}
