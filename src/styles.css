@@ -28,7 +28,7 @@ button { font: inherit; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 25px; min-height: 52px; padding: 0 22px; font-size: 12px; font-weight: 600; transition: transform .2s, background .2s; }
 .button:hover { transform: translateY(-3px); }
 .button span { font-size: 17px; }
-.button-coral { background: var(--coral); color: var(--midnight); }
+.button-coral { background: var(--coral); color: var(--honey); }
 .button-coral:hover { background: var(--honey); }
 .button-blue { background: var(--midnight); color: var(--barley); }
 .button-blue:hover { background: var(--barley); color: var(--midnight); }
@@ -53,10 +53,10 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--coral); }
 .about { display: grid; grid-template-columns: 1.5fr .7fr; gap: 9%; align-items: center; background: var(--barley); }
 .section-intro { display: grid; grid-template-columns: 145px 1fr; gap: 35px; }
 .section-kicker { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; }
-.section-kicker span:first-child { font-size: 13px; font-weight: 600; color: var(--coral); letter-spacing: 1px; }
+.section-kicker span:first-child { font-size: 13px; font-weight: 600; color: var(--midnight); letter-spacing: 1px; }
 .section-kicker span:last-child { font-size: 8px; letter-spacing: 1.7px; font-weight: 600; }
 .section-intro h2 { font-size: clamp(34px,4.2vw,58px); letter-spacing: -2.5px; line-height: 1.14; font-weight: 600; margin: 0; }
-.section-intro h2 em { color: var(--coral); }
+.section-intro h2 em { color: var(--midnight); }
 .intro-body { max-width: 610px; margin-top: 24px; font-size: 13px; line-height: 2; }
 .intro-body p { margin: 0 0 13px; }
 .about-stamp { border: 1px solid var(--midnight); aspect-ratio: 1; max-width: 260px; width: 100%; justify-self: end; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
@@ -93,7 +93,7 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--coral); }
 .motion-card p { font-size: 11px; line-height: 1.9; max-width: 360px; margin: 0 0 28px; }
 .motion-card .card-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid currentColor; width: 100%; font-size: 8px; letter-spacing: 1.5px; }
 .motion-note { margin: 25px 0 0 180px; font-size: 11px; line-height: 1.8; max-width: 750px; }
-.motion-note span { font-size: 8px; letter-spacing: 1.6px; font-weight: 600; display: block; margin-bottom: 7px; color: var(--coral); }
+.motion-note span { font-size: 8px; letter-spacing: 1.6px; font-weight: 600; display: block; margin-bottom: 7px; color: var(--midnight); }
 .programs { background: var(--barley); padding-top: 45px; }
 .programs .section-intro { border-top: 1px solid rgba(15,60,101,.3); padding-top: 65px; }
 .program-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; margin: 60px 0 0 180px; }
@@ -103,7 +103,7 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--coral); }
 .program-arch span { font-size: 72px; position: relative; z-index: 1; }
 .program-arch b { position: absolute; top: 13px; left: 15px; font-size: 10px; font-weight: 500; }
 .program-1 .program-arch { background: var(--honey); }
-.program-2 .program-arch { background: var(--coral); }
+.program-2 .program-arch { background: var(--coral); color: var(--honey); }
 .program-3 .program-arch { background: var(--midnight); color: var(--barley); }
 .program-3 .program-arch::before { border-color: var(--barley); }
 .program-content { padding: 24px 22px 22px; }
@@ -113,7 +113,7 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--coral); }
 .program-content a { display: flex; justify-content: space-between; border-top: 1px solid rgba(15,60,101,.4); padding-top: 13px; font-size: 9px; font-weight: 600; }
 .program-content a span { font-size: 15px; }
 .program-disclaimer { margin: 18px 0 0 180px; font-size: 9px; opacity: .7; }
-.collaboration { background: var(--coral); color: var(--midnight); padding: 76px max(8vw, calc((100vw - 1220px)/2)); display: grid; grid-template-columns: 100px 1fr auto; gap: 35px; align-items: center; }
+.collaboration { background: var(--coral); color: var(--honey); padding: 76px max(8vw, calc((100vw - 1220px)/2)); display: grid; grid-template-columns: 100px 1fr auto; gap: 35px; align-items: center; }
 .collab-mark { width: 82px; height: 82px; border: 2px solid var(--honey); color: var(--honey); display: grid; place-items: center; font-size: 53px; }
 .collaboration .eyebrow { margin-bottom: 17px; }
 .collaboration h2 { font-size: clamp(39px,5vw,65px); letter-spacing: -3px; line-height: 1.04; margin: 0; }
