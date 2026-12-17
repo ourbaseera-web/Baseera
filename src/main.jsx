@@ -207,7 +207,7 @@ function Footer() {
   return <footer className="footer" id="kontak"><div className="footer-main"><div><Wordmark light/><p className="footer-tagline">See the Unseen.</p><p className="footer-desc">Melihat lebih dalam.<br/>Bergerak membawa makna.</p></div>
     <div className="footer-nav"><span className="footer-label">JELAJAHI</span>{nav.map(([label,href])=><a href={href} key={href}>{label}</a>)}</div>
     <div className="footer-contact"><span className="footer-label">HUBUNGI BASEERA</span><a href="tel:+6281292796558">+62 812-9279-6558</a><small>Muhammad Rafi Syahid</small><a href="mailto:our.baseera@gmail.com">our.baseera@gmail.com ↗</a><p className="footer-address">Jl. Basuki Rahmat, Gang SMA 3, Perumahan Rabbani Residence Blok D7, Kelurahan Tegal Besar, Kecamatan Kaliwates, Kabupaten Jember.</p><span className="footer-arabic" lang="ar">بصيرة</span></div>
-  </div><div className="footer-bottom"><span>© {new Date().getFullYear()} BASEERA. ALL RIGHTS RESERVED.</span><span>SEE BEYOND THE SURFACE.</span></div></footer>;
+  </div><div className="footer-bottom"><span>© 2026 Digital System Baseera. All Right Reserved.</span><span>SEE BEYOND THE SURFACE.</span></div></footer>;
 }
 function App() {
   useEffect(() => {
