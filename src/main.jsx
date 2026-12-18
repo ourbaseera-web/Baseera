@@ -242,19 +242,21 @@ function App() {
   }, []);
   useEffect(() => {
     const headings = document.querySelectorAll('.hero h1, .section-intro h2');
-    if (!('IntersectionObserver' in window)) return;
+    const showHeading = (heading) => {
+      heading.classList.add('mask-animate');
+    };
+    if (!('IntersectionObserver' in window)) {
+      headings.forEach(showHeading);
+      return;
+    }
     const headingObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const heading = entry.target;
-          heading.classList.add('mask-ready');
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => heading.classList.add('mask-visible'));
-          });
-          headingObserver.unobserve(heading);
+          showHeading(entry.target);
+          headingObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0, rootMargin: '0px 0px 140px 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px 0px 0px' });
     headings.forEach((heading) => headingObserver.observe(heading));
     return () => headingObserver.disconnect();
   }, []);
