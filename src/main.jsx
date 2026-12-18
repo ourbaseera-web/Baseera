@@ -265,7 +265,7 @@ function CinematicIntro() {
       void introEl.getBoundingClientRect();
 
       // Failsafe: never leave the visitor trapped behind the intro if an animation is interrupted.
-      timers.push(window.setTimeout(finish, 7000));
+      timers.push(window.setTimeout(finish, 7800));
       requestAnimationFrame(() => {
         introEl.classList.add('is-opening');
         timers.push(window.setTimeout(() => introLogo.classList.add('is-visible'), 1550));
@@ -274,9 +274,9 @@ function CinematicIntro() {
           introEl.classList.add('is-gliding');
           introLogo.classList.add('is-gliding');
           introLogo.style.transform = `translate3d(${freshTarget.left}px, ${freshTarget.top}px, 0) scale(1)`;
-        }, 4800));
+        }, 5000));
         timers.push(window.setTimeout(() => introEl.classList.add('is-fading'), 5250));
-        timers.push(window.setTimeout(finish, 6250));
+        timers.push(window.setTimeout(finish, 6900));
       });
     };
 
