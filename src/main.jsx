@@ -213,7 +213,7 @@ function CinematicIntro() {
     return () => window.clearTimeout(timer);
   }, [visible]);
   const finish = () => {
-    try { sessionStorage.setItem('baseera-intro-seen', '1'); } catch {}
+    try { sessionStorage.setItem('baseera-intro-fabric-seen', '1'); } catch {}
     setClosing(true);
     window.setTimeout(() => setVisible(false), 720);
   };
