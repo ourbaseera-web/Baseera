@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
 const C = { blue: '#0F3C65', cream: '#FFF2CF', yellow: '#FFD84D', coral: '#FF5B3E' };
+const DEV_ALWAYS_PLAY = window.__BASEERA_INTRO_DEV_ALWAYS_PLAY__ ?? true;
 
 function Mark({ size = 48, className = '', top = C.cream, bottom = C.cream }) {
   return <svg className={className} width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Logomark Baseera">
@@ -12,8 +14,8 @@ function Mark({ size = 48, className = '', top = C.cream, bottom = C.cream }) {
     <path d="M31 24h12c8 0 13 4 13 11s-5 11-13 11H31V24Zm0 36h17c9 0 14 4 14 12s-5 12-14 12H31V60Z" fill={C.blue} />
   </svg>;
 }
-function Wordmark({ light = false }) {
-  return <a className={`wordmark ${light ? 'wordmark-light' : ''}`} href="#beranda" aria-label="Baseera, kembali ke beranda"><Mark size={42}/><span>aseera</span></a>;
+function Wordmark({ light = false, className = '', id, tabIndex }) {
+  return <a id={id} tabIndex={tabIndex} className={`wordmark ${light ? 'wordmark-light' : ''} ${className}`} href="#beranda" aria-label="Baseera, kembali ke beranda"><Mark size={42}/><span>aseera</span></a>;
 }
 
 const nav = [['Beranda', '#beranda'], ['Tentang', '#tentang'], ['Filosofi Logo', '#filosofi'], ['Arah Gerak', '#arah-gerak'], ['Kepengurusan', '#kepengurusan'], ['Kontak', '#kontak']];
@@ -51,7 +53,7 @@ function Navbar() {
   return <header className="navbar">
     <div className="site-progress" aria-hidden="true"><span style={{width: progress + '%'}}/></div>
     <div className="nav-inner">
-      <Wordmark/>
+      <Wordmark className="navbar-logo-target"/>
       <nav className={open ? 'nav-links nav-open' : 'nav-links'} aria-label="Navigasi utama">
         <div className="nav-pill-track">
           {nav.map(([label, href], index) => <a
@@ -202,32 +204,99 @@ function Footer() {
 }
 
 function CinematicIntro() {
-  const [visible, setVisible] = useState(() => {
-    try { return !sessionStorage.getItem('baseera-intro-fabric-seen'); } catch { return true; }
-  });
-  const [closing, setClosing] = useState(false);
-  useEffect(() => {
-    if (!visible) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = window.setTimeout(() => finish(), reduced ? 500 : 3900);
-    return () => window.clearTimeout(timer);
+  const [visible, setVisible] = useState(() => document.documentElement.classList.contains('intro-boot'));
+
+  useLayoutEffect(() => {
+    if (!visible) return undefined;
+
+    const introEl = document.getElementById('baseera-intro');
+    const introLogo = document.getElementById('intro-logo');
+    const targetLogo = document.querySelector('.navbar-logo-target');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timers = [];
+    let finished = false;
+
+    const finishImmediately = () => {
+      introEl?.remove();
+      targetLogo?.classList.remove('intro-hidden');
+      document.body.classList.remove('intro-active');
+      document.documentElement.classList.remove('intro-boot');
+      setVisible(false);
+    };
+
+    if (!introEl || !introLogo || !targetLogo || reducedMotion) {
+      finishImmediately();
+      return undefined;
+    }
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      try { sessionStorage.setItem('baseera_intro_seen', 'true'); } catch {}
+      targetLogo.classList.remove('intro-hidden');
+      document.body.classList.remove('intro-active');
+      document.documentElement.classList.remove('intro-boot');
+      introEl.remove();
+      setVisible(false);
+    };
+
+    const start = async () => {
+      if (document.fonts?.ready) {
+        await Promise.race([
+          document.fonts.ready,
+          new Promise(resolve => window.setTimeout(resolve, 600))
+        ]);
+      }
+      if (finished) return;
+
+      document.body.classList.add('intro-active');
+      targetLogo.classList.add('intro-hidden');
+
+      const targetRect = targetLogo.getBoundingClientRect();
+      const startScale = window.innerWidth < 768 ? 1.55 : 2.3;
+      const startX = (window.innerWidth - targetRect.width * startScale) / 2;
+      const startY = (window.innerHeight - targetRect.height * startScale) / 2;
+
+      introLogo.style.width = `${targetRect.width}px`;
+      introLogo.style.height = `${targetRect.height}px`;
+      introLogo.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(${startScale})`;
+      void introEl.getBoundingClientRect();
+
+      requestAnimationFrame(() => {
+        introEl.classList.add('is-opening');
+        timers.push(window.setTimeout(() => introLogo.classList.add('is-visible'), 350));
+        timers.push(window.setTimeout(() => {
+          const freshTarget = targetLogo.getBoundingClientRect();
+          introEl.classList.add('is-gliding');
+          introLogo.classList.add('is-gliding');
+          introLogo.style.transform = `translate3d(${freshTarget.left}px, ${freshTarget.top}px, 0) scale(1)`;
+        }, 1250));
+        timers.push(window.setTimeout(() => introEl.classList.add('is-fading'), 1550));
+        timers.push(window.setTimeout(finish, 2400));
+      });
+    };
+
+    start();
+    return () => {
+      timers.forEach(window.clearTimeout);
+      targetLogo?.classList.remove('intro-hidden');
+      document.body.classList.remove('intro-active');
+    };
   }, [visible]);
-  const finish = () => {
-    try { sessionStorage.setItem('baseera-intro-fabric-seen', '1'); } catch {}
-    setClosing(true);
-    window.setTimeout(() => setVisible(false), 720);
-  };
+
   if (!visible) return null;
-  return <div className={`cinematic-intro ${closing ? 'cinematic-intro-closing' : ''}`} role="dialog" aria-label="Opening BASEERA" aria-modal="true">
-    <div className="intro-curtain intro-curtain-left" aria-hidden="true"/>
-    <div className="intro-curtain intro-curtain-right" aria-hidden="true"/>
-    <div className="intro-stage" aria-hidden="true">
-      <div className="intro-arch"><span className="intro-star">✳</span><Mark size={112} top={C.cream} bottom={C.cream} className="intro-mark"/><span className="intro-word">BASEERA</span><span className="intro-tagline">See the Unseen.</span><span className="intro-rule"/></div>
-    </div>
-    <div className="intro-floor-light" aria-hidden="true"/>
-    <button className="intro-skip" type="button" onClick={finish}>Lewati intro <span>↗</span></button>
-  </div>;
+  return createPortal(
+    <div id="baseera-intro" aria-hidden="true">
+      <div className="intro-backdrop"/>
+      <div className="intro-seam-glow"/>
+      <div className="intro-curtain intro-curtain--left"/>
+      <div className="intro-curtain intro-curtain--right"/>
+      <Wordmark id="intro-logo" className="intro-logo" tabIndex={-1}/>
+    </div>,
+    document.body
+  );
 }
+
 function App() {
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
