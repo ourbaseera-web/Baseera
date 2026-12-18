@@ -65,13 +65,45 @@ function Navbar() {
       window.removeEventListener('keydown', closeOnEscape);
     };
   }, []);
+  const trackRef = useRef(null);
+  const [ind, setInd] = useState({ x: 0, y: 0, w: 0, h: 0, placed: false, animated: false });
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = trackRef.current?.querySelector('.nav-pill.nav-active');
+      if (!el || !el.offsetWidth) return;
+      setInd((prev) => (prev.x === el.offsetLeft && prev.y === el.offsetTop && prev.w === el.offsetWidth && prev.h === el.offsetHeight)
+        ? prev
+        : { ...prev, x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight, placed: true });
+    };
+    place();
+    window.addEventListener('resize', place);
+    document.fonts?.ready?.then(place);
+    return () => window.removeEventListener('resize', place);
+  }, [active]);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setInd((prev) => ({ ...prev, animated: true }))));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  useEffect(() => {
+    if (!open) return undefined;
+    const closeOutside = (event) => {
+      if (!event.target.closest('.nav-links, .menu-toggle')) setOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
   const closeMenu = () => setOpen(false);
   return <header className="navbar">
     <div className="site-progress" aria-hidden="true"><span style={{width: progress + '%'}}/></div>
     <div className="nav-inner">
       <Wordmark className="navbar-logo-target"/>
       <nav className={open ? 'nav-links nav-open' : 'nav-links'} aria-label="Navigasi utama">
-        <div className="nav-pill-track">
+        <div className="nav-pill-track" ref={trackRef}>
+          <span
+            className={`nav-pill-indicator${ind.placed ? ' is-placed' : ''}${ind.animated ? ' is-animated' : ''}`}
+            aria-hidden="true"
+            style={{ width: ind.w, height: ind.h, transform: `translate(${ind.x}px, ${ind.y}px)` }}
+          />
           {nav.map(([label, href], index) => <a
             key={href}
             href={href}
@@ -106,7 +138,14 @@ function TileArt({ kind, fg }) {
 }
 function HeroTiles() {
   const [active, setActive] = useState(-1);
-  return <div className="tile-grid" aria-label="Pola geometris Baseera">{tiles.map((tile,i) => <button key={i} className="tile" style={{background:active===i?tile.fg:tile.bg,color:active===i?tile.bg:tile.fg}} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(-1)} onFocus={()=>setActive(i)} onBlur={()=>setActive(-1)} aria-label={`Motif geometris ${tile.kind}`}><TileArt kind={tile.kind} fg={active===i?tile.bg:tile.fg}/></button>)}</div>;
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const pulse = (i) => {
+    setActive(i);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setActive(-1), 700);
+  };
+  return <div className="tile-grid" aria-label="Pola geometris Baseera">{tiles.map((tile,i) => <button key={i} className="tile" style={{background:active===i?tile.fg:tile.bg,color:active===i?tile.bg:tile.fg}} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(-1)} onFocus={()=>setActive(i)} onBlur={()=>setActive(-1)} onPointerDown={(e)=>{ if (e.pointerType !== 'mouse') pulse(i); }} aria-label={`Motif geometris ${tile.kind}`}><TileArt kind={tile.kind} fg={active===i?tile.bg:tile.fg}/></button>)}</div>;
 }
 function GravityText({ text, start = 0 }) {
   let n = start;
@@ -189,9 +228,19 @@ function Philosophy() {
     const target = presets[selected] || presets[0];
     let raf = 0;
     const t0 = performance.now();
+    let last = t0;
+    const c0 = rotRef.current;
+    const dy0 = ((c0.y - target.y) % 360 + 540) % 360 - 180;
+    rotRef.current = { x: c0.x, y: target.y + dy0 };
     const tick = (now) => {
       const t = (now - t0) / 1000;
-      const next = { x: target.x + Math.cos(t * 0.65) * 4, y: target.y + Math.sin(t * 0.85) * 9 };
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      const k = 1 - Math.exp(-dt * 5.5);
+      const cur = rotRef.current;
+      const gx = target.x + Math.cos(t * 0.65) * 4;
+      const gy = target.y + Math.sin(t * 0.85) * 9;
+      const next = { x: cur.x + (gx - cur.x) * k, y: cur.y + (gy - cur.y) * k };
       rotRef.current = next;
       setRot(next);
       raf = requestAnimationFrame(tick);
@@ -203,9 +252,11 @@ function Philosophy() {
   const selectMeaning = (idx) => {
     setSelected(idx);
     setRevealed(true);
-    const p = presets[idx] || presets[0];
-    rotRef.current = { x: p.x, y: p.y };
-    setRot({ x: p.x, y: p.y });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const p = presets[idx] || presets[0];
+      rotRef.current = { x: p.x, y: p.y };
+      setRot({ x: p.x, y: p.y });
+    }
   };
 
   const onPointerDown = (e) => {
@@ -307,6 +358,12 @@ const departments = [
 function Leadership() {
   const [openDept, setOpenDept] = useState(null);
   const toggleDept = (name) => setOpenDept((prev) => (prev === name ? null : name));
+  useEffect(() => {
+    if (!openDept) return undefined;
+    const closeOnEscape = (event) => { if (event.key === 'Escape') setOpenDept(null); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [openDept]);
   return (
     <section className="leadership section-pad" id="kepengurusan">
       <SectionIntro number="05" label="PEOPLE BEHIND BASEERA" title={<>Digerakkan oleh<br/><em>semangat dan kebersamaan.</em></>}><p>Kenali tim yang mengemban amanah, mengambil peran, dan berjalan bersama dalam perjalanan BASEERA.</p></SectionIntro>
@@ -331,12 +388,14 @@ function Leadership() {
                   <span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" />
                   <div className="bsr-org-card-wrap"><div className="bsr-org-card bsr-org-card--dept"><h3 className="bsr-org-role bsr-org-role--dept">{department.name}</h3></div></div>
                   <button type="button" className={`bsr-org-pill bsr-org-pill--btn ${isOpen ? 'is-active' : ''}`} aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggleDept(department.name)}><span>{isOpen ? 'Tutup Tim' : 'Lihat Tim'}</span><svg className="bsr-org-caret" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-                  {isOpen && (
-                    <div id={panelId} className="bsr-org-dropdown">
-                      <div className="bsr-org-dd-group"><span className="bsr-org-dd-label">KETUA</span><strong className="bsr-org-dd-chief">{department.chief}</strong></div>
-                      <div className="bsr-org-dd-group"><span className="bsr-org-dd-label">ANGGOTA</span><ul className="bsr-org-dd-list">{department.members.map((member) => <li key={member}>{member}</li>)}</ul></div>
+                  <div id={panelId} className={`bsr-org-dropdown-wrap ${isOpen ? 'is-open' : ''}`} aria-hidden={!isOpen} inert={isOpen ? undefined : ''}>
+                    <div className="bsr-org-dropdown-clip">
+                      <div className="bsr-org-dropdown">
+                        <div className="bsr-org-dd-group"><span className="bsr-org-dd-label">KETUA</span><strong className="bsr-org-dd-chief">{department.chief}</strong></div>
+                        <div className="bsr-org-dd-group"><span className="bsr-org-dd-label">ANGGOTA</span><ul className="bsr-org-dd-list">{department.members.map((member, k) => <li key={member} style={{'--k': k}}>{member}</li>)}</ul></div>
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </article>
               </div>
             );
@@ -346,8 +405,38 @@ function Leadership() {
     </section>
   );
 }
+const BASEERA_EMAIL = 'our.baseera@gmail.com';
 function Collaboration() {
-  return <section className="collaboration" id="kolaborasi"><div className="collab-mark">✳</div><div><span className="eyebrow">OPEN FOR COLLABORATION</span><h2>Makna tumbuh<br/>saat <em>dibagikan.</em></h2><p>Punya gagasan, ingin belajar bersama, atau tertarik berkolaborasi? Mari mulai percakapan.</p></div><a className="button button-blue" href="mailto:our.baseera@gmail.com?subject=Kolaborasi%20bersama%20Baseera">Mari Berkolaborasi <span>↗</span></a></section>;
+  const [copied, setCopied] = useState(false);
+  const [toast, setToast] = useState({ show: false, text: '' });
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copyEmail = async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(BASEERA_EMAIL);
+      ok = true;
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = BASEERA_EMAIL;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {}
+    }
+    setCopied(ok);
+    setToast({ show: true, text: ok ? 'Email disalin ke papan klip' : `Gagal menyalin. Salin manual: ${BASEERA_EMAIL}` });
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => { setCopied(false); setToast((prev) => ({ ...prev, show: false })); }, 2200);
+  };
+  return <section className="collaboration" id="kolaborasi"><div className="collab-mark">✳</div><div><span className="eyebrow">OPEN FOR COLLABORATION</span><h2>Makna tumbuh<br/>saat <em>dibagikan.</em></h2><p>Punya gagasan, ingin belajar bersama, atau tertarik berkolaborasi? Mari mulai percakapan.</p></div>
+    <div className="collab-actions"><a className="button button-blue" href="mailto:our.baseera@gmail.com?subject=Kolaborasi%20bersama%20Baseera">Mari Berkolaborasi <span>↗</span></a><button type="button" className={copied ? 'button collab-copy is-copied' : 'button collab-copy'} onClick={copyEmail} aria-label="Salin alamat email Baseera">{copied ? 'Tersalin' : 'Salin Email'} <span aria-hidden="true">{copied ? '✓' : '⧉'}</span></button></div>
+    {createPortal(<div className={toast.show ? 'toast is-show' : 'toast'} role="status" aria-live="polite">{toast.text}</div>, document.body)}
+  </section>;
 }
 function Footer() {
   return <footer className="footer" id="kontak"><div className="footer-main"><div><Wordmark light/><p className="footer-tagline">See the Unseen.</p><p className="footer-desc">Melihat lebih dalam.<br/>Bergerak membawa makna.</p></div>
@@ -528,14 +617,15 @@ function App() {
     ];
     let frame = 0;
     const updateParallax = () => {
-      if (reduceMotion.matches) return;
-      if (frame) cancelAnimationFrame(frame);
+      if (reduceMotion.matches || frame) return;
       frame = requestAnimationFrame(() => {
+        frame = 0;
         const mobile = window.innerWidth <= 720;
         targets.forEach(([selector, strength]) => {
           const element = document.querySelector(selector);
           if (!element) return;
           const rect = element.getBoundingClientRect();
+          if (rect.bottom < -240 || rect.top > window.innerHeight + 240) return;
           const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
           const scale = mobile ? 0.28 : 1;
           const y = Math.max(-1, Math.min(1, offset)) * -strength * scale;
@@ -576,18 +666,32 @@ function App() {
     return () => headingObserver.disconnect();
   }, []);
   useEffect(() => {
-    const targets = document.querySelectorAll('.section-intro, .about-stamp, .about-details article, .meaning-item, .motion-card, .principle-grid article, .goals > div, .bsr-org-node, .bsr-org-coord-badge');
-    if (!('IntersectionObserver' in window)) return;
+    const selector = '.section-intro, .about-stamp, .about-details article, .meaning-item, .motion-card, .principle-grid article, .goals > div, .bsr-org-node, .bsr-org-coord-badge, .footer-main > div';
+    const targets = document.querySelectorAll(selector);
+    if (!('IntersectionObserver' in window)) return undefined;
+    const timers = [];
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('is-visible');
+        observer.unobserve(el);
+        const delay = Number(el.style.getPropertyValue('--stagger')) || 0;
+        timers.push(window.setTimeout(() => {
+          el.classList.remove('reveal-ready', 'is-visible');
+          el.style.removeProperty('--stagger');
+        }, 1300 + delay));
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    targets.forEach((target) => { target.classList.add('reveal-ready'); observer.observe(target); });
-    return () => observer.disconnect();
+    targets.forEach((target) => {
+      const scope = target.matches('.bsr-org-node') ? target.parentElement : target;
+      const siblings = Array.from(scope.parentElement.children).filter((c) => c === scope || c.matches(selector) || scope === target.parentElement);
+      const index = Math.max(0, siblings.indexOf(scope));
+      target.style.setProperty('--stagger', String(Math.min(index, 5) * 90));
+      target.classList.add('reveal-ready');
+      observer.observe(target);
+    });
+    return () => { observer.disconnect(); timers.forEach(window.clearTimeout); };
   }, []);
   return <><CinematicIntro/><Navbar/><main><Hero/><About/><Philosophy/><Direction/><Leadership/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
 }
