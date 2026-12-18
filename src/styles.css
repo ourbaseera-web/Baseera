@@ -1239,66 +1239,15 @@ body { color: var(--midnight); background: var(--barley); }
 }
 
 
-/* Baseera Organizational Chart — Double-layered Honey Yellow cards, Midnight Blue pills & Sunset Coral dropdowns */
+/* Baseera Organizational Chart — Clean borderless layout aligned to Baseera Brand Identity PDF */
 .bsr-org-frame {
   position: relative;
   max-width: 1240px;
   margin: clamp(42px, 5vw, 68px) auto 0;
-  padding: clamp(36px, 4.5vw, 60px) clamp(16px, 3vw, 44px) clamp(44px, 5vw, 68px);
-  background: #FFF7DF;
-  border: 1.5px solid rgba(15, 60, 101, 0.22);
-  border-radius: 18px;
-}
-
-/* Corner L-brackets */
-.bsr-org-corner {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  pointer-events: none;
-}
-.bsr-org-corner::before,
-.bsr-org-corner::after {
-  content: "";
-  position: absolute;
-  border-color: var(--midnight);
-  border-style: solid;
-}
-.bsr-org-corner--tl { top: 18px; left: 18px; }
-.bsr-org-corner--tl::before { inset: 0; border-width: 2px 0 0 2px; }
-.bsr-org-corner--tl::after { top: 6px; left: 6px; right: 0; bottom: 0; border-width: 1.2px 0 0 1.2px; opacity: 0.65; }
-
-.bsr-org-corner--tr { top: 18px; right: 18px; }
-.bsr-org-corner--tr::before { inset: 0; border-width: 2px 2px 0 0; }
-.bsr-org-corner--tr::after { top: 6px; right: 6px; left: 0; bottom: 0; border-width: 1.2px 1.2px 0 0; opacity: 0.65; }
-
-.bsr-org-corner--bl { bottom: 18px; left: 18px; }
-.bsr-org-corner--bl::before { inset: 0; border-width: 0 0 2px 2px; }
-.bsr-org-corner--bl::after { bottom: 6px; left: 6px; right: 0; top: 0; border-width: 0 0 1.2px 1.2px; opacity: 0.65; }
-
-.bsr-org-corner--br { bottom: 18px; right: 18px; }
-.bsr-org-corner--br::before { inset: 0; border-width: 0 2px 2px 0; }
-.bsr-org-corner--br::after { bottom: 6px; right: 6px; left: 0; top: 0; border-width: 0 1.2px 1.2px 0; opacity: 0.65; }
-
-/* Subtle dot-grid accents matching Baseera geometric style */
-.bsr-org-dots {
-  position: absolute;
-  pointer-events: none;
-  background-image: radial-gradient(var(--midnight) 2px, transparent 2.2px);
-  background-size: 13px 13px;
-  opacity: 0.82;
-}
-.bsr-org-dots--left {
-  top: 56px;
-  left: 44px;
-  width: 39px;
-  height: 26px;
-}
-.bsr-org-dots--right {
-  top: 56px;
-  right: 44px;
-  width: 39px;
-  height: 78px;
+  padding: 12px 10px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 /* Tier wrappers & vertical stems */
@@ -1327,14 +1276,14 @@ body { color: var(--midnight); background: var(--barley); }
   padding-top: 7px; /* Reserves exact space for the top Honey Yellow offset layer */
 }
 .bsr-org-node--exec {
-  max-width: 340px;
+  max-width: 356px;
 }
 .bsr-org-node--support {
-  max-width: 310px;
+  max-width: 316px;
   margin: 0 auto;
 }
 .bsr-org-node--dept {
-  max-width: 230px;
+  max-width: 232px;
   margin: 0 auto;
 }
 
@@ -1403,7 +1352,7 @@ body { color: var(--midnight); background: var(--barley); }
   position: relative;
   z-index: 4;
   margin-top: -16px;
-  max-width: calc(100% + 10px);
+  max-width: calc(100% + 12px);
   min-height: 31px;
   padding: 5px 18px;
   display: inline-flex;
@@ -1424,6 +1373,9 @@ body { color: var(--midnight); background: var(--barley); }
   cursor: default;
 }
 
+/* Inactive: Barley on Midnight (official PDF pairing, 10.17:1)
+   Hover: Midnight on Coral (matches Kenali Baseera & Mari Terhubung CTA buttons)
+   Active/Open: Midnight on Honey (matches active navbar pill Beranda, 8.19:1) */
 .bsr-org-pill--btn {
   padding: 5px 16px;
   font-size: 11.5px;
@@ -1434,14 +1386,19 @@ body { color: var(--midnight); background: var(--barley); }
 }
 .bsr-org-pill--btn:hover {
   background: var(--coral);
-  border-color: var(--coral);
-  color: var(--barley);
+  border-color: var(--midnight);
+  color: var(--midnight);
   transform: translateY(-1px);
 }
 .bsr-org-pill--btn.is-active {
+  background: var(--honey);
+  border-color: var(--midnight);
+  color: var(--midnight);
+}
+.bsr-org-pill--btn.is-active:hover {
   background: var(--coral);
-  border-color: var(--coral);
-  color: var(--barley);
+  border-color: var(--midnight);
+  color: var(--midnight);
 }
 .bsr-org-pill--btn:focus-visible {
   outline: 2px solid var(--coral);
@@ -1513,7 +1470,7 @@ body { color: var(--midnight); background: var(--barley); }
   background: var(--midnight);
 }
 
-/* BRIDGE: Secretary & Treasurer merging into KOORDINASI DEPARTEMEN */
+/* BRIDGE: Secretary & Treasurer merging into KOORDINASI DEPARTEMEN (sharp orthogonal lines) */
 .bsr-org-bridge {
   position: relative;
   max-width: 780px;
@@ -1538,12 +1495,12 @@ body { color: var(--midnight); background: var(--barley); }
 .bsr-org-bridge-arm--left {
   left: calc(25% - 1px);
   border-width: 0 0 2px 2px;
-  border-bottom-left-radius: 6px;
+  border-bottom-left-radius: 0;
 }
 .bsr-org-bridge-arm--right {
   right: calc(25% - 1px);
   border-width: 0 2px 2px 0;
-  border-bottom-right-radius: 6px;
+  border-bottom-right-radius: 0;
 }
 
 .bsr-org-coord-badge {
@@ -1556,7 +1513,7 @@ body { color: var(--midnight); background: var(--barley); }
   justify-content: center;
   background: var(--barley);
   border: 2px solid var(--midnight);
-  border-radius: 8px;
+  border-radius: 0;
   color: var(--midnight);
   font-size: 10.5px;
   font-weight: 700;
@@ -1637,13 +1594,15 @@ body { color: var(--midnight); background: var(--barley); }
 .bsr-org-dd-group + .bsr-org-dd-group {
   margin-top: 12px;
   padding-top: 11px;
-  border-top: 1px dashed rgba(15, 60, 101, 0.28);
+  border-top: 1.5px solid var(--midnight);
 }
 .bsr-org-dd-label {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--coral);
-  font-size: 9px;
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 7px;
+  background: var(--midnight);
+  color: var(--honey);
+  font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1676,26 +1635,21 @@ body { color: var(--midnight); background: var(--barley); }
   content: "";
   position: absolute;
   left: 0;
-  top: 0.55em;
+  top: 0.56em;
   width: 5px;
   height: 5px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--coral);
 }
 
 /* Tablet layout (<= 1080px): clean 3+2 centered flex wrap for departments */
 @media (max-width: 1080px) {
-  .bsr-org-dots {
-    opacity: 0.45;
-  }
-  .bsr-org-dots--left { left: 24px; top: 44px; }
-  .bsr-org-dots--right { right: 24px; top: 44px; }
   .bsr-org-dept-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 28px 18px;
-    padding-top: 14px;
+    padding-top: 26px;
     border-top: 2px solid var(--midnight);
   }
   .bsr-org-dept-col {
@@ -1704,7 +1658,8 @@ body { color: var(--midnight); background: var(--barley); }
     padding: 0;
   }
   .bsr-org-dept-col::before,
-  .bsr-org-dept-col::after {
+  .bsr-org-dept-col::after,
+  .bsr-org-dept-col .bsr-org-dot--top {
     display: none;
   }
   .bsr-org-node--dept {
@@ -1716,19 +1671,7 @@ body { color: var(--midnight); background: var(--barley); }
 @media (max-width: 720px) {
   .bsr-org-frame {
     margin-top: 34px;
-    padding: 32px 16px 36px;
-    border-radius: 14px;
-  }
-  .bsr-org-corner {
-    width: 18px;
-    height: 18px;
-  }
-  .bsr-org-corner--tl { top: 12px; left: 12px; }
-  .bsr-org-corner--tr { top: 12px; right: 12px; }
-  .bsr-org-corner--bl { bottom: 12px; left: 12px; }
-  .bsr-org-corner--br { bottom: 12px; right: 12px; }
-  .bsr-org-dots {
-    display: none;
+    padding: 10px 8px 14px;
   }
   .bsr-org-node--exec,
   .bsr-org-node--support,
@@ -1803,6 +1746,9 @@ body { color: var(--midnight); background: var(--barley); }
     flex: none;
     min-width: 0;
     position: relative;
+  }
+  .bsr-org-dept-col .bsr-org-dot--top {
+    display: block;
   }
   .bsr-org-dept-col:not(:last-child)::after {
     display: block;

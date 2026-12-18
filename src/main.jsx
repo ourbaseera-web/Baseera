@@ -153,13 +153,6 @@ function Leadership() {
       </SectionIntro>
 
       <div className="bsr-org-frame" aria-label="Bagan Struktur Kepengurusan Baseera">
-        <span className="bsr-org-corner bsr-org-corner--tl" aria-hidden="true" />
-        <span className="bsr-org-corner bsr-org-corner--tr" aria-hidden="true" />
-        <span className="bsr-org-corner bsr-org-corner--bl" aria-hidden="true" />
-        <span className="bsr-org-corner bsr-org-corner--br" aria-hidden="true" />
-        <span className="bsr-org-dots bsr-org-dots--left" aria-hidden="true" />
-        <span className="bsr-org-dots bsr-org-dots--right" aria-hidden="true" />
-
         <div className="bsr-org-tier bsr-org-tier--single">
           <article className="bsr-org-node bsr-org-node--exec">
             <div className="bsr-org-card-wrap">
