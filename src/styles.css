@@ -1237,36 +1237,9 @@ body { overflow-x: clip; }
   opacity: 1; transform: none; transition-delay: calc(.24s + var(--k, 0) * 45ms);
 }
 
-/* 6. Kolaborasi: tombol salin email + toast */
-.collab-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
-.collab-copy {
-  cursor: pointer; background: transparent; color: var(--midnight); border: 1px solid var(--midnight);
-  transition: transform .2s, background .2s, color .2s;
-}
-.collab-copy:hover { background: var(--midnight); color: var(--barley); }
-.collab-copy.is-copied { background: var(--midnight); color: var(--honey); }
-.collab-copy:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
-.toast {
-  position: fixed; left: 50%; bottom: 24px; z-index: 80; max-width: calc(100vw - 32px);
-  padding: 12px 18px; background: var(--midnight); color: var(--barley);
-  border: 1px solid var(--honey); font-size: var(--fs-small); font-weight: 600; text-align: center;
-  opacity: 0; transform: translate(-50%, 14px); pointer-events: none;
-  transition: opacity .25s ease, transform .3s cubic-bezier(.22,1,.36,1);
-}
-.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+/* Tombol panah naik: area sentuh lebih lebar di HP dan tablet */
 @media (max-width: 1000px) {
-  .collaboration { grid-template-columns: 90px 1fr; }
-  .collab-actions { grid-column: 2; justify-content: flex-start; }
   .back-to-top::before { inset: -8px 0 -8px -20px; }
-}
-@media (max-width: 720px) {
-  .collaboration { grid-template-columns: 58px 1fr; }
-}
-@media (max-width: 480px) {
-  .collaboration { grid-template-columns: 1fr; gap: 22px; }
-  .collab-actions { grid-column: 1; }
-  .collab-actions .button { flex: 1 1 100%; gap: 12px; }
-  .toast { bottom: 76px; }
 }
 
 /* 7. Filosofi logo: transisi highlight lebih mulus */
@@ -1298,7 +1271,6 @@ body { overflow-x: clip; }
   .bsr-org-dropdown-wrap,
   .bsr-org-dropdown-wrap .bsr-org-dd-group,
   .bsr-org-dropdown-wrap .bsr-org-dd-list li { transition: none; }
-  .collab-copy, .toast { transition: none; }
   .tile:active { transform: none; }
   .bsr-hotspot.is-active::before { animation: none; }
   .bsr-3d-stage .bsr-hotspot, .bsr-3d-stage .bsr-callout { transition: none; }
