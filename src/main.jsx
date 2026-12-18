@@ -253,7 +253,9 @@ function CinematicIntro() {
       targetLogo.classList.add('intro-hidden');
 
       const targetRect = targetLogo.getBoundingClientRect();
-      const startScale = window.innerWidth < 768 ? 1.55 : 2.3;
+      const desiredScale = window.innerWidth < 768 ? 1.55 : 2.3;
+      const maxLogoWidth = window.innerWidth < 768 ? window.innerWidth * 0.78 : Math.min(window.innerWidth * 0.46, 560);
+      const startScale = Math.min(desiredScale, maxLogoWidth / Math.max(targetRect.width, 1));
       const startX = (window.innerWidth - targetRect.width * startScale) / 2;
       const startY = (window.innerHeight - targetRect.height * startScale) / 2;
 
@@ -262,6 +264,8 @@ function CinematicIntro() {
       introLogo.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(${startScale})`;
       void introEl.getBoundingClientRect();
 
+      // Failsafe: never leave the visitor trapped behind the intro if an animation is interrupted.
+      timers.push(window.setTimeout(finish, 7000));
       requestAnimationFrame(() => {
         introEl.classList.add('is-opening');
         timers.push(window.setTimeout(() => introLogo.classList.add('is-visible'), 1550));
@@ -281,6 +285,7 @@ function CinematicIntro() {
       timers.forEach(window.clearTimeout);
       targetLogo?.classList.remove('intro-hidden');
       document.body.classList.remove('intro-active');
+      document.documentElement.classList.remove('intro-boot');
     };
   }, [visible]);
 
