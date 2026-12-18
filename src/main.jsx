@@ -108,8 +108,27 @@ function HeroTiles() {
   const [active, setActive] = useState(-1);
   return <div className="tile-grid" aria-label="Pola geometris Baseera">{tiles.map((tile,i) => <button key={i} className="tile" style={{background:active===i?tile.fg:tile.bg,color:active===i?tile.bg:tile.fg}} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(-1)} onFocus={()=>setActive(i)} onBlur={()=>setActive(-1)} aria-label={`Motif geometris ${tile.kind}`}><TileArt kind={tile.kind} fg={active===i?tile.bg:tile.fg}/></button>)}</div>;
 }
+function GravityText({ text, start = 0 }) {
+  let n = start;
+  return text.split(' ').map((word, w, arr) => (
+    <React.Fragment key={w}>
+      <span className="g-word" aria-hidden="true">
+        {Array.from(word).map((ch, i) => (
+          <span className="g-letter" key={i} style={{ '--i': n++ }}>{ch}</span>
+        ))}
+      </span>
+      {w < arr.length - 1 ? ' ' : null}
+    </React.Fragment>
+  ));
+}
 function Hero() {
-  return <section className="hero" id="beranda"><div className="hero-copy"><p className="arabic" lang="ar" dir="rtl">بَصِيرَة</p><p className="eyebrow eyebrow-light">BASEERA · SEE THE UNSEEN</p><h1>See the<br/><em>Unseen.</em></h1><p className="hero-description">Melihat lebih dalam, memahami lebih utuh, dan bergerak membawa makna.</p><a href="#tentang" className="button button-coral">Kenali Baseera <span>↗</span></a><span className="hero-index">A JOURNEY OF FAITH, KNOWLEDGE & MEANING</span></div>
+  const [play, setPlay] = useState(false);
+  useEffect(() => {
+    const delay = shouldPlayIntro() ? 2400 : 150;
+    const timer = window.setTimeout(() => setPlay(true), delay);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return <section className="hero" id="beranda"><div className="hero-copy"><p className="arabic" lang="ar" dir="rtl">بَصِيرَة</p><p className="eyebrow eyebrow-light">BASEERA · SEE THE UNSEEN</p><h1 className={play ? 'gravity-title is-falling' : 'gravity-title'} aria-label="See the Unseen."><GravityText text="See the" /><br/><em><GravityText text="Unseen." start={6} /></em></h1><p className="hero-description">Melihat lebih dalam, memahami lebih utuh, dan bergerak membawa makna.</p><a href="#tentang" className="button button-coral">Kenali Baseera <span>↗</span></a><span className="hero-index">A JOURNEY OF FAITH, KNOWLEDGE & MEANING</span></div>
     <div className="hero-art"><HeroTiles/><div className="art-note"><span>بصيرة</span><span>Clarity beyond the surface.</span></div></div></section>;
 }
 function SectionIntro({number,label,title,children,id}) {
