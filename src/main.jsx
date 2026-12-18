@@ -274,6 +274,56 @@ function App() {
     targets.forEach((target) => { target.classList.add('reveal-ready'); observer.observe(target); });
     return () => observer.disconnect();
   }, []);
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduceMotion.matches) return;
+    const sections = Array.from(document.querySelectorAll('main > section[id]'));
+    if (sections.length < 2) return;
+    const curtain = document.createElement('div');
+    curtain.className = 'scroll-transition';
+    curtain.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(curtain);
+    let activeIndex = -1;
+    let animationTimer = null;
+    const getCenterIndex = () => {
+      const center = window.innerHeight * 0.5;
+      let bestIndex = -1;
+      let bestDistance = Infinity;
+      sections.forEach((section, index) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= center && rect.bottom >= center) {
+          const distance = Math.abs((rect.top + rect.bottom) / 2 - center);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            bestIndex = index;
+          }
+        }
+      });
+      return bestIndex;
+    };
+    const playCurtain = () => {
+      curtain.classList.remove('scroll-transition-active');
+      void curtain.offsetWidth;
+      curtain.classList.add('scroll-transition-active');
+    };
+    const observer = new IntersectionObserver(() => {
+      const nextIndex = getCenterIndex();
+      if (nextIndex < 0) return;
+      if (activeIndex >= 0 && Math.abs(nextIndex - activeIndex) === 1) playCurtain();
+      activeIndex = nextIndex;
+    }, { threshold: 0, rootMargin: '-46% 0px -46% 0px' });
+    sections.forEach(section => observer.observe(section));
+    const handleMotionChange = () => {
+      if (reduceMotion.matches) curtain.classList.remove('scroll-transition-active');
+    };
+    reduceMotion.addEventListener?.('change', handleMotionChange);
+    return () => {
+      observer.disconnect();
+      if (animationTimer) window.clearTimeout(animationTimer);
+      reduceMotion.removeEventListener?.('change', handleMotionChange);
+      curtain.remove();
+    };
+  }, []);
   return <><Navbar/><main><Hero/><About/><Philosophy/><Direction/><Leadership/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
 }
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
