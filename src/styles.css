@@ -1891,3 +1891,213 @@ html.intro-boot .navbar-logo-target,
     transition: none;
   }
 }
+
+
+/* Baseera 3D Interactive Philosophy Mark & Auto-Revealed Scroll Hotspots */
+.philosophy-layout {
+  grid-template-columns: minmax(340px, 1.08fr) 0.92fr;
+  gap: clamp(28px, 5vw, 68px);
+}
+.bsr-3d-stage {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 520px;
+  min-height: 440px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  display: block;
+}
+.bsr-3d-stage.is-dragging {
+  cursor: grabbing;
+}
+.bsr-3d-viewport {
+  position: absolute;
+  inset: 0;
+  left: -14%;
+  display: grid;
+  place-items: center;
+  perspective: 960px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(24px) scale(0.92);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bsr-3d-stage.is-revealed .bsr-3d-viewport {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.bsr-3d-object {
+  position: relative;
+  width: 178px;
+  height: 210px;
+  transform-style: preserve-3d;
+  transition: transform 0.14s ease-out;
+}
+.bsr-3d-stage.is-dragging .bsr-3d-object {
+  transition: none;
+}
+.bsr-3d-slice {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: visible;
+}
+.bsr-3d-slice svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hotspot dots & leader lines (auto-revealed on scroll) */
+.bsr-hotspot {
+  position: absolute;
+  z-index: 4;
+  left: 52%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 999px;
+  border: 2px solid var(--midnight);
+  background: var(--honey);
+  color: var(--midnight);
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+.bsr-hotspot--top { top: 24%; transition-delay: 0.15s; }
+.bsr-hotspot--mid { top: 50%; transition-delay: 0.28s; }
+.bsr-hotspot--bot { top: 76%; transition-delay: 0.42s; }
+.bsr-3d-stage.is-revealed .bsr-hotspot {
+  opacity: 1;
+  transform: scale(1);
+}
+.bsr-hotspot.is-active {
+  background: var(--coral);
+  color: var(--barley);
+  transform: scale(1.12);
+}
+
+.bsr-hotspot-line {
+  position: absolute;
+  z-index: 3;
+  height: 1.5px;
+  background: var(--midnight);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.bsr-3d-stage.is-revealed .bsr-hotspot-line {
+  opacity: 0.85;
+  transform: scaleX(1);
+}
+
+.bsr-callout {
+  position: absolute;
+  z-index: 5;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  background: var(--midnight);
+  color: var(--barley);
+  border: 1.5px solid var(--midnight);
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(14px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+}
+.bsr-callout b {
+  color: var(--honey);
+  font-size: 10px;
+}
+.bsr-callout--top { top: calc(24% - 16px); transition-delay: 0.22s; }
+.bsr-callout--mid { top: calc(50% - 16px); transition-delay: 0.36s; }
+.bsr-callout--bot { top: calc(76% - 16px); transition-delay: 0.5s; }
+.bsr-3d-stage.is-revealed .bsr-callout {
+  opacity: 1;
+  transform: translateX(0);
+}
+.bsr-callout.is-active {
+  background: var(--honey);
+  color: var(--midnight);
+}
+.bsr-callout.is-active b {
+  color: var(--coral);
+}
+
+.bsr-3d-hint {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--midnight);
+}
+.bsr-3d-hint button {
+  padding: 5px 10px;
+  border: 1.5px solid var(--midnight);
+  border-radius: 999px;
+  background: var(--honey);
+  color: var(--midnight);
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bsr-3d-hint button:hover {
+  background: var(--coral);
+  color: var(--barley);
+}
+
+@media (max-width: 720px) {
+  .bsr-3d-stage {
+    max-width: 100%;
+    min-height: 410px;
+  }
+  .bsr-3d-viewport {
+    left: -34%;
+  }
+  .bsr-3d-object {
+    width: 132px;
+    height: 155px;
+  }
+  .bsr-callout {
+    right: 10px;
+    padding: 6px 9px;
+    font-size: 9.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bsr-3d-viewport,
+  .bsr-3d-object,
+  .bsr-hotspot,
+  .bsr-hotspot-line,
+  .bsr-callout {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}

@@ -133,12 +133,231 @@ const meanings = [
   {title:'Dua Ruang',subtitle:'See the Unseen',text:'Dari luar, isi di dalam belum tampak jelas. Kita masuk untuk belajar hingga memperoleh makna yang utuh, lalu keluar untuk menyebarkan ilmu yang telah didapatkan.'}
 ];
 function Philosophy() {
-  const [selected,setSelected]=useState(0);
-  return <section className="philosophy section-pad" id="filosofi"><SectionIntro number="02" label="FILOSOFI LOGO" title={<>Sebuah tanda,<br/><em>sebuah perjalanan.</em></>}/>
-    <div className="philosophy-layout"><div className="logo-stage"><div className="logo-stage-grid"/><Mark size={240} frame={C.blue} top={selected===1?C.yellow:C.cream} bottom={selected===1?C.coral:C.cream} className="hero-mark"/><span className="stage-label">BASEERA / BRAND MARK</span><span className="stage-arabic" lang="ar">بصيرة</span></div>
-    <div className="meaning-list">{meanings.map((item,i)=><button key={item.title} className={selected===i?'meaning-item meaning-active':'meaning-item'} onMouseEnter={()=>setSelected(i)} onFocus={()=>setSelected(i)} onClick={()=>setSelected(i)} aria-pressed={selected===i}><span className="meaning-number">0{i+1}</span><span className="meaning-copy"><strong>{item.title}</strong><small>{item.subtitle}</small>{selected===i&&<p>{item.text}</p>}</span><span className="meaning-arrow">↗</span></button>)}</div></div>
-  </section>;
+  const [selected, setSelected] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const [rot, setRot] = useState({ x: -10, y: 18 });
+  const [dragging, setDragging] = useState(false);
+  const stageRef = useRef(null);
+  const dragRef = useRef({ active: false, startX: 0, startY: 0, baseX: -10, baseY: 18 });
+
+  const presets = [
+    { x: -10, y: 18 },
+    { x: -6, y: -22 },
+    { x: 14, y: 26 }
+  ];
+
+  const hotspots = [
+    {
+      index: 0,
+      code: '01',
+      title: 'Inisial B — Basirah',
+      short: 'Kejernihan pandangan',
+      cls: 'bsr-hotspot--top',
+      calloutCls: 'bsr-callout--top',
+      lineStyle: { left: '54%', top: '24%', width: '16%' }
+    },
+    {
+      index: 1,
+      code: '02',
+      title: 'Dua Kitab Bertumpuk',
+      short: 'Al-Qur’an & Sunnah',
+      cls: 'bsr-hotspot--mid',
+      calloutCls: 'bsr-callout--mid',
+      lineStyle: { left: '56%', top: '50%', width: '14%' }
+    },
+    {
+      index: 2,
+      code: '03',
+      title: 'Dua Ruang',
+      short: 'See the Unseen',
+      cls: 'bsr-hotspot--bot',
+      calloutCls: 'bsr-callout--bot',
+      lineStyle: { left: '54%', top: '76%', width: '16%' }
+    }
+  ];
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return undefined;
+    if (!('IntersectionObserver' in window)) {
+      setRevealed(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setRevealed(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (dragging) return undefined;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return undefined;
+    const target = presets[selected] || presets[0];
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = (now - t0) / 1000;
+      const swayY = Math.sin(t * 0.9) * 8;
+      const swayX = Math.cos(t * 0.65) * 3.5;
+      setRot({ x: target.x + swayX, y: target.y + swayY });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [selected, dragging]);
+
+  const selectMeaning = (idx) => {
+    setSelected(idx);
+    setRevealed(true);
+    const p = presets[idx] || presets[0];
+    setRot({ x: p.x, y: p.y });
+  };
+
+  const onPointerDown = (e) => {
+    if (e.target.closest('button')) return;
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      startY: e.clientY,
+      baseX: rot.x,
+      baseY: rot.y
+    };
+    setDragging(true);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const onPointerMove = (e) => {
+    if (!dragRef.current.active) return;
+    const dx = e.clientX - dragRef.current.startX;
+    const dy = e.clientY - dragRef.current.startY;
+    const nextY = Math.max(-52, Math.min(52, dragRef.current.baseY + dx * 0.35));
+    const nextX = Math.max(-28, Math.min(28, dragRef.current.baseX - dy * 0.25));
+    setRot({ x: nextX, y: nextY });
+  };
+
+  const onPointerUp = (e) => {
+    if (!dragRef.current.active) return;
+    dragRef.current.active = false;
+    setDragging(false);
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+  };
+
+  const topFill = selected === 1 ? C.yellow : C.cream;
+  const bottomFill = selected === 1 ? C.coral : C.cream;
+  const depthLayers = 12;
+
+  return (
+    <section className="philosophy section-pad" id="filosofi">
+      <SectionIntro number="02" label="FILOSOFI LOGO" title={<>Sebuah tanda,<br/><em>sebuah perjalanan.</em></>} />
+      <div className="philosophy-layout">
+        <div
+          ref={stageRef}
+          className={`logo-stage bsr-3d-stage ${revealed ? 'is-revealed' : ''} ${dragging ? 'is-dragging' : ''}`}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+        >
+          <div className="logo-stage-grid" />
+          <span className="stage-label">BASEERA / 3D BRAND MARK</span>
+          <span className="stage-arabic" lang="ar">بصيرة</span>
+
+          <div className="bsr-3d-viewport" aria-label="Logo 3D Baseera interaktif, geser untuk memutar">
+            <div
+              className="bsr-3d-object"
+              style={{ transform: `rotateX(${rot.x.toFixed(2)}deg) rotateY(${rot.y.toFixed(2)}deg)` }}
+            >
+              {Array.from({ length: depthLayers }, (_, idx) => {
+                const z = (idx - (depthLayers - 1) / 2) * 3.2;
+                const isFront = idx === depthLayers - 1;
+                const isBack = idx === 0;
+                return (
+                  <div
+                    key={idx}
+                    className={`bsr-3d-slice ${isFront ? 'is-front' : ''} ${isBack ? 'is-back' : ''}`}
+                    style={{ transform: `translateZ(${z}px)` }}
+                  >
+                    <Mark
+                      size={210}
+                      frame={isFront || isBack ? C.blue : '#184F82'}
+                      top={isFront ? topFill : isBack ? C.cream : '#134470'}
+                      bottom={isFront ? bottomFill : isBack ? C.cream : '#134470'}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {hotspots.map((spot) => {
+            const active = selected === spot.index;
+            return (
+              <React.Fragment key={spot.code}>
+                <button
+                  type="button"
+                  className={`bsr-hotspot ${spot.cls} ${active ? 'is-active' : ''}`}
+                  aria-pressed={active}
+                  aria-label={`Petunjuk ${spot.code}: ${spot.title}`}
+                  onClick={() => selectMeaning(spot.index)}
+                >
+                  <span>{spot.code}</span>
+                </button>
+                <span className="bsr-hotspot-line" style={spot.lineStyle} aria-hidden="true" />
+                <button
+                  type="button"
+                  className={`bsr-callout ${spot.calloutCls} ${active ? 'is-active' : ''}`}
+                  onClick={() => selectMeaning(spot.index)}
+                >
+                  <b>{spot.code}</b>
+                  <span>{spot.short}</span>
+                </button>
+              </React.Fragment>
+            );
+          })}
+
+          <div className="bsr-3d-hint">
+            <span>Tarik / putar logo 3D</span>
+            <button type="button" onClick={() => selectMeaning((selected + 1) % 3)}>
+              Sudut berikutnya ↻
+            </button>
+          </div>
+        </div>
+
+        <div className="meaning-list">
+          {meanings.map((item, i) => (
+            <button
+              key={item.title}
+              className={selected === i ? 'meaning-item meaning-active' : 'meaning-item'}
+              onMouseEnter={() => selectMeaning(i)}
+              onFocus={() => selectMeaning(i)}
+              onClick={() => selectMeaning(i)}
+              aria-pressed={selected === i}
+            >
+              <span className="meaning-number">0{i + 1}</span>
+              <span className="meaning-copy">
+                <strong>{item.title}</strong>
+                <small>{item.subtitle}</small>
+                {selected === i && <p>{item.text}</p>}
+              </span>
+              <span className="meaning-arrow">↗</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
+
 function Direction() {
   return <><section className="motion section-pad" id="arah-gerak"><SectionIntro number="03" label="ARAH GERAK" title={<>Masuk untuk memahami.<br/><em>Keluar untuk berbagi.</em></>}><p>Filosofi dua ruang menjadi cara kami bergerak: belajar dengan sungguh-sungguh, meresapi makna, lalu membawa ilmu itu kembali ke tengah masyarakat.</p></SectionIntro>
     <div className="motion-cards"><article className="motion-card motion-blue"><span className="card-number">01 / INWARD</span><div className="arch-symbol"><span>↓</span></div><h3>Masuk untuk<br/><em>Belajar.</em></h3><p>Memberi ruang untuk bertanya, mengkaji, dan memahami hingga makna yang utuh dapat ditemukan.</p><span className="card-foot">MENERIMA · MEMAHAMI</span></article>
