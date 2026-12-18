@@ -200,6 +200,34 @@ function Footer() {
     <div className="footer-contact"><span className="footer-label">HUBUNGI BASEERA</span><a href="tel:+6281292796558">+62 812-9279-6558</a><small>Muhammad Rafi Syahid</small><a href="mailto:our.baseera@gmail.com">our.baseera@gmail.com ↗</a><p className="footer-address">Jl. Basuki Rahmat, Gang SMA 3, Perumahan Rabbani Residence Blok D7, Kelurahan Tegal Besar, Kecamatan Kaliwates, Kabupaten Jember.</p><span className="footer-arabic" lang="ar">بصيرة</span></div>
   </div><div className="footer-bottom"><span>© 2026 Digital System Baseera. All Right Reserved.</span><span>SEE BEYOND THE SURFACE.</span></div></footer>;
 }
+
+function CinematicIntro() {
+  const [visible, setVisible] = useState(() => {
+    try { return !sessionStorage.getItem('baseera-intro-seen'); } catch { return true; }
+  });
+  const [closing, setClosing] = useState(false);
+  useEffect(() => {
+    if (!visible) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = window.setTimeout(() => finish(), reduced ? 900 : 5100);
+    return () => window.clearTimeout(timer);
+  }, [visible]);
+  const finish = () => {
+    try { sessionStorage.setItem('baseera-intro-seen', '1'); } catch {}
+    setClosing(true);
+    window.setTimeout(() => setVisible(false), 850);
+  };
+  if (!visible) return null;
+  return <div className={`cinematic-intro ${closing ? 'cinematic-intro-closing' : ''}`} role="dialog" aria-label="Opening BASEERA" aria-modal="true">
+    <div className="intro-curtain intro-curtain-left" aria-hidden="true"/>
+    <div className="intro-curtain intro-curtain-right" aria-hidden="true"/>
+    <div className="intro-stage" aria-hidden="true">
+      <div className="intro-arch"><span className="intro-star">✳</span><Mark size={112} top={C.cream} bottom={C.cream} className="intro-mark"/><span className="intro-word">BASEERA</span><span className="intro-tagline">See the Unseen.</span><span className="intro-rule"/></div>
+    </div>
+    <div className="intro-floor-light" aria-hidden="true"/>
+    <button className="intro-skip" type="button" onClick={finish}>Lewati intro <span>↗</span></button>
+  </div>;
+}
 function App() {
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -324,6 +352,6 @@ function App() {
       curtain.remove();
     };
   }, []);
-  return <><Navbar/><main><Hero/><About/><Philosophy/><Direction/><Leadership/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
+  return <><CinematicIntro/><Navbar/><main><Hero/><About/><Philosophy/><Direction/><Leadership/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
 }
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
