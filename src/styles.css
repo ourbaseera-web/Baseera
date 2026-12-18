@@ -17,8 +17,8 @@ button { font: inherit; }
 ::selection { color: var(--midnight); background: var(--honey); }
 .navbar { height: 82px; background: var(--barley); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(15,60,101,.13); }
 .nav-inner { max-width: 1440px; height: 100%; padding: 0 6.2%; margin: auto; display: flex; align-items: center; justify-content: space-between; }
-.wordmark { display: inline-flex; align-items: center; gap: 3px; color: var(--midnight); font-size: 29px; font-weight: 700; letter-spacing: -2px; line-height: 1; }
-.wordmark svg { flex: 0 0 auto; color: var(--midnight); }
+.wordmark { display: inline-flex; align-items: center; gap: 4px; color: var(--midnight); font-size: 29px; font-weight: 700; letter-spacing: -2px; line-height: 1; }
+.wordmark svg { flex: 0 0 auto; color: var(--midnight); width: auto; height: 32px; display: block; }
 .wordmark-light { color: var(--barley); }
 .wordmark-light svg { color: var(--barley); }
 .nav-links { display: flex; align-items: center; gap: clamp(17px,2.5vw,38px); font-size: 12px; font-weight: 500; }
@@ -69,7 +69,7 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--coral); }
 .philosophy-layout { margin: 65px 0 0 180px; display: grid; grid-template-columns: minmax(300px,.9fr) 1.1fr; gap: 9%; align-items: center; }
 .logo-stage { aspect-ratio: 1; max-width: 430px; background: var(--barley); color: var(--midnight); display: grid; place-items: center; position: relative; overflow: hidden; }
 .logo-stage-grid { position: absolute; inset: 0; opacity: .3; border: 1px solid var(--midnight); background-color: transparent; }
-.hero-mark { position: relative; z-index: 1; width: min(68%,360px); height: auto; }
+.hero-mark { position: relative; z-index: 1; width: min(56%,240px); height: auto; }
 .stage-label,.stage-arabic { position: absolute; z-index: 2; font-size: 8px; letter-spacing: 1.5px; }
 .stage-label { bottom: 17px; left: 18px; }
 .stage-arabic { top: 17px; right: 18px; font-size: 16px; }
@@ -378,7 +378,6 @@ body { color: var(--midnight); background: var(--barley); }
 .about-details article { padding-top:4px; }
 .about-details h3,.principle-grid h3 { letter-spacing:-1.3px; }
 .philosophy { position:relative; overflow:hidden; }
-.philosophy::before { content:"B."; position:absolute; right:-.04em; top:-.38em; font-size:clamp(240px,42vw,620px); line-height:1; font-weight:700; letter-spacing:-.09em; color:rgba(255,242,207,.035); pointer-events:none; }
 .philosophy > * { position:relative; }
 .logo-stage { border:1px solid rgba(15,60,101,.2); }
 .logo-stage-grid { opacity:.55; }
@@ -704,18 +703,18 @@ body { color: var(--midnight); background: var(--barley); }
 }
 
 
-/* BASEERA signature watermark — an outlined geometric B engraved into section backgrounds. */
+/* BASEERA signature watermark — exact Baseera geometric B mark softly integrated into section backgrounds. */
 .about,.motion,.principles,.leadership {
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='500' viewBox='0 0 420 500'%3E%3Cg fill='none' stroke='%230F3C65' stroke-width='2.2' stroke-opacity='.10'%3E%3Cpath d='M105 55V445 M105 55H222C325 55 325 210 222 210H105 M105 210H242C360 210 360 445 242 445H105'/%3E%3Cpath d='M125 75V425 M125 75H218C298 75 298 190 218 190H125 M125 230H238C332 230 332 425 238 425H125'/%3E%3Cpath d='M72 35H255 M72 465H275' stroke-opacity='.07'/%3E%3Ccircle cx='105' cy='55' r='7'/%3E%3Ccircle cx='105' cy='445' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='400' viewBox='0 0 85 100'%3E%3Cpath fill='%230F3C65' fill-opacity='.055' fill-rule='evenodd' d='M0 0H85V100H0Z M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z'/%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:right 7% center;
-  background-size:clamp(220px,34vw,440px) auto;
+  background-size:clamp(190px,28vw,340px) auto;
 }
 .philosophy {
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='500' viewBox='0 0 420 500'%3E%3Cg fill='none' stroke='%23FFF2CF' stroke-width='2.2' stroke-opacity='.10'%3E%3Cpath d='M105 55V445 M105 55H222C325 55 325 210 222 210H105 M105 210H242C360 210 360 445 242 445H105'/%3E%3Cpath d='M125 75V425 M125 75H218C298 75 298 190 218 190H125 M125 230H238C332 230 332 425 238 425H125'/%3E%3Cpath d='M72 35H255 M72 465H275' stroke-opacity='.07'/%3E%3Ccircle cx='105' cy='55' r='7'/%3E%3Ccircle cx='105' cy='445' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='400' viewBox='0 0 85 100'%3E%3Cpath fill='%23FFF2CF' fill-opacity='.065' fill-rule='evenodd' d='M0 0H85V100H0Z M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z'/%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:right 7% center;
-  background-size:clamp(220px,34vw,440px) auto;
+  background-size:clamp(190px,28vw,340px) auto;
 }
 @media (max-width:720px) {
   .about,.philosophy,.motion,.principles,.leadership {
@@ -815,15 +814,15 @@ body { color: var(--midnight); background: var(--barley); }
   .nav-pill-track { gap:2px; padding:4px; }
   .nav-pill { min-height:35px; padding:0 9px; font-size:9px; }
   .nav-cta { min-height:40px; padding:0 12px; font-size:10px; gap:7px; }
-  .wordmark { font-size:25px; }
-  .wordmark svg { width:36px; height:36px; }
+  .wordmark { font-size:25px; gap:4px; }
+  .wordmark svg { width:auto; height:28px; }
 }
 @media (max-width:720px) {
   .navbar { height:70px; }
   .nav-inner { padding:0 22px; gap:12px; }
-  .wordmark { gap:0; }
+  .wordmark { gap:4px; }
   .wordmark span { display:inline; font-size:25px; }
-  .wordmark svg { width:36px; height:36px; }
+  .wordmark svg { width:auto; height:28px; }
   .menu-toggle {
     display:flex;
     flex-direction:column;

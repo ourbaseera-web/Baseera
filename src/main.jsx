@@ -5,16 +5,34 @@ import './styles.css';
 
 const C = { blue: '#0F3C65', cream: '#FFF2CF', yellow: '#FFD84D', coral: '#FF5B3E' };
 
-function Mark({ size = 48, className = '', top = C.cream, bottom = C.cream }) {
-  return <svg className={className} width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Logomark Baseera">
-    <rect x="3" y="3" width="94" height="94" rx="3" fill="none" stroke="currentColor" strokeWidth="5" />
-    <path d="M24 17h19c15 0 24 7 24 18s-9 18-24 18H24V17Z" fill={top} stroke={C.blue} strokeWidth="3.5" strokeLinejoin="round" />
-    <path d="M24 53h24c16 0 25 7 25 19S64 91 48 91H24V53Z" fill={bottom} stroke={C.blue} strokeWidth="3.5" strokeLinejoin="round" />
-    <path d="M31 24h12c8 0 13 4 13 11s-5 11-13 11H31V24Zm0 36h17c9 0 14 4 14 12s-5 12-14 12H31V60Z" fill={C.blue} />
-  </svg>;
+function Mark({ size = 40, className = '', frame = 'currentColor', top = null, bottom = null }) {
+  const hasCustomFills = top !== null || bottom !== null;
+  const width = typeof size === 'number' ? Number((size * 0.85).toFixed(2)) : size;
+  return (
+    <svg className={className} width={width} height={size} viewBox="0 0 85 100" role="img" aria-label="Logomark Baseera">
+      {hasCustomFills ? (
+        <>
+          <rect width="85" height="100" fill={frame} />
+          <path d="M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z" fill={top ?? 'none'} />
+          <path d="M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z" fill={bottom ?? 'none'} />
+        </>
+      ) : (
+        <path
+          fill={frame}
+          fillRule="evenodd"
+          d="M0 0H85V100H0Z M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z"
+        />
+      )}
+    </svg>
+  );
 }
 function Wordmark({ light = false, className = '', id, tabIndex }) {
-  return <a id={id} tabIndex={tabIndex} className={`wordmark ${light ? 'wordmark-light' : ''} ${className}`} href="#beranda" aria-label="Baseera, kembali ke beranda"><Mark size={42}/><span>aseera</span></a>;
+  return (
+    <a id={id} tabIndex={tabIndex} className={`wordmark ${light ? 'wordmark-light' : ''} ${className}`} href="#beranda" aria-label="Baseera, kembali ke beranda">
+      <Mark size={32} frame={light ? C.cream : C.blue} />
+      <span>aseera</span>
+    </a>
+  );
 }
 
 const nav = [['Beranda', '#beranda'], ['Tentang', '#tentang'], ['Filosofi Logo', '#filosofi'], ['Arah Gerak', '#arah-gerak'], ['Kepengurusan', '#kepengurusan'], ['Kontak', '#kontak']];
@@ -85,7 +103,7 @@ function TileArt({ kind, fg }) {
   if (kind === 'arch') return <svg viewBox="0 0 100 100"><path d="M18 88V48a32 32 0 0 1 64 0v40M35 88V50a15 15 0 0 1 30 0v38" fill="none" stroke={fg} strokeWidth="8"/></svg>;
   if (kind === 'steps') return <svg viewBox="0 0 100 100"><path d="M14 83h24V64h20V45h20V26h10" fill="none" stroke={fg} strokeWidth="9"/></svg>;
   if (kind === 'star') return <svg viewBox="0 0 100 100"><path d="M50 5 60 39 95 50 60 61 50 95 40 61 5 50 40 39Z" fill={fg}/></svg>;
-  return <Mark size="100%" top={fg} bottom={fg}/>;
+  return <Mark size="100%" frame={fg} />;
 }
 function HeroTiles() {
   const [active, setActive] = useState(-1);
@@ -117,7 +135,7 @@ const meanings = [
 function Philosophy() {
   const [selected,setSelected]=useState(0);
   return <section className="philosophy section-pad" id="filosofi"><SectionIntro number="02" label="FILOSOFI LOGO" title={<>Sebuah tanda,<br/><em>sebuah perjalanan.</em></>}/>
-    <div className="philosophy-layout"><div className="logo-stage"><div className="logo-stage-grid"/><Mark size="min(68%, 360px)" top={selected===1?C.yellow:C.cream} bottom={selected===1?C.coral:C.cream} className="hero-mark"/><span className="stage-label">BASEERA / BRAND MARK</span><span className="stage-arabic" lang="ar">بصيرة</span></div>
+    <div className="philosophy-layout"><div className="logo-stage"><div className="logo-stage-grid"/><Mark size={240} frame={C.blue} top={selected===1?C.yellow:C.cream} bottom={selected===1?C.coral:C.cream} className="hero-mark"/><span className="stage-label">BASEERA / BRAND MARK</span><span className="stage-arabic" lang="ar">بصيرة</span></div>
     <div className="meaning-list">{meanings.map((item,i)=><button key={item.title} className={selected===i?'meaning-item meaning-active':'meaning-item'} onMouseEnter={()=>setSelected(i)} onFocus={()=>setSelected(i)} onClick={()=>setSelected(i)} aria-pressed={selected===i}><span className="meaning-number">0{i+1}</span><span className="meaning-copy"><strong>{item.title}</strong><small>{item.subtitle}</small>{selected===i&&<p>{item.text}</p>}</span><span className="meaning-arrow">↗</span></button>)}</div></div>
   </section>;
 }
