@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
@@ -215,8 +215,227 @@ function shouldPlayIntro() {
   }
 }
 
+function createVelvetGrainPattern(ctx) {
+  const tile = document.createElement('canvas');
+  tile.width = 96;
+  tile.height = 96;
+  const tctx = tile.getContext('2d');
+  if (!tctx) return null;
+  const img = tctx.createImageData(96, 96);
+  const d = img.data;
+  let seed = 1337;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let y = 0; y < 96; y++) {
+    for (let x = 0; x < 96; x++) {
+      const i = (y * 96 + x) * 4;
+      const nap = (rand() * 0.72 + (x % 3 === 0 ? 0.28 : 0.12)) * 255;
+      d[i] = nap;
+      d[i + 1] = nap;
+      d[i + 2] = nap;
+      d[i + 3] = 255;
+    }
+  }
+  tctx.putImageData(img, 0, 0);
+  return ctx.createPattern(tile, 'repeat');
+}
+
+function clampVal(v, min, max) {
+  return v < min ? min : v > max ? max : v;
+}
+
+function smoothstep(edge0, edge1, x) {
+  const t = clampVal((x - edge0) / (edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
+function smootherstep(x) {
+  const t = clampVal(x, 0, 1);
+  return t * t * t * (t * (t * 6 - 15) + 10);
+}
+
+function renderVelvetCurtains(ctx, W, H, elapsedSec, grainPattern) {
+  ctx.clearRect(0, 0, W, H);
+
+  const openStart = 0.32;
+  const openDur = 1.6;
+  const rawP = clampVal((elapsedSec - openStart) / openDur, 0, 1);
+  if (rawP >= 1) return false;
+
+  const halfW = W * 0.5;
+  const COLS = W < 640 ? 34 : 52;
+  const ROWS = W < 640 ? 16 : 22;
+  const PLEATS = W < 640 ? 5.5 : 7.5;
+  const sampleStops = [0, 0.25, 0.5, 0.75, 1];
+
+  const computeVertex = (side, u, v) => {
+    const vLag = 0.16 * Math.pow(v, 1.35) + 0.04 * Math.sin(v * Math.PI);
+    const localP = clampVal(rawP * 1.24 - vLag, 0, 1);
+    const ease = smootherstep(localP);
+    const vel = Math.sin(ease * Math.PI);
+
+    const outerX = -0.18 * W;
+    const closedInner = halfW + 2.5;
+    const openInner = -0.14 * W;
+    const swoop = Math.sin(ease * Math.PI) * Math.sin(v * Math.PI * 0.92) * W * 0.052;
+    const innerEdge = closedInner + (openInner - closedInner) * ease - swoop;
+
+    const uGathered = u + 0.04 * ease * Math.sin(u * Math.PI * 2);
+    const baseX = outerX + (innerEdge - outerX) * uGathered;
+
+    const sideOffset = side === 1 ? 0.92 : 0;
+    const ripplePhase = Math.sin(v * 2.85 - elapsedSec * 3.6 + sideOffset) * (0.14 + 0.6 * vel);
+    const foldAngle = u * PLEATS * Math.PI * 2 + ripplePhase + sideOffset;
+
+    const z = Math.sin(foldAngle) * 0.82 + Math.sin(foldAngle * 2.0 + 0.85) * 0.18;
+    const dzdu = Math.cos(foldAngle) * 0.82 + Math.cos(foldAngle * 2.0 + 0.85) * 0.36;
+
+    const idleBreeze = (1 - ease) * Math.sin(elapsedSec * 2.4 + u * 5.0 + v * 2.5 + sideOffset) * 3.2 * (0.18 + 0.82 * v);
+    const pullSway = vel * Math.sin(u * 8.5 - elapsedSec * 8.8 + v * 3.2) * 15.0 * (0.22 + 0.78 * v);
+    const pleatVolumeX = Math.cos(foldAngle) * (7.5 + 9.5 * v) * (1 - 0.35 * ease);
+
+    const localX = baseX + (idleBreeze + pullSway + pleatVolumeX) * (0.28 + 0.72 * u);
+    const screenX = side === -1 ? localX : W - localX;
+    const screenY = -8 + (H + 24) * v + Math.sin(foldAngle) * 5.5 * v * v;
+
+    return { x: screenX, y: screenY, z, dzdu, ease, vel };
+  };
+
+  const shadeVelvet = (u, v, z, dzdu) => {
+    const depth = (z + 1) * 0.5;
+    const ao = 0.22 + 0.78 * Math.pow(depth, 0.85);
+    const nx = clampVal(dzdu / 1.15, -1, 1);
+    const innerFace = clampVal(nx * 0.52 + 0.5, 0, 1);
+    const sheen = Math.pow(Math.abs(nx), 1.55) * (0.35 + 0.65 * depth) * 0.58;
+
+    const topShade = 0.56 + 0.44 * smoothstep(0, 0.16, v);
+    const botShade = 1.0 - 0.22 * smoothstep(0.82, 1.0, v);
+    const diffuse = (0.32 + 0.68 * innerFace) * ao * topShade * botShade;
+
+    let r = 4 + 11 * diffuse + 34 * sheen * topShade;
+    let g = 16 + 44 * diffuse + 54 * sheen * topShade;
+    let b = 32 + 69 * diffuse + 66 * sheen * topShade;
+
+    const edgeProx = Math.pow(clampVal((u - 0.76) / 0.24, 0, 1), 2.15);
+    const glowFactor = 0.14 + 0.48 * Math.sin(rawP * Math.PI);
+    const rim = edgeProx * glowFactor * (0.38 + 0.62 * depth) * (0.55 + 0.45 * Math.sin(v * Math.PI));
+    r += (255 - r) * rim * 0.56;
+    g += (218 - g) * rim * 0.50;
+    b += (110 - b) * rim * 0.30;
+
+    return `rgb(${r | 0},${g | 0},${b | 0})`;
+  };
+
+  for (const side of [-1, 1]) {
+    const grid = new Array(COLS + 1);
+    for (let c = 0; c <= COLS; c++) {
+      const u = c / COLS;
+      const colPts = new Array(ROWS + 1);
+      for (let r = 0; r <= ROWS; r++) {
+        colPts[r] = computeVertex(side, u, r / ROWS);
+      }
+      grid[c] = colPts;
+    }
+
+    const innerCol = grid[COLS];
+    let onScreen = false;
+    for (let r = 0; r <= ROWS; r++) {
+      if ((side === -1 && innerCol[r].x > -48) || (side === 1 && innerCol[r].x < W + 48)) {
+        onScreen = true;
+        break;
+      }
+    }
+    if (!onScreen) continue;
+
+    const shadowAlpha = 1 - smoothstep(0.82, 1.0, rawP);
+    if (shadowAlpha > 0.01) {
+      const shadowLayers = [
+        [44, 0.05 * shadowAlpha],
+        [24, 0.09 * shadowAlpha],
+        [10, 0.14 * shadowAlpha]
+      ];
+      for (const [offset, alpha] of shadowLayers) {
+        ctx.beginPath();
+        const outerCol = grid[0];
+        ctx.moveTo(outerCol[0].x, outerCol[0].y);
+        for (let r = 0; r <= ROWS; r++) {
+          ctx.lineTo(innerCol[r].x + (side === -1 ? offset : -offset), innerCol[r].y);
+        }
+        ctx.lineTo(outerCol[ROWS].x, outerCol[ROWS].y);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(15, 60, 101, ${alpha.toFixed(3)})`;
+        ctx.fill();
+      }
+    }
+
+    for (let c = 0; c < COLS; c++) {
+      const leftPts = grid[c];
+      const rightPts = grid[c + 1];
+      const uMid = (c + 0.5) / COLS;
+
+      const topMidX = (leftPts[0].x + rightPts[0].x) * 0.5;
+      const botMidX = (leftPts[ROWS].x + rightPts[ROWS].x) * 0.5;
+      const grad = ctx.createLinearGradient(topMidX, 0, botMidX, H);
+
+      for (const sv of sampleStops) {
+        const rIdx = Math.round(sv * ROWS);
+        const pL = leftPts[rIdx];
+        const pR = rightPts[rIdx];
+        const zMid = (pL.z + pR.z) * 0.5;
+        const dzMid = (pL.dzdu + pR.dzdu) * 0.5;
+        grad.addColorStop(sv, shadeVelvet(uMid, sv, zMid, dzMid));
+      }
+
+      const pad = side === -1 ? 0.9 : -0.9;
+      ctx.beginPath();
+      ctx.moveTo(leftPts[0].x - pad * 0.5, leftPts[0].y);
+      for (let r = 1; r <= ROWS; r++) {
+        ctx.lineTo(leftPts[r].x - pad * 0.5, leftPts[r].y);
+      }
+      for (let r = ROWS; r >= 0; r--) {
+        ctx.lineTo(rightPts[r].x + pad * 0.5, rightPts[r].y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    if (grainPattern) {
+      ctx.save();
+      ctx.beginPath();
+      const outerCol = grid[0];
+      ctx.moveTo(outerCol[0].x, outerCol[0].y);
+      for (let r = 0; r <= ROWS; r++) ctx.lineTo(innerCol[r].x, innerCol[r].y);
+      for (let r = ROWS; r >= 0; r--) ctx.lineTo(outerCol[r].x, outerCol[r].y);
+      ctx.closePath();
+      ctx.clip();
+      ctx.globalAlpha = 0.055;
+      ctx.globalCompositeOperation = 'overlay';
+      ctx.fillStyle = grainPattern;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(innerCol[0].x, innerCol[0].y);
+    for (let r = 1; r <= ROWS; r++) {
+      ctx.lineTo(innerCol[r].x, innerCol[r].y);
+    }
+    ctx.strokeStyle = `rgba(255, 216, 77, ${(0.22 + 0.34 * Math.sin(rawP * Math.PI)).toFixed(3)})`;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  return true;
+}
+
 function CinematicIntro() {
   const [visible, setVisible] = useState(shouldPlayIntro);
+  const canvasRef = useRef(null);
 
   useLayoutEffect(() => {
     if (!visible) return undefined;
@@ -224,13 +443,14 @@ function CinematicIntro() {
     const introEl = document.getElementById('baseera-intro');
     const introLogo = document.getElementById('intro-logo');
     const targetLogo = document.querySelector('.navbar-logo-target');
+    const canvas = canvasRef.current;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let timers = [];
-    let raf1 = 0;
-    let raf2 = 0;
+    let rafId = 0;
     let cancelled = false;
     let finished = false;
+    let resizeHandler = null;
 
     const cleanupClasses = () => {
       targetLogo?.classList.remove('intro-hidden');
@@ -241,12 +461,14 @@ function CinematicIntro() {
     const finish = () => {
       if (finished || cancelled) return;
       finished = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (resizeHandler) window.removeEventListener('resize', resizeHandler);
       try { sessionStorage.setItem('baseera_intro_seen', 'true'); } catch {}
       cleanupClasses();
       setVisible(false);
     };
 
-    if (!introEl || !introLogo || !targetLogo || reducedMotion) {
+    if (!introEl || !introLogo || !targetLogo || !canvas || reducedMotion) {
       finish();
       return undefined;
     }
@@ -260,7 +482,6 @@ function CinematicIntro() {
       }
       if (cancelled || finished) return;
 
-      // Pastikan halaman berada di bagian paling atas saat tirai terbuka
       try {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       } catch {
@@ -270,6 +491,26 @@ function CinematicIntro() {
       document.body.classList.add('intro-active');
       targetLogo.classList.add('intro-hidden');
       document.documentElement.classList.remove('intro-boot');
+
+      const ctx = canvas.getContext('2d');
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
+      const setupCanvasSize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewW = window.innerWidth;
+        viewH = window.innerHeight;
+        canvas.width = Math.round(viewW * dpr);
+        canvas.height = Math.round(viewH * dpr);
+        canvas.style.width = `${viewW}px`;
+        canvas.style.height = `${viewH}px`;
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      setupCanvasSize();
+      resizeHandler = setupCanvasSize;
+      window.addEventListener('resize', resizeHandler);
+      const grainPattern = ctx ? createVelvetGrainPattern(ctx) : null;
+
+      if (ctx) renderVelvetCurtains(ctx, viewW, viewH, 0, grainPattern);
 
       const targetRect = targetLogo.getBoundingClientRect();
       const desiredScale = window.innerWidth < 768 ? 1.45 : 2.25;
@@ -283,49 +524,47 @@ function CinematicIntro() {
       introLogo.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(${startScale})`;
       void introEl.offsetWidth;
 
-      // Pengaman otomatis agar layar tidak pernah terkunci
-      timers.push(window.setTimeout(finish, 5000));
+      timers.push(window.setTimeout(finish, 5200));
 
-      // Tunggu 2 frame agar tirai tertutup tergambar sempurna sebelum mulai tersibak
-      raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => {
-          if (cancelled || finished) return;
+      const startTime = performance.now();
+      const tickCurtain = (now) => {
+        if (cancelled || finished) return;
+        const elapsedSec = (now - startTime) / 1000;
+        const stillActive = ctx ? renderVelvetCurtains(ctx, viewW, viewH, elapsedSec, grainPattern) : false;
+        if (stillActive) {
+          rafId = requestAnimationFrame(tickCurtain);
+        }
+      };
+      rafId = requestAnimationFrame(tickCurtain);
 
-          // 1. Tahan tirai tertutup 0.30 detik agar tampak dramatis, lalu buka penuh
-          timers.push(window.setTimeout(() => {
-            introEl.classList.add('is-opening');
-          }, 300));
+      timers.push(window.setTimeout(() => {
+        introEl.classList.add('is-opening');
+      }, 300));
 
-          // 2. Hanya logo horizontal Baseera muncul bersih di tengah latar Barley White
-          timers.push(window.setTimeout(() => {
-            introLogo.classList.add('is-visible');
-          }, 640));
+      timers.push(window.setTimeout(() => {
+        introLogo.classList.add('is-visible');
+      }, 720));
 
-          // 3. Logo mengecil & meluncur mulus ke pojok kiri atas navbar
-          timers.push(window.setTimeout(() => {
-            const freshTarget = targetLogo.getBoundingClientRect();
-            introEl.classList.add('is-gliding');
-            introLogo.classList.add('is-gliding');
-            introLogo.style.transform = `translate3d(${freshTarget.left}px, ${freshTarget.top}px, 0) scale(1)`;
-          }, 1650));
+      timers.push(window.setTimeout(() => {
+        const freshTarget = targetLogo.getBoundingClientRect();
+        introEl.classList.add('is-gliding');
+        introLogo.classList.add('is-gliding');
+        introLogo.style.transform = `translate3d(${freshTarget.left}px, ${freshTarget.top}px, 0) scale(1)`;
+      }, 1820));
 
-          // 4. Latar Barley White memudar halus memperlihatkan seluruh halaman
-          timers.push(window.setTimeout(() => {
-            introEl.classList.add('is-fading');
-          }, 1900));
+      timers.push(window.setTimeout(() => {
+        introEl.classList.add('is-fading');
+      }, 2080));
 
-          // 5. Handoff mulus ke logo navbar asli & lepaskan overlay
-          timers.push(window.setTimeout(finish, 2720));
-        });
-      });
+      timers.push(window.setTimeout(finish, 2900));
     };
 
     start();
 
     return () => {
       cancelled = true;
-      if (raf1) cancelAnimationFrame(raf1);
-      if (raf2) cancelAnimationFrame(raf2);
+      if (rafId) cancelAnimationFrame(rafId);
+      if (resizeHandler) window.removeEventListener('resize', resizeHandler);
       timers.forEach(window.clearTimeout);
       if (finished) {
         cleanupClasses();
@@ -342,8 +581,7 @@ function CinematicIntro() {
     <div id="baseera-intro" aria-hidden="true">
       <div className="intro-backdrop" />
       <div className="intro-seam-glow" />
-      <div className="intro-curtain intro-curtain--left" />
-      <div className="intro-curtain intro-curtain--right" />
+      <canvas ref={canvasRef} className="intro-curtain-canvas" />
       <Wordmark id="intro-logo" className="intro-logo" tabIndex={-1} />
     </div>,
     document.body

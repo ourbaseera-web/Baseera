@@ -1239,7 +1239,7 @@ body { color: var(--midnight); background: var(--barley); }
 }
 
 
-/* Premium curtain opening: Midnight Blue velvet reveal + logo-to-navbar glide */
+/* Premium curtain opening: Physics-simulated Midnight Blue velvet cloth + logo-to-navbar glide */
 html.intro-boot {
   overflow: hidden;
   background: #0F3C65;
@@ -1273,10 +1273,10 @@ html.intro-boot .navbar-logo-target,
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 242, 207, 0.15) 38%, transparent 72%),
+    radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 242, 207, 0.18) 38%, transparent 72%),
     #FFF2CF;
   opacity: 1;
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 #baseera-intro.is-fading .intro-backdrop {
   opacity: 0;
@@ -1288,16 +1288,16 @@ html.intro-boot .navbar-logo-target,
   top: 0;
   bottom: 0;
   left: 50%;
-  width: min(32vw, 340px);
+  width: min(38vw, 420px);
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 216, 77, 0.48) 0%,
-    rgba(255, 242, 207, 0.18) 38%,
-    rgba(255, 242, 207, 0) 72%
+    rgba(255, 216, 77, 0.52) 0%,
+    rgba(255, 242, 207, 0.22) 40%,
+    rgba(255, 242, 207, 0) 74%
   );
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.55s ease;
   pointer-events: none;
 }
 #baseera-intro.is-opening .intro-seam-glow {
@@ -1307,73 +1307,14 @@ html.intro-boot .navbar-logo-target,
   opacity: 0;
 }
 
-.intro-curtain {
-  position: absolute;
-  z-index: 4;
-  top: -4%;
-  bottom: -4%;
-  width: 52%;
-  overflow: hidden;
-  background-color: #0F3C65;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(4, 21, 38, 0.65) 0px,
-      rgba(15, 60, 101, 0.14) 26px,
-      rgba(42, 99, 148, 0.32) 48px,
-      rgba(15, 60, 101, 0.1) 70px,
-      rgba(4, 21, 38, 0.62) 94px
-    ),
-    linear-gradient(
-      180deg,
-      rgba(3, 17, 32, 0.55) 0%,
-      rgba(15, 60, 101, 0) 20%,
-      rgba(15, 60, 101, 0) 78%,
-      rgba(3, 17, 32, 0.45) 100%
-    );
-  will-change: transform;
-  transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
-}
-
-.intro-curtain::before {
-  content: "";
+.intro-curtain-canvas {
   position: absolute;
   inset: 0;
-  opacity: 0.45;
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0 6%,
-    rgba(255, 242, 207, 0.14) 7%,
-    rgba(0, 0, 0, 0.2) 9%,
-    transparent 12%
-  );
-  animation: curtainFabricRipple 0.9s ease-in-out infinite alternate;
-}
-
-.intro-curtain--left {
-  left: 0;
-  transform-origin: top left;
-  border-right: 2px solid rgba(255, 216, 77, 0.32);
-  box-shadow: inset -22px 0 36px rgba(3, 16, 30, 0.5);
-}
-
-.intro-curtain--right {
-  right: 0;
-  transform-origin: top right;
-  border-left: 2px solid rgba(255, 216, 77, 0.32);
-  box-shadow: inset 22px 0 36px rgba(3, 16, 30, 0.5);
-}
-
-#baseera-intro.is-opening .intro-curtain--left {
-  transform: translate3d(-108%, 0, 0) skewX(-3deg);
-}
-#baseera-intro.is-opening .intro-curtain--right {
-  transform: translate3d(108%, 0, 0) skewX(3deg);
-}
-
-@keyframes curtainFabricRipple {
-  from { transform: translateX(-0.6%) skewX(-0.25deg); opacity: 0.32; }
-  to   { transform: translateX(0.6%) skewX(0.25deg); opacity: 0.58; }
+  z-index: 4;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 #intro-logo {
@@ -1392,7 +1333,7 @@ html.intro-boot .navbar-logo-target,
 }
 #intro-logo.is-visible {
   opacity: 1;
-  transition: opacity 0.45s ease-out;
+  transition: opacity 0.5s ease-out;
 }
 #intro-logo.is-gliding {
   z-index: 6;
@@ -1400,13 +1341,9 @@ html.intro-boot .navbar-logo-target,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-curtain,
   .intro-backdrop,
   .intro-seam-glow,
   #intro-logo.is-gliding {
     transition: none;
-  }
-  .intro-curtain::before {
-    animation: none;
   }
 }
