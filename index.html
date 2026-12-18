@@ -12,19 +12,18 @@
     <title>Baseera — See the Unseen</title>
     <script>
       (() => {
-        const DEV_ALWAYS_PLAY = true;
+        const DEV_ALWAYS_PLAY = true; // Ubah ke false saat siap rilis agar intro hanya tampil 1x per sesi
         window.__BASEERA_INTRO_DEV_ALWAYS_PLAY__ = DEV_ALWAYS_PLAY;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let alreadySeen = false;
         try { alreadySeen = sessionStorage.getItem('baseera_intro_seen') === 'true'; } catch {}
         if (!reduced && (DEV_ALWAYS_PLAY || !alreadySeen)) {
           document.documentElement.classList.add('intro-boot');
-          // Last-resort recovery if the app bundle fails before React can mount the intro.
           window.setTimeout(() => {
             document.documentElement.classList.remove('intro-boot');
             document.body?.classList.remove('intro-active');
             document.querySelector('.navbar-logo-target')?.classList.remove('intro-hidden');
-          }, 8500);
+          }, 5000);
         }
       })();
     </script>
