@@ -264,15 +264,15 @@ function CinematicIntro() {
 
       requestAnimationFrame(() => {
         introEl.classList.add('is-opening');
-        timers.push(window.setTimeout(() => introLogo.classList.add('is-visible'), 350));
+        timers.push(window.setTimeout(() => introLogo.classList.add('is-visible'), 1550));
         timers.push(window.setTimeout(() => {
           const freshTarget = targetLogo.getBoundingClientRect();
           introEl.classList.add('is-gliding');
           introLogo.classList.add('is-gliding');
           introLogo.style.transform = `translate3d(${freshTarget.left}px, ${freshTarget.top}px, 0) scale(1)`;
-        }, 1250));
-        timers.push(window.setTimeout(() => introEl.classList.add('is-fading'), 1550));
-        timers.push(window.setTimeout(finish, 2400));
+        }, 4800));
+        timers.push(window.setTimeout(() => introEl.classList.add('is-fading'), 5250));
+        timers.push(window.setTimeout(finish, 6250));
       });
     };
 
@@ -289,8 +289,8 @@ function CinematicIntro() {
     <div id="baseera-intro" aria-hidden="true">
       <div className="intro-backdrop"/>
       <div className="intro-seam-glow"/>
-      <div className="intro-curtain intro-curtain--left"/>
-      <div className="intro-curtain intro-curtain--right"/>
+      <div className="intro-curtain intro-curtain--left"><span className="intro-curtain-tie"/></div>
+      <div className="intro-curtain intro-curtain--right"><span className="intro-curtain-tie"/></div>
       <Wordmark id="intro-logo" className="intro-logo" tabIndex={-1}/>
     </div>,
     document.body
