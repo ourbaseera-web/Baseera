@@ -203,19 +203,19 @@ function Footer() {
 
 function CinematicIntro() {
   const [visible, setVisible] = useState(() => {
-    try { return !sessionStorage.getItem('baseera-intro-seen'); } catch { return true; }
+    try { return !sessionStorage.getItem('baseera-intro-fabric-seen'); } catch { return true; }
   });
   const [closing, setClosing] = useState(false);
   useEffect(() => {
     if (!visible) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = window.setTimeout(() => finish(), reduced ? 900 : 5100);
+    const timer = window.setTimeout(() => finish(), reduced ? 500 : 3900);
     return () => window.clearTimeout(timer);
   }, [visible]);
   const finish = () => {
     try { sessionStorage.setItem('baseera-intro-seen', '1'); } catch {}
     setClosing(true);
-    window.setTimeout(() => setVisible(false), 850);
+    window.setTimeout(() => setVisible(false), 720);
   };
   if (!visible) return null;
   return <div className={`cinematic-intro ${closing ? 'cinematic-intro-closing' : ''}`} role="dialog" aria-label="Opening BASEERA" aria-modal="true">
