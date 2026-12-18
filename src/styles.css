@@ -1126,3 +1126,24 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .footer-contact a { display: inline-block; padding: 10px 0; }
   .footer-contact small { padding: 2px 0 4px; }
 }
+
+/* Gravity headline: huruf jatuh, mendarat, memantul sekali */
+.hero h1.gravity-title.mask-animate { animation:none; clip-path:none; transform:none; }
+.gravity-title .g-word { display:inline-block; white-space:nowrap; }
+.gravity-title .g-letter { display:inline-block; opacity:0; }
+.gravity-title.is-falling .g-letter {
+  animation:
+    gravityDrop 1.2s linear calc(var(--i) * 70ms) both,
+    gravityFade .2s linear calc(var(--i) * 70ms) both;
+}
+@keyframes gravityDrop {
+  0%   { transform:translateY(-190px); animation-timing-function:cubic-bezier(.55,0,1,.45); }
+  52%  { transform:translateY(0);      animation-timing-function:cubic-bezier(0,.55,.45,1); }
+  72%  { transform:translateY(-20px);  animation-timing-function:cubic-bezier(.55,0,1,.45); }
+  88%  { transform:translateY(0); }
+  100% { transform:translateY(0); }
+}
+@keyframes gravityFade { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) {
+  .gravity-title .g-letter { opacity:1; animation:none !important; }
+}
