@@ -4,7 +4,6 @@ import { createRoot } from 'react-dom/client';
 import './styles.css';
 
 const C = { blue: '#0F3C65', cream: '#FFF2CF', yellow: '#FFD84D', coral: '#FF5B3E' };
-const DEV_ALWAYS_PLAY = window.__BASEERA_INTRO_DEV_ALWAYS_PLAY__ ?? true;
 
 function Mark({ size = 48, className = '', top = C.cream, bottom = C.cream }) {
   return <svg className={className} width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Logomark Baseera">
@@ -200,11 +199,24 @@ function Footer() {
   return <footer className="footer" id="kontak"><div className="footer-main"><div><Wordmark light/><p className="footer-tagline">See the Unseen.</p><p className="footer-desc">Melihat lebih dalam.<br/>Bergerak membawa makna.</p></div>
     <div className="footer-nav"><span className="footer-label">JELAJAHI</span>{nav.map(([label,href])=><a href={href} key={href}>{label}</a>)}</div>
     <div className="footer-contact"><span className="footer-label">HUBUNGI BASEERA</span><a href="tel:+6281292796558">+62 812-9279-6558</a><small>Muhammad Rafi Syahid</small><a href="mailto:our.baseera@gmail.com">our.baseera@gmail.com ↗</a><p className="footer-address">Jl. Basuki Rahmat, Gang SMA 3, Perumahan Rabbani Residence Blok D7, Kelurahan Tegal Besar, Kecamatan Kaliwates, Kabupaten Jember.</p><span className="footer-arabic" lang="ar">بصيرة</span></div>
-  </div><div className="footer-bottom"><span>© 2026 Digital System Baseera. All Right Reserved.</span><span>SEE BEYOND THE SURFACE.</span></div></footer>;
+  </div><div className="footer-bottom"><span>© 2026 Digital System Baseera. All Rights Reserved.</span><span>SEE BEYOND THE SURFACE.</span></div></footer>;
+}
+
+function shouldPlayIntro() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return false;
+  const devAlwaysPlay = window.__BASEERA_INTRO_DEV_ALWAYS_PLAY__ ?? true;
+  if (devAlwaysPlay) return true;
+  if (document.documentElement.classList.contains('intro-boot')) return true;
+  try {
+    return sessionStorage.getItem('baseera_intro_seen') !== 'true';
+  } catch {
+    return true;
+  }
 }
 
 function CinematicIntro() {
-  const [visible, setVisible] = useState(() => document.documentElement.classList.contains('intro-boot'));
+  const [visible, setVisible] = useState(shouldPlayIntro);
 
   useLayoutEffect(() => {
     if (!visible) return undefined;
@@ -215,7 +227,8 @@ function CinematicIntro() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let timers = [];
-    let rafId = 0;
+    let raf1 = 0;
+    let raf2 = 0;
     let cancelled = false;
     let finished = false;
 
@@ -247,6 +260,13 @@ function CinematicIntro() {
       }
       if (cancelled || finished) return;
 
+      // Pastikan halaman berada di bagian paling atas saat tirai terbuka
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch {
+        window.scrollTo(0, 0);
+      }
+
       document.body.classList.add('intro-active');
       targetLogo.classList.add('intro-hidden');
       document.documentElement.classList.remove('intro-boot');
@@ -263,29 +283,40 @@ function CinematicIntro() {
       introLogo.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(${startScale})`;
       void introEl.offsetWidth;
 
-      timers.push(window.setTimeout(finish, 4500));
+      // Pengaman otomatis agar layar tidak pernah terkunci
+      timers.push(window.setTimeout(finish, 5000));
 
-      rafId = requestAnimationFrame(() => {
-        if (cancelled || finished) return;
+      // Tunggu 2 frame agar tirai tertutup tergambar sempurna sebelum mulai tersibak
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => {
+          if (cancelled || finished) return;
 
-        introEl.classList.add('is-opening');
+          // 1. Tahan tirai tertutup 0.30 detik agar tampak dramatis, lalu buka penuh
+          timers.push(window.setTimeout(() => {
+            introEl.classList.add('is-opening');
+          }, 300));
 
-        timers.push(window.setTimeout(() => {
-          introLogo.classList.add('is-visible');
-        }, 320));
+          // 2. Hanya logo horizontal Baseera muncul bersih di tengah latar Barley White
+          timers.push(window.setTimeout(() => {
+            introLogo.classList.add('is-visible');
+          }, 640));
 
-        timers.push(window.setTimeout(() => {
-          const freshTarget = targetLogo.getBoundingClientRect();
-          introEl.classList.add('is-gliding');
-          introLogo.classList.add('is-gliding');
-          introLogo.style.transform = `translate3d(${freshTarget.left}px, ${freshTarget.top}px, 0) scale(1)`;
-        }, 1300));
+          // 3. Logo mengecil & meluncur mulus ke pojok kiri atas navbar
+          timers.push(window.setTimeout(() => {
+            const freshTarget = targetLogo.getBoundingClientRect();
+            introEl.classList.add('is-gliding');
+            introLogo.classList.add('is-gliding');
+            introLogo.style.transform = `translate3d(${freshTarget.left}px, ${freshTarget.top}px, 0) scale(1)`;
+          }, 1650));
 
-        timers.push(window.setTimeout(() => {
-          introEl.classList.add('is-fading');
-        }, 1550));
+          // 4. Latar Barley White memudar halus memperlihatkan seluruh halaman
+          timers.push(window.setTimeout(() => {
+            introEl.classList.add('is-fading');
+          }, 1900));
 
-        timers.push(window.setTimeout(finish, 2380));
+          // 5. Handoff mulus ke logo navbar asli & lepaskan overlay
+          timers.push(window.setTimeout(finish, 2720));
+        });
       });
     };
 
@@ -293,7 +324,8 @@ function CinematicIntro() {
 
     return () => {
       cancelled = true;
-      if (rafId) cancelAnimationFrame(rafId);
+      if (raf1) cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
       timers.forEach(window.clearTimeout);
       if (finished) {
         cleanupClasses();
@@ -391,56 +423,6 @@ function App() {
     }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
     targets.forEach((target) => { target.classList.add('reveal-ready'); observer.observe(target); });
     return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduceMotion.matches) return;
-    const sections = Array.from(document.querySelectorAll('main > section[id]'));
-    if (sections.length < 2) return;
-    const curtain = document.createElement('div');
-    curtain.className = 'scroll-transition';
-    curtain.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(curtain);
-    let activeIndex = -1;
-    let animationTimer = null;
-    const getCenterIndex = () => {
-      const center = window.innerHeight * 0.5;
-      let bestIndex = -1;
-      let bestDistance = Infinity;
-      sections.forEach((section, index) => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= center && rect.bottom >= center) {
-          const distance = Math.abs((rect.top + rect.bottom) / 2 - center);
-          if (distance < bestDistance) {
-            bestDistance = distance;
-            bestIndex = index;
-          }
-        }
-      });
-      return bestIndex;
-    };
-    const playCurtain = () => {
-      curtain.classList.remove('scroll-transition-active');
-      void curtain.offsetWidth;
-      curtain.classList.add('scroll-transition-active');
-    };
-    const observer = new IntersectionObserver(() => {
-      const nextIndex = getCenterIndex();
-      if (nextIndex < 0) return;
-      if (activeIndex >= 0 && Math.abs(nextIndex - activeIndex) === 1) playCurtain();
-      activeIndex = nextIndex;
-    }, { threshold: 0, rootMargin: '-46% 0px -46% 0px' });
-    sections.forEach(section => observer.observe(section));
-    const handleMotionChange = () => {
-      if (reduceMotion.matches) curtain.classList.remove('scroll-transition-active');
-    };
-    reduceMotion.addEventListener?.('change', handleMotionChange);
-    return () => {
-      observer.disconnect();
-      if (animationTimer) window.clearTimeout(animationTimer);
-      reduceMotion.removeEventListener?.('change', handleMotionChange);
-      curtain.remove();
-    };
   }, []);
   return <><CinematicIntro/><Navbar/><main><Hero/><About/><Philosophy/><Direction/><Leadership/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
 }
