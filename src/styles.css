@@ -1162,3 +1162,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion:reduce) {
   .deco { translate:none !important; transition:none !important; will-change:auto; }
 }
+
+/* Teks hak cipta footer: diperkecil */
+.footer-bottom { font-size: 0.6875rem; letter-spacing: 1px; }
+@media (max-width: 720px) {
+  .footer-bottom { font-size: 0.625rem; letter-spacing: 0.6px; gap: 8px; }
+}
