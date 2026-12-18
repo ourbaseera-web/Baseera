@@ -405,38 +405,8 @@ function Leadership() {
     </section>
   );
 }
-const BASEERA_EMAIL = 'our.baseera@gmail.com';
 function Collaboration() {
-  const [copied, setCopied] = useState(false);
-  const [toast, setToast] = useState({ show: false, text: '' });
-  const timer = useRef(0);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-  const copyEmail = async () => {
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(BASEERA_EMAIL);
-      ok = true;
-    } catch {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = BASEERA_EMAIL;
-        ta.setAttribute('readonly', '');
-        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch {}
-    }
-    setCopied(ok);
-    setToast({ show: true, text: ok ? 'Email disalin ke papan klip' : `Gagal menyalin. Salin manual: ${BASEERA_EMAIL}` });
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => { setCopied(false); setToast((prev) => ({ ...prev, show: false })); }, 2200);
-  };
-  return <section className="collaboration" id="kolaborasi"><div className="collab-mark">✳</div><div><span className="eyebrow">OPEN FOR COLLABORATION</span><h2>Makna tumbuh<br/>saat <em>dibagikan.</em></h2><p>Punya gagasan, ingin belajar bersama, atau tertarik berkolaborasi? Mari mulai percakapan.</p></div>
-    <div className="collab-actions"><a className="button button-blue" href="mailto:our.baseera@gmail.com?subject=Kolaborasi%20bersama%20Baseera">Mari Berkolaborasi <span>↗</span></a><button type="button" className={copied ? 'button collab-copy is-copied' : 'button collab-copy'} onClick={copyEmail} aria-label="Salin alamat email Baseera">{copied ? 'Tersalin' : 'Salin Email'} <span aria-hidden="true">{copied ? '✓' : '⧉'}</span></button></div>
-    {createPortal(<div className={toast.show ? 'toast is-show' : 'toast'} role="status" aria-live="polite">{toast.text}</div>, document.body)}
-  </section>;
+  return <section className="collaboration" id="kolaborasi"><div className="collab-mark">✳</div><div><span className="eyebrow">OPEN FOR COLLABORATION</span><h2>Makna tumbuh<br/>saat <em>dibagikan.</em></h2><p>Punya gagasan, ingin belajar bersama, atau tertarik berkolaborasi? Mari mulai percakapan.</p></div><a className="button button-blue" href="mailto:our.baseera@gmail.com?subject=Kolaborasi%20bersama%20Baseera">Mari Berkolaborasi <span>↗</span></a></section>;
 }
 function Footer() {
   return <footer className="footer" id="kontak"><div className="footer-main"><div><Wordmark light/><p className="footer-tagline">See the Unseen.</p><p className="footer-desc">Melihat lebih dalam.<br/>Bergerak membawa makna.</p></div>
