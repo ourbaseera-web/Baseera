@@ -516,12 +516,15 @@ function App() {
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const targets = [
-      ['.hero-copy', 12],
-      ['.hero-art', 34],
-      ['.about-stamp', 18],
-      ['.logo-stage', 22],
-      ['.motion-card:nth-child(1)', 12],
-      ['.motion-card:nth-child(2)', 18]
+            ['.hero-copy', 20],
+      ['.hero-art', 48],
+      ['.about-stamp', 30],
+      ['.logo-stage', 36],
+      ['.motion-card:nth-child(1)', 20],
+      ['.motion-card:nth-child(2)', 30],
+      ['.deco-1', 90],
+      ['.deco-2', -50],
+      ['.deco-3', 130]
     ];
     let frame = 0;
     const updateParallax = () => {
