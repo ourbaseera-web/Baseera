@@ -1147,3 +1147,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion:reduce) {
   .gravity-title .g-letter { opacity:1; animation:none !important; }
 }
+
+/* Dekorasi hero: lapisan parallax dengan kecepatan berbeda */
+.hero-deco { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.deco { position:absolute; display:block; translate:0 var(--parallax-y,0px); transition:translate .12s linear; will-change:translate; }
+.deco-1 { width:clamp(190px,28vw,360px); left:-16%; bottom:-26%; opacity:.14; }
+.deco-2 { width:clamp(34px,4vw,56px); right:10%; top:16%; opacity:.9; }
+.deco-3 { width:clamp(90px,11vw,150px); right:6%; bottom:10%; opacity:.28; }
+@media (max-width:720px) {
+  .deco { transition:none; }
+  .deco-1 { opacity:.12; }
+  .deco-3 { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .deco { translate:none !important; transition:none !important; will-change:auto; }
+}
