@@ -34,7 +34,6 @@ function Wordmark({ light = false, className = '', id, tabIndex }) {
     </a>
   );
 }
-
 const nav = [['Beranda', '#beranda'], ['Tentang', '#tentang'], ['Filosofi Logo', '#filosofi'], ['Arah Gerak', '#arah-gerak'], ['Kepengurusan', '#kepengurusan'], ['Kontak', '#kontak']];
 
 function Navbar() {
@@ -148,53 +147,18 @@ function Philosophy() {
   ];
 
   const hotspots = [
-    {
-      index: 0,
-      code: '01',
-      title: 'Inisial B — Basirah',
-      short: 'Kejernihan pandangan',
-      cls: 'bsr-hotspot--top',
-      calloutCls: 'bsr-callout--top',
-      lineStyle: { left: '54%', top: '24%', width: '16%' }
-    },
-    {
-      index: 1,
-      code: '02',
-      title: 'Dua Kitab Bertumpuk',
-      short: 'Al-Qur’an & Sunnah',
-      cls: 'bsr-hotspot--mid',
-      calloutCls: 'bsr-callout--mid',
-      lineStyle: { left: '56%', top: '50%', width: '14%' }
-    },
-    {
-      index: 2,
-      code: '03',
-      title: 'Dua Ruang',
-      short: 'See the Unseen',
-      cls: 'bsr-hotspot--bot',
-      calloutCls: 'bsr-callout--bot',
-      lineStyle: { left: '54%', top: '76%', width: '16%' }
-    }
+    { index: 0, code: '01', title: 'Inisial B — Basirah', short: 'Kejernihan pandangan', cls: 'bsr-hotspot--top', calloutCls: 'bsr-callout--top', lineStyle: { left: '54%', top: '24%', width: '16%' } },
+    { index: 1, code: '02', title: 'Dua Kitab Bertumpuk', short: 'Al-Qur’an & Sunnah', cls: 'bsr-hotspot--mid', calloutCls: 'bsr-callout--mid', lineStyle: { left: '56%', top: '50%', width: '14%' } },
+    { index: 2, code: '03', title: 'Dua Ruang', short: 'See the Unseen', cls: 'bsr-hotspot--bot', calloutCls: 'bsr-callout--bot', lineStyle: { left: '54%', top: '76%', width: '16%' } }
   ];
 
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return undefined;
-    if (!('IntersectionObserver' in window)) {
-      setRevealed(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setRevealed(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
+    if (!('IntersectionObserver' in window)) { setRevealed(true); return undefined; }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) { setRevealed(true); observer.unobserve(entry.target); } });
+    }, { threshold: 0.2 });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -208,9 +172,7 @@ function Philosophy() {
     const t0 = performance.now();
     const tick = (now) => {
       const t = (now - t0) / 1000;
-      const swayY = Math.sin(t * 0.85) * 9;
-      const swayX = Math.cos(t * 0.65) * 4;
-      const next = { x: target.x + swayX, y: target.y + swayY };
+      const next = { x: target.x + Math.cos(t * 0.65) * 4, y: target.y + Math.sin(t * 0.85) * 9 };
       rotRef.current = next;
       setRot(next);
       raf = requestAnimationFrame(tick);
@@ -229,29 +191,16 @@ function Philosophy() {
 
   const onPointerDown = (e) => {
     if (e.target.closest('button')) return;
-    dragRef.current = {
-      active: true,
-      startX: e.clientX,
-      startY: e.clientY,
-      baseX: rotRef.current.x,
-      baseY: rotRef.current.y
-    };
+    dragRef.current = { active: true, startX: e.clientX, startY: e.clientY, baseX: rotRef.current.x, baseY: rotRef.current.y };
     setDragging(true);
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
-
   const onPointerMove = (e) => {
     if (!dragRef.current.active) return;
-    const dx = e.clientX - dragRef.current.startX;
-    const dy = e.clientY - dragRef.current.startY;
-    const next = {
-      x: dragRef.current.baseX - dy * 0.55,
-      y: dragRef.current.baseY + dx * 0.62
-    };
+    const next = { x: dragRef.current.baseX - (e.clientY - dragRef.current.startY) * 0.55, y: dragRef.current.baseY + (e.clientX - dragRef.current.startX) * 0.62 };
     rotRef.current = next;
     setRot(next);
   };
-
   const onPointerUp = (e) => {
     if (!dragRef.current.active) return;
     dragRef.current.active = false;
@@ -259,8 +208,9 @@ function Philosophy() {
     e.currentTarget.releasePointerCapture?.(e.pointerId);
   };
 
-  const topFill = selected === 1 ? C.yellow : C.cream;
-  const bottomFill = selected === 1 ? C.coral : C.cream;
+  const frameFill = selected === 0 ? C.blue : selected === 1 ? '#154A7A' : C.blue;
+  const topFill = selected === 1 ? C.yellow : selected === 2 ? C.yellow : C.cream;
+  const bottomFill = selected === 1 ? C.coral : selected === 2 ? '#FFE394' : C.cream;
   const depthLayers = 12;
 
   return (
@@ -269,7 +219,7 @@ function Philosophy() {
       <div className="philosophy-layout">
         <div
           ref={stageRef}
-          className={`logo-stage bsr-3d-stage ${revealed ? 'is-revealed' : ''} ${dragging ? 'is-dragging' : ''}`}
+          className={`logo-stage bsr-3d-stage bsr-3d-mode-${selected} ${revealed ? 'is-revealed' : ''} ${dragging ? 'is-dragging' : ''}`}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -278,79 +228,38 @@ function Philosophy() {
           <div className="logo-stage-grid" />
           <span className="stage-label">BASEERA / 3D BRAND MARK</span>
           <span className="stage-arabic" lang="ar">بصيرة</span>
-
           <div className="bsr-3d-viewport" aria-label="Logo 3D Baseera berporos 360 derajat">
             <div className="bsr-3d-pivot">
-              <div
-                className="bsr-3d-object"
-                style={{ transform: `rotateX(${rot.x.toFixed(2)}deg) rotateY(${rot.y.toFixed(2)}deg)` }}
-              >
+              <div className="bsr-3d-object" style={{ transform: `rotateX(${rot.x.toFixed(2)}deg) rotateY(${rot.y.toFixed(2)}deg)` }}>
                 {Array.from({ length: depthLayers }, (_, idx) => {
                   const z = (idx - (depthLayers - 1) / 2) * 3.2;
                   const isFront = idx === depthLayers - 1;
                   const isBack = idx === 0;
                   return (
-                    <div
-                      key={idx}
-                      className={`bsr-3d-slice ${isFront ? 'is-front' : ''} ${isBack ? 'is-back' : ''}`}
-                      style={{ transform: `translateZ(${z}px)` }}
-                    >
-                      <Mark
-                        size={210}
-                        frame={isFront || isBack ? C.blue : '#184F82'}
-                        top={isFront ? topFill : isBack ? C.cream : '#134470'}
-                        bottom={isFront ? bottomFill : isBack ? C.cream : '#134470'}
-                      />
+                    <div key={idx} className={`bsr-3d-slice ${isFront ? 'is-front' : ''} ${isBack ? 'is-back' : ''}`} style={{ transform: `translateZ(${z}px)` }}>
+                      <Mark size={210} frame={isFront || isBack ? frameFill : '#184F82'} top={isFront ? topFill : isBack ? C.cream : '#134470'} bottom={isFront ? bottomFill : isBack ? C.cream : '#134470'} />
                     </div>
                   );
                 })}
               </div>
             </div>
           </div>
-
           {hotspots.map((spot) => {
             const active = selected === spot.index;
             return (
               <React.Fragment key={spot.code}>
-                <button
-                  type="button"
-                  className={`bsr-hotspot ${spot.cls} ${active ? 'is-active' : ''}`}
-                  aria-pressed={active}
-                  aria-label={`Petunjuk ${spot.code}: ${spot.title}`}
-                  onClick={() => selectMeaning(spot.index)}
-                >
-                  <span>{spot.code}</span>
-                </button>
+                <button type="button" className={`bsr-hotspot ${spot.cls} ${active ? 'is-active' : ''}`} aria-pressed={active} aria-label={`Petunjuk ${spot.code}: ${spot.title}`} onClick={() => selectMeaning(spot.index)}><span>{spot.code}</span></button>
                 <span className="bsr-hotspot-line" style={spot.lineStyle} aria-hidden="true" />
-                <button
-                  type="button"
-                  className={`bsr-callout ${spot.calloutCls} ${active ? 'is-active' : ''}`}
-                  onClick={() => selectMeaning(spot.index)}
-                >
-                  <b>{spot.code}</b>
-                  <span>{spot.short}</span>
-                </button>
+                <button type="button" className={`bsr-callout ${spot.calloutCls} ${active ? 'is-active' : ''}`} onClick={() => selectMeaning(spot.index)}><b>{spot.code}</b><span>{spot.short}</span></button>
               </React.Fragment>
             );
           })}
         </div>
-
         <div className="meaning-list">
           {meanings.map((item, i) => (
-            <button
-              key={item.title}
-              className={selected === i ? 'meaning-item meaning-active' : 'meaning-item'}
-              onMouseEnter={() => selectMeaning(i)}
-              onFocus={() => selectMeaning(i)}
-              onClick={() => selectMeaning(i)}
-              aria-pressed={selected === i}
-            >
+            <button key={item.title} className={selected === i ? 'meaning-item meaning-active' : 'meaning-item'} onFocus={() => selectMeaning(i)} onClick={() => selectMeaning(i)} aria-pressed={selected === i}>
               <span className="meaning-number">0{i + 1}</span>
-              <span className="meaning-copy">
-                <strong>{item.title}</strong>
-                <small>{item.subtitle}</small>
-                <p>{item.text}</p>
-              </span>
+              <span className="meaning-copy"><strong>{item.title}</strong><small>{item.subtitle}</small><p>{item.text}</p></span>
               <span className="meaning-arrow">↗</span>
             </button>
           ))}
@@ -379,84 +288,20 @@ const departments = [
 function Leadership() {
   const [openDept, setOpenDept] = useState(null);
   const toggleDept = (name) => setOpenDept((prev) => (prev === name ? null : name));
-
   return (
     <section className="leadership section-pad" id="kepengurusan">
-      <SectionIntro
-        number="05"
-        label="PEOPLE BEHIND BASEERA"
-        title={<>Digerakkan oleh<br/><em>semangat dan kebersamaan.</em></>}
-      >
-        <p>Kenali tim yang mengemban amanah, mengambil peran, dan berjalan bersama dalam perjalanan BASEERA.</p>
-      </SectionIntro>
-
+      <SectionIntro number="05" label="PEOPLE BEHIND BASEERA" title={<>Digerakkan oleh<br/><em>semangat dan kebersamaan.</em></>}><p>Kenali tim yang mengemban amanah, mengambil peran, dan berjalan bersama dalam perjalanan BASEERA.</p></SectionIntro>
       <div className="bsr-org-frame" aria-label="Bagan Struktur Kepengurusan Baseera">
-        <div className="bsr-org-tier bsr-org-tier--single">
-          <article className="bsr-org-node bsr-org-node--exec">
-            <div className="bsr-org-card-wrap">
-              <div className="bsr-org-card">
-                <h3 className="bsr-org-role">PRESIDENT</h3>
-              </div>
-            </div>
-            <div className="bsr-org-pill bsr-org-pill--static">Naufal Zahran Daffa</div>
-            <span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" />
-          </article>
-        </div>
-
+        <div className="bsr-org-tier bsr-org-tier--single"><article className="bsr-org-node bsr-org-node--exec"><div className="bsr-org-card-wrap"><div className="bsr-org-card"><h3 className="bsr-org-role">PRESIDENT</h3></div></div><div className="bsr-org-pill bsr-org-pill--static">Naufal Zahran Daffa</div><span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" /></article></div>
         <div className="bsr-org-stem" aria-hidden="true" />
-
-        <div className="bsr-org-tier bsr-org-tier--single">
-          <article className="bsr-org-node bsr-org-node--exec">
-            <span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" />
-            <div className="bsr-org-card-wrap">
-              <div className="bsr-org-card">
-                <h3 className="bsr-org-role">VICE PRESIDENT</h3>
-              </div>
-            </div>
-            <div className="bsr-org-pill bsr-org-pill--static">Muhammad Aldran Adiwangsa Yayin</div>
-            <span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" />
-          </article>
-        </div>
-
+        <div className="bsr-org-tier bsr-org-tier--single"><article className="bsr-org-node bsr-org-node--exec"><span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" /><div className="bsr-org-card-wrap"><div className="bsr-org-card"><h3 className="bsr-org-role">VICE PRESIDENT</h3></div></div><div className="bsr-org-pill bsr-org-pill--static">Muhammad Aldran Adiwangsa Yayin</div><span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" /></article></div>
         <div className="bsr-org-stem bsr-org-stem--short" aria-hidden="true" />
-
         <div className="bsr-org-support-grid">
-          <div className="bsr-org-support-col bsr-org-support-col--left">
-            <article className="bsr-org-node bsr-org-node--support">
-              <span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" />
-              <div className="bsr-org-card-wrap">
-                <div className="bsr-org-card">
-                  <h3 className="bsr-org-role">SECRETARY</h3>
-                </div>
-              </div>
-              <div className="bsr-org-pill bsr-org-pill--static">Muflih Zidan Fahmi</div>
-              <span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" />
-            </article>
-          </div>
-          <div className="bsr-org-support-col bsr-org-support-col--right">
-            <article className="bsr-org-node bsr-org-node--support">
-              <span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" />
-              <div className="bsr-org-card-wrap">
-                <div className="bsr-org-card">
-                  <h3 className="bsr-org-role">TREASURER</h3>
-                </div>
-              </div>
-              <div className="bsr-org-pill bsr-org-pill--static">Muhammad Dzaki Ali Syifaa</div>
-              <span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" />
-            </article>
-          </div>
+          <div className="bsr-org-support-col bsr-org-support-col--left"><article className="bsr-org-node bsr-org-node--support"><span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" /><div className="bsr-org-card-wrap"><div className="bsr-org-card"><h3 className="bsr-org-role">SECRETARY</h3></div></div><div className="bsr-org-pill bsr-org-pill--static">Muflih Zidan Fahmi</div><span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" /></article></div>
+          <div className="bsr-org-support-col bsr-org-support-col--right"><article className="bsr-org-node bsr-org-node--support"><span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" /><div className="bsr-org-card-wrap"><div className="bsr-org-card"><h3 className="bsr-org-role">TREASURER</h3></div></div><div className="bsr-org-pill bsr-org-pill--static">Muhammad Dzaki Ali Syifaa</div><span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" /></article></div>
         </div>
-
-        <div className="bsr-org-bridge">
-          <div className="bsr-org-bridge-arms" aria-hidden="true">
-            <span className="bsr-org-bridge-arm bsr-org-bridge-arm--left" />
-            <span className="bsr-org-bridge-arm bsr-org-bridge-arm--right" />
-          </div>
-          <div className="bsr-org-coord-badge">KOORDINASI DEPARTEMEN</div>
-        </div>
-
+        <div className="bsr-org-bridge"><div className="bsr-org-bridge-arms" aria-hidden="true"><span className="bsr-org-bridge-arm bsr-org-bridge-arm--left" /><span className="bsr-org-bridge-arm bsr-org-bridge-arm--right" /></div><div className="bsr-org-coord-badge">KOORDINASI DEPARTEMEN</div></div>
         <div className="bsr-org-stem bsr-org-stem--short" aria-hidden="true" />
-
         <div className="bsr-org-dept-grid">
           {departments.map((department) => {
             const isOpen = openDept === department.name;
@@ -465,37 +310,12 @@ function Leadership() {
               <div className={`bsr-org-dept-col ${isOpen ? 'is-open' : ''}`} key={department.name}>
                 <article className="bsr-org-node bsr-org-node--dept">
                   <span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" />
-                  <div className="bsr-org-card-wrap">
-                    <div className="bsr-org-card bsr-org-card--dept">
-                      <h3 className="bsr-org-role bsr-org-role--dept">{department.name}</h3>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className={`bsr-org-pill bsr-org-pill--btn ${isOpen ? 'is-active' : ''}`}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => toggleDept(department.name)}
-                  >
-                    <span>{isOpen ? 'Tutup Tim' : 'Lihat Tim'}</span>
-                    <svg className="bsr-org-caret" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
-                      <path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </button>
+                  <div className="bsr-org-card-wrap"><div className="bsr-org-card bsr-org-card--dept"><h3 className="bsr-org-role bsr-org-role--dept">{department.name}</h3></div></div>
+                  <button type="button" className={`bsr-org-pill bsr-org-pill--btn ${isOpen ? 'is-active' : ''}`} aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggleDept(department.name)}><span>{isOpen ? 'Tutup Tim' : 'Lihat Tim'}</span><svg className="bsr-org-caret" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
                   {isOpen && (
                     <div id={panelId} className="bsr-org-dropdown">
-                      <div className="bsr-org-dd-group">
-                        <span className="bsr-org-dd-label">KETUA</span>
-                        <strong className="bsr-org-dd-chief">{department.chief}</strong>
-                      </div>
-                      <div className="bsr-org-dd-group">
-                        <span className="bsr-org-dd-label">ANGGOTA</span>
-                        <ul className="bsr-org-dd-list">
-                          {department.members.map((member) => (
-                            <li key={member}>{member}</li>
-                          ))}
-                        </ul>
-                      </div>
+                      <div className="bsr-org-dd-group"><span className="bsr-org-dd-label">KETUA</span><strong className="bsr-org-dd-chief">{department.chief}</strong></div>
+                      <div className="bsr-org-dd-group"><span className="bsr-org-dd-label">ANGGOTA</span><ul className="bsr-org-dd-list">{department.members.map((member) => <li key={member}>{member}</li>)}</ul></div>
                     </div>
                   )}
                 </article>
@@ -531,376 +351,146 @@ function shouldPlayIntro() {
 }
 
 function createVelvetGrainPattern(ctx) {
-  const tile = document.createElement('canvas');
-  tile.width = 96;
-  tile.height = 96;
-  const tctx = tile.getContext('2d');
-  if (!tctx) return null;
-  const img = tctx.createImageData(96, 96);
-  const d = img.data;
+  const tile = document.createElement('canvas'); tile.width = 96; tile.height = 96;
+  const tctx = tile.getContext('2d'); if (!tctx) return null;
+  const img = tctx.createImageData(96, 96); const d = img.data;
   let seed = 1337;
-  const rand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-  for (let y = 0; y < 96; y++) {
-    for (let x = 0; x < 96; x++) {
-      const i = (y * 96 + x) * 4;
-      const nap = (rand() * 0.72 + (x % 3 === 0 ? 0.28 : 0.12)) * 255;
-      d[i] = nap;
-      d[i + 1] = nap;
-      d[i + 2] = nap;
-      d[i + 3] = 255;
-    }
+  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) {
+    const i = (y * 96 + x) * 4; const nap = (rand() * 0.72 + (x % 3 === 0 ? 0.28 : 0.12)) * 255;
+    d[i] = nap; d[i + 1] = nap; d[i + 2] = nap; d[i + 3] = 255;
   }
-  tctx.putImageData(img, 0, 0);
-  return ctx.createPattern(tile, 'repeat');
+  tctx.putImageData(img, 0, 0); return ctx.createPattern(tile, 'repeat');
 }
-
-function clampVal(v, min, max) {
-  return v < min ? min : v > max ? max : v;
-}
-
-function smoothstep(edge0, edge1, x) {
-  const t = clampVal((x - edge0) / (edge1 - edge0), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-
-function smootherstep(x) {
-  const t = clampVal(x, 0, 1);
-  return t * t * t * (t * (t * 6 - 15) + 10);
-}
-
+function clampVal(v, min, max) { return v < min ? min : v > max ? max : v; }
+function smoothstep(e0, e1, x) { const t = clampVal((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
+function smootherstep(x) { const t = clampVal(x, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); }
 function renderVelvetCurtains(ctx, W, H, elapsedSec, grainPattern) {
   ctx.clearRect(0, 0, W, H);
-
-  const openStart = 0.32;
-  const openDur = 1.6;
-  const rawP = clampVal((elapsedSec - openStart) / openDur, 0, 1);
+  const rawP = clampVal((elapsedSec - 0.32) / 1.6, 0, 1);
   if (rawP >= 1) return false;
-
-  const halfW = W * 0.5;
-  const COLS = W < 640 ? 34 : 52;
-  const ROWS = W < 640 ? 16 : 22;
-  const PLEATS = W < 640 ? 5.5 : 7.5;
+  const halfW = W * 0.5, COLS = W < 640 ? 34 : 52, ROWS = W < 640 ? 16 : 22, PLEATS = W < 640 ? 5.5 : 7.5;
   const sampleStops = [0, 0.25, 0.5, 0.75, 1];
-
   const computeVertex = (side, u, v) => {
     const vLag = 0.16 * Math.pow(v, 1.35) + 0.04 * Math.sin(v * Math.PI);
-    const localP = clampVal(rawP * 1.24 - vLag, 0, 1);
-    const ease = smootherstep(localP);
+    const ease = smootherstep(clampVal(rawP * 1.24 - vLag, 0, 1));
     const vel = Math.sin(ease * Math.PI);
-
-    const outerX = -0.18 * W;
-    const closedInner = halfW + 2.5;
-    const openInner = -0.14 * W;
+    const outerX = -0.18 * W, closedInner = halfW + 2.5, openInner = -0.14 * W;
     const swoop = Math.sin(ease * Math.PI) * Math.sin(v * Math.PI * 0.92) * W * 0.052;
     const innerEdge = closedInner + (openInner - closedInner) * ease - swoop;
-
-    const uGathered = u + 0.04 * ease * Math.sin(u * Math.PI * 2);
-    const baseX = outerX + (innerEdge - outerX) * uGathered;
-
+    const baseX = outerX + (innerEdge - outerX) * (u + 0.04 * ease * Math.sin(u * Math.PI * 2));
     const sideOffset = side === 1 ? 0.92 : 0;
-    const ripplePhase = Math.sin(v * 2.85 - elapsedSec * 3.6 + sideOffset) * (0.14 + 0.6 * vel);
-    const foldAngle = u * PLEATS * Math.PI * 2 + ripplePhase + sideOffset;
-
+    const foldAngle = u * PLEATS * Math.PI * 2 + Math.sin(v * 2.85 - elapsedSec * 3.6 + sideOffset) * (0.14 + 0.6 * vel) + sideOffset;
     const z = Math.sin(foldAngle) * 0.82 + Math.sin(foldAngle * 2.0 + 0.85) * 0.18;
     const dzdu = Math.cos(foldAngle) * 0.82 + Math.cos(foldAngle * 2.0 + 0.85) * 0.36;
-
-    const idleBreeze = (1 - ease) * Math.sin(elapsedSec * 2.4 + u * 5.0 + v * 2.5 + sideOffset) * 3.2 * (0.18 + 0.82 * v);
-    const pullSway = vel * Math.sin(u * 8.5 - elapsedSec * 8.8 + v * 3.2) * 15.0 * (0.22 + 0.78 * v);
-    const pleatVolumeX = Math.cos(foldAngle) * (7.5 + 9.5 * v) * (1 - 0.35 * ease);
-
-    const localX = baseX + (idleBreeze + pullSway + pleatVolumeX) * (0.28 + 0.72 * u);
-    const screenX = side === -1 ? localX : W - localX;
-    const screenY = -8 + (H + 24) * v + Math.sin(foldAngle) * 5.5 * v * v;
-
-    return { x: screenX, y: screenY, z, dzdu, ease, vel };
+    const localX = baseX + ((1 - ease) * Math.sin(elapsedSec * 2.4 + u * 5.0 + v * 2.5 + sideOffset) * 3.2 * (0.18 + 0.82 * v) + vel * Math.sin(u * 8.5 - elapsedSec * 8.8 + v * 3.2) * 15.0 * (0.22 + 0.78 * v) + Math.cos(foldAngle) * (7.5 + 9.5 * v) * (1 - 0.35 * ease)) * (0.28 + 0.72 * u);
+    return { x: side === -1 ? localX : W - localX, y: -8 + (H + 24) * v + Math.sin(foldAngle) * 5.5 * v * v, z, dzdu };
   };
-
   const shadeVelvet = (u, v, z, dzdu) => {
-    const depth = (z + 1) * 0.5;
-    const ao = 0.22 + 0.78 * Math.pow(depth, 0.85);
-    const nx = clampVal(dzdu / 1.15, -1, 1);
-    const innerFace = clampVal(nx * 0.52 + 0.5, 0, 1);
-    const sheen = Math.pow(Math.abs(nx), 1.55) * (0.35 + 0.65 * depth) * 0.58;
-
-    const topShade = 0.56 + 0.44 * smoothstep(0, 0.16, v);
-    const botShade = 1.0 - 0.22 * smoothstep(0.82, 1.0, v);
-    const diffuse = (0.32 + 0.68 * innerFace) * ao * topShade * botShade;
-
-    let r = 4 + 11 * diffuse + 34 * sheen * topShade;
-    let g = 16 + 44 * diffuse + 54 * sheen * topShade;
-    let b = 32 + 69 * diffuse + 66 * sheen * topShade;
-
-    const edgeProx = Math.pow(clampVal((u - 0.76) / 0.24, 0, 1), 2.15);
-    const glowFactor = 0.14 + 0.48 * Math.sin(rawP * Math.PI);
-    const rim = edgeProx * glowFactor * (0.38 + 0.62 * depth) * (0.55 + 0.45 * Math.sin(v * Math.PI));
-    r += (255 - r) * rim * 0.56;
-    g += (218 - g) * rim * 0.50;
-    b += (110 - b) * rim * 0.30;
-
-    return `rgb(${r | 0},${g | 0},${b | 0})`;
+    const depth = (z + 1) * 0.5, nx = clampVal(dzdu / 1.15, -1, 1);
+    const diffuse = (0.32 + 0.68 * clampVal(nx * 0.52 + 0.5, 0, 1)) * (0.22 + 0.78 * Math.pow(depth, 0.85)) * (0.56 + 0.44 * smoothstep(0, 0.16, v)) * (1.0 - 0.22 * smoothstep(0.82, 1.0, v));
+    const sheen = Math.pow(Math.abs(nx), 1.55) * (0.35 + 0.65 * depth) * 0.58 * (0.56 + 0.44 * smoothstep(0, 0.16, v));
+    let r = 4 + 11 * diffuse + 34 * sheen, g = 16 + 44 * diffuse + 54 * sheen, b = 32 + 69 * diffuse + 66 * sheen;
+    const rim = Math.pow(clampVal((u - 0.76) / 0.24, 0, 1), 2.15) * (0.14 + 0.48 * Math.sin(rawP * Math.PI)) * (0.38 + 0.62 * depth) * (0.55 + 0.45 * Math.sin(v * Math.PI));
+    return `rgb(${(r + (255 - r) * rim * 0.56) | 0},${(g + (218 - g) * rim * 0.50) | 0},${(b + (110 - b) * rim * 0.30) | 0})`;
   };
-
   for (const side of [-1, 1]) {
-    const grid = new Array(COLS + 1);
-    for (let c = 0; c <= COLS; c++) {
-      const u = c / COLS;
-      const colPts = new Array(ROWS + 1);
-      for (let r = 0; r <= ROWS; r++) {
-        colPts[r] = computeVertex(side, u, r / ROWS);
-      }
-      grid[c] = colPts;
-    }
-
+    const grid = Array.from({ length: COLS + 1 }, (_, c) => Array.from({ length: ROWS + 1 }, (__, r) => computeVertex(side, c / COLS, r / ROWS)));
     const innerCol = grid[COLS];
-    let onScreen = false;
-    for (let r = 0; r <= ROWS; r++) {
-      if ((side === -1 && innerCol[r].x > -48) || (side === 1 && innerCol[r].x < W + 48)) {
-        onScreen = true;
-        break;
-      }
-    }
-    if (!onScreen) continue;
-
-    const shadowAlpha = 1 - smoothstep(0.82, 1.0, rawP);
-    if (shadowAlpha > 0.01) {
-      const shadowLayers = [
-        [44, 0.05 * shadowAlpha],
-        [24, 0.09 * shadowAlpha],
-        [10, 0.14 * shadowAlpha]
-      ];
-      for (const [offset, alpha] of shadowLayers) {
-        ctx.beginPath();
-        const outerCol = grid[0];
-        ctx.moveTo(outerCol[0].x, outerCol[0].y);
-        for (let r = 0; r <= ROWS; r++) {
-          ctx.lineTo(innerCol[r].x + (side === -1 ? offset : -offset), innerCol[r].y);
-        }
-        ctx.lineTo(outerCol[ROWS].x, outerCol[ROWS].y);
-        ctx.closePath();
-        ctx.fillStyle = `rgba(15, 60, 101, ${alpha.toFixed(3)})`;
-        ctx.fill();
-      }
-    }
-
+    if (!innerCol.some((pt) => (side === -1 ? pt.x > -48 : pt.x < W + 48))) continue;
     for (let c = 0; c < COLS; c++) {
-      const leftPts = grid[c];
-      const rightPts = grid[c + 1];
-      const uMid = (c + 0.5) / COLS;
-
-      const topMidX = (leftPts[0].x + rightPts[0].x) * 0.5;
-      const botMidX = (leftPts[ROWS].x + rightPts[ROWS].x) * 0.5;
-      const grad = ctx.createLinearGradient(topMidX, 0, botMidX, H);
-
+      const leftPts = grid[c], rightPts = grid[c + 1], uMid = (c + 0.5) / COLS;
+      const grad = ctx.createLinearGradient((leftPts[0].x + rightPts[0].x) * 0.5, 0, (leftPts[ROWS].x + rightPts[ROWS].x) * 0.5, H);
       for (const sv of sampleStops) {
         const rIdx = Math.round(sv * ROWS);
-        const pL = leftPts[rIdx];
-        const pR = rightPts[rIdx];
-        const zMid = (pL.z + pR.z) * 0.5;
-        const dzMid = (pL.dzdu + pR.dzdu) * 0.5;
-        grad.addColorStop(sv, shadeVelvet(uMid, sv, zMid, dzMid));
+        grad.addColorStop(sv, shadeVelvet(uMid, sv, (leftPts[rIdx].z + rightPts[rIdx].z) * 0.5, (leftPts[rIdx].dzdu + rightPts[rIdx].dzdu) * 0.5));
       }
-
       const pad = side === -1 ? 0.9 : -0.9;
-      ctx.beginPath();
-      ctx.moveTo(leftPts[0].x - pad * 0.5, leftPts[0].y);
-      for (let r = 1; r <= ROWS; r++) {
-        ctx.lineTo(leftPts[r].x - pad * 0.5, leftPts[r].y);
-      }
-      for (let r = ROWS; r >= 0; r--) {
-        ctx.lineTo(rightPts[r].x + pad * 0.5, rightPts[r].y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(leftPts[0].x - pad * 0.5, leftPts[0].y);
+      for (let r = 1; r <= ROWS; r++) ctx.lineTo(leftPts[r].x - pad * 0.5, leftPts[r].y);
+      for (let r = ROWS; r >= 0; r--) ctx.lineTo(rightPts[r].x + pad * 0.5, rightPts[r].y);
+      ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
     }
-
     if (grainPattern) {
-      ctx.save();
-      ctx.beginPath();
-      const outerCol = grid[0];
-      ctx.moveTo(outerCol[0].x, outerCol[0].y);
+      ctx.save(); ctx.beginPath();
       for (let r = 0; r <= ROWS; r++) ctx.lineTo(innerCol[r].x, innerCol[r].y);
-      for (let r = ROWS; r >= 0; r--) ctx.lineTo(outerCol[r].x, outerCol[r].y);
-      ctx.closePath();
-      ctx.clip();
-      ctx.globalAlpha = 0.055;
-      ctx.globalCompositeOperation = 'overlay';
-      ctx.fillStyle = grainPattern;
-      ctx.fillRect(0, 0, W, H);
-      ctx.restore();
+      for (let r = ROWS; r >= 0; r--) ctx.lineTo(grid[0][r].x, grid[0][r].y);
+      ctx.closePath(); ctx.clip(); ctx.globalAlpha = 0.055; ctx.globalCompositeOperation = 'overlay';
+      ctx.fillStyle = grainPattern; ctx.fillRect(0, 0, W, H); ctx.restore();
     }
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(innerCol[0].x, innerCol[0].y);
-    for (let r = 1; r <= ROWS; r++) {
-      ctx.lineTo(innerCol[r].x, innerCol[r].y);
-    }
+    ctx.save(); ctx.beginPath(); ctx.moveTo(innerCol[0].x, innerCol[0].y);
+    for (let r = 1; r <= ROWS; r++) ctx.lineTo(innerCol[r].x, innerCol[r].y);
     ctx.strokeStyle = `rgba(255, 216, 77, ${(0.22 + 0.34 * Math.sin(rawP * Math.PI)).toFixed(3)})`;
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-    ctx.restore();
+    ctx.lineWidth = 1.6; ctx.stroke(); ctx.restore();
   }
-
   return true;
 }
-
 function CinematicIntro() {
   const [visible, setVisible] = useState(shouldPlayIntro);
   const canvasRef = useRef(null);
-
   useLayoutEffect(() => {
     if (!visible) return undefined;
-
-    const introEl = document.getElementById('baseera-intro');
-    const introLogo = document.getElementById('intro-logo');
-    const targetLogo = document.querySelector('.navbar-logo-target');
-    const canvas = canvasRef.current;
+    const introEl = document.getElementById('baseera-intro'), introLogo = document.getElementById('intro-logo');
+    const targetLogo = document.querySelector('.navbar-logo-target'), canvas = canvasRef.current;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let timers = [];
-    let rafId = 0;
-    let cancelled = false;
-    let finished = false;
-    let resizeHandler = null;
-
-    const cleanupClasses = () => {
-      targetLogo?.classList.remove('intro-hidden');
-      document.body.classList.remove('intro-active');
-      document.documentElement.classList.remove('intro-boot');
-    };
-
+    let timers = [], rafId = 0, cancelled = false, finished = false, resizeHandler = null;
+    const cleanupClasses = () => { targetLogo?.classList.remove('intro-hidden'); document.body.classList.remove('intro-active'); document.documentElement.classList.remove('intro-boot'); };
     const finish = () => {
-      if (finished || cancelled) return;
-      finished = true;
+      if (finished || cancelled) return; finished = true;
       if (rafId) cancelAnimationFrame(rafId);
       if (resizeHandler) window.removeEventListener('resize', resizeHandler);
       try { sessionStorage.setItem('baseera_intro_seen', 'true'); } catch {}
-      cleanupClasses();
-      setVisible(false);
+      cleanupClasses(); setVisible(false);
     };
-
-    if (!introEl || !introLogo || !targetLogo || !canvas || reducedMotion) {
-      finish();
-      return undefined;
-    }
-
+    if (!introEl || !introLogo || !targetLogo || !canvas || reducedMotion) { finish(); return undefined; }
     const start = async () => {
-      if (document.fonts?.ready) {
-        await Promise.race([
-          document.fonts.ready,
-          new Promise((resolve) => window.setTimeout(resolve, 500))
-        ]);
-      }
+      if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise((r) => window.setTimeout(r, 500))]);
       if (cancelled || finished) return;
-
-      try {
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      } catch {
-        window.scrollTo(0, 0);
-      }
-
-      document.body.classList.add('intro-active');
-      targetLogo.classList.add('intro-hidden');
-      document.documentElement.classList.remove('intro-boot');
-
-      const ctx = canvas.getContext('2d');
-      let viewW = window.innerWidth;
-      let viewH = window.innerHeight;
+      try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
+      document.body.classList.add('intro-active'); targetLogo.classList.add('intro-hidden'); document.documentElement.classList.remove('intro-boot');
+      const ctx = canvas.getContext('2d'); let viewW = window.innerWidth, viewH = window.innerHeight;
       const setupCanvasSize = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        viewW = window.innerWidth;
-        viewH = window.innerHeight;
-        canvas.width = Math.round(viewW * dpr);
-        canvas.height = Math.round(viewH * dpr);
-        canvas.style.width = `${viewW}px`;
-        canvas.style.height = `${viewH}px`;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2); viewW = window.innerWidth; viewH = window.innerHeight;
+        canvas.width = Math.round(viewW * dpr); canvas.height = Math.round(viewH * dpr);
+        canvas.style.width = `${viewW}px`; canvas.style.height = `${viewH}px`;
         if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
-      setupCanvasSize();
-      resizeHandler = setupCanvasSize;
-      window.addEventListener('resize', resizeHandler);
+      setupCanvasSize(); resizeHandler = setupCanvasSize; window.addEventListener('resize', resizeHandler);
       const grainPattern = ctx ? createVelvetGrainPattern(ctx) : null;
-
       if (ctx) renderVelvetCurtains(ctx, viewW, viewH, 0, grainPattern);
-
       const targetRect = targetLogo.getBoundingClientRect();
       const desiredScale = window.innerWidth < 768 ? 1.45 : 2.25;
-      const maxLogoWidth = window.innerWidth < 768
-        ? window.innerWidth * 0.72
-        : Math.min(window.innerWidth * 0.44, 520);
-      const startScale = Math.min(desiredScale, maxLogoWidth / Math.max(targetRect.width, 1));
-      const startX = (window.innerWidth - targetRect.width * startScale) / 2;
-      const startY = (window.innerHeight - targetRect.height * startScale) / 2;
-
-      introLogo.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(${startScale})`;
+      const startScale = Math.min(desiredScale, (window.innerWidth < 768 ? window.innerWidth * 0.72 : Math.min(window.innerWidth * 0.44, 520)) / Math.max(targetRect.width, 1));
+      introLogo.style.transform = `translate3d(${(window.innerWidth - targetRect.width * startScale) / 2}px, ${(window.innerHeight - targetRect.height * startScale) / 2}px, 0) scale(${startScale})`;
       void introEl.offsetWidth;
-
       timers.push(window.setTimeout(finish, 5200));
-
       const startTime = performance.now();
       const tickCurtain = (now) => {
         if (cancelled || finished) return;
-        const elapsedSec = (now - startTime) / 1000;
-        const stillActive = ctx ? renderVelvetCurtains(ctx, viewW, viewH, elapsedSec, grainPattern) : false;
-        if (stillActive) {
-          rafId = requestAnimationFrame(tickCurtain);
-        }
+        if (ctx && renderVelvetCurtains(ctx, viewW, viewH, (now - startTime) / 1000, grainPattern)) rafId = requestAnimationFrame(tickCurtain);
       };
       rafId = requestAnimationFrame(tickCurtain);
-
-      timers.push(window.setTimeout(() => {
-        introEl.classList.add('is-opening');
-      }, 300));
-
-      timers.push(window.setTimeout(() => {
-        introLogo.classList.add('is-visible');
-      }, 720));
-
+      timers.push(window.setTimeout(() => introEl.classList.add('is-opening'), 300));
+      timers.push(window.setTimeout(() => introLogo.classList.add('is-visible'), 720));
       timers.push(window.setTimeout(() => {
         const freshTarget = targetLogo.getBoundingClientRect();
-        introEl.classList.add('is-gliding');
-        introLogo.classList.add('is-gliding');
+        introEl.classList.add('is-gliding'); introLogo.classList.add('is-gliding');
         introLogo.style.transform = `translate3d(${freshTarget.left}px, ${freshTarget.top}px, 0) scale(1)`;
       }, 1820));
-
-      timers.push(window.setTimeout(() => {
-        introEl.classList.add('is-fading');
-      }, 2080));
-
+      timers.push(window.setTimeout(() => introEl.classList.add('is-fading'), 2080));
       timers.push(window.setTimeout(finish, 2900));
     };
-
     start();
-
     return () => {
-      cancelled = true;
-      if (rafId) cancelAnimationFrame(rafId);
+      cancelled = true; if (rafId) cancelAnimationFrame(rafId);
       if (resizeHandler) window.removeEventListener('resize', resizeHandler);
       timers.forEach(window.clearTimeout);
-      if (finished) {
-        cleanupClasses();
-      } else {
-        introEl.classList.remove('is-opening', 'is-gliding', 'is-fading');
-        introLogo.classList.remove('is-visible', 'is-gliding');
-      }
+      if (finished) cleanupClasses();
+      else { introEl.classList.remove('is-opening', 'is-gliding', 'is-fading'); introLogo.classList.remove('is-visible', 'is-gliding'); }
     };
   }, [visible]);
-
   if (!visible) return null;
-
-  return createPortal(
-    <div id="baseera-intro" aria-hidden="true">
-      <div className="intro-backdrop" />
-      <div className="intro-seam-glow" />
-      <canvas ref={canvasRef} className="intro-curtain-canvas" />
-      <Wordmark id="intro-logo" className="intro-logo" tabIndex={-1} />
-    </div>,
-    document.body
-  );
+  return createPortal(<div id="baseera-intro" aria-hidden="true"><div className="intro-backdrop" /><div className="intro-seam-glow" /><canvas ref={canvasRef} className="intro-curtain-canvas" /><Wordmark id="intro-logo" className="intro-logo" tabIndex={-1} /></div>, document.body);
 }
 
 function App() {

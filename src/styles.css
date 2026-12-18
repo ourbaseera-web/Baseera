@@ -703,18 +703,18 @@ body { color: var(--midnight); background: var(--barley); }
 }
 
 
-/* BASEERA signature watermark — exact Baseera geometric B mark softly integrated into section backgrounds. */
+/* BASEERA signature watermark — an outlined geometric B engraved into section backgrounds. */
 .about,.motion,.principles,.leadership {
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='400' viewBox='0 0 85 100'%3E%3Cpath fill='%230F3C65' fill-opacity='.055' fill-rule='evenodd' d='M0 0H85V100H0Z M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='500' viewBox='0 0 420 500'%3E%3Cg fill='none' stroke='%230F3C65' stroke-width='2.2' stroke-opacity='.10'%3E%3Cpath d='M105 55V445 M105 55H222C325 55 325 210 222 210H105 M105 210H242C360 210 360 445 242 445H105'/%3E%3Cpath d='M125 75V425 M125 75H218C298 75 298 190 218 190H125 M125 230H238C332 230 332 425 238 425H125'/%3E%3Cpath d='M72 35H255 M72 465H275' stroke-opacity='.07'/%3E%3Ccircle cx='105' cy='55' r='7'/%3E%3Ccircle cx='105' cy='445' r='7'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:right 7% center;
-  background-size:clamp(190px,28vw,340px) auto;
+  background-size:clamp(220px,34vw,440px) auto;
 }
 .philosophy {
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='400' viewBox='0 0 85 100'%3E%3Cpath fill='%23FFF2CF' fill-opacity='.065' fill-rule='evenodd' d='M0 0H85V100H0Z M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='500' viewBox='0 0 420 500'%3E%3Cg fill='none' stroke='%23FFF2CF' stroke-width='2.2' stroke-opacity='.10'%3E%3Cpath d='M105 55V445 M105 55H222C325 55 325 210 222 210H105 M105 210H242C360 210 360 445 242 445H105'/%3E%3Cpath d='M125 75V425 M125 75H218C298 75 298 190 218 190H125 M125 230H238C332 230 332 425 238 425H125'/%3E%3Cpath d='M72 35H255 M72 465H275' stroke-opacity='.07'/%3E%3Ccircle cx='105' cy='55' r='7'/%3E%3Ccircle cx='105' cy='445' r='7'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:right 7% center;
-  background-size:clamp(190px,28vw,340px) auto;
+  background-size:clamp(220px,34vw,440px) auto;
 }
 @media (max-width:720px) {
   .about,.philosophy,.motion,.principles,.leadership {
@@ -814,15 +814,15 @@ body { color: var(--midnight); background: var(--barley); }
   .nav-pill-track { gap:2px; padding:4px; }
   .nav-pill { min-height:35px; padding:0 9px; font-size:9px; }
   .nav-cta { min-height:40px; padding:0 12px; font-size:10px; gap:7px; }
-  .wordmark { font-size:25px; gap:4px; }
-  .wordmark svg { width:auto; height:28px; }
+  .wordmark { font-size:25px; }
+  .wordmark svg { width:36px; height:36px; }
 }
 @media (max-width:720px) {
   .navbar { height:70px; }
   .nav-inner { padding:0 22px; gap:12px; }
-  .wordmark { gap:4px; }
+  .wordmark { gap:0; }
   .wordmark span { display:inline; font-size:25px; }
-  .wordmark svg { width:auto; height:28px; }
+  .wordmark svg { width:36px; height:36px; }
   .menu-toggle {
     display:flex;
     flex-direction:column;
@@ -1238,16 +1238,8 @@ body { color: var(--midnight); background: var(--barley); }
 }
 
 
-/* Baseera Organizational Chart — Clean borderless layout aligned to Baseera Brand Identity PDF */
-.bsr-org-frame {
-  position: relative;
-  max-width: 1240px;
-  margin: clamp(42px, 5vw, 68px) auto 0;
-  padding: 12px 10px 10px;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-}
+/* Baseera Organizational Chart */
+.bsr-org-frame { position: relative; max-width: 1240px; margin: clamp(42px, 5vw, 68px) auto 0; padding: 12px 10px 10px; background: transparent; border: 0; border-radius: 0; }
 .bsr-org-tier--single { display: flex; justify-content: center; }
 .bsr-org-stem { width: 2px; height: 30px; margin: 0 auto; background: var(--midnight); }
 .bsr-org-stem--short { height: 22px; }
@@ -1330,12 +1322,9 @@ body { color: var(--midnight); background: var(--barley); }
   .bsr-org-dd-chief { font-size: 13px; }
   .bsr-org-dd-list li { font-size: 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bsr-org-card-wrap, .bsr-org-card, .bsr-org-pill--btn, .bsr-org-caret { transition: none; }
-  .bsr-org-dropdown { animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { .bsr-org-card-wrap, .bsr-org-card, .bsr-org-pill--btn, .bsr-org-caret { transition: none; } .bsr-org-dropdown { animation: none; } }
 
-/* Premium curtain opening: Physics-simulated Midnight Blue velvet cloth + logo-to-navbar glide */
+/* Premium curtain opening */
 html.intro-boot { overflow: hidden; background: #0F3C65; }
 html.intro-boot #root { visibility: hidden; }
 body.intro-active { overflow: hidden; }
@@ -1353,126 +1342,33 @@ html.intro-boot .navbar-logo-target, .navbar-logo-target.intro-hidden { opacity:
 #intro-logo.is-gliding { z-index: 6; transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease-out; }
 @media (prefers-reduced-motion: reduce) { .intro-backdrop, .intro-seam-glow, #intro-logo.is-gliding { transition: none; } }
 
-/* Baseera 3D Interactive Philosophy Mark (360-degree pivot + always-visible details on mobile & desktop) */
-.philosophy-layout {
-  grid-template-columns: minmax(340px, 1.08fr) 0.92fr;
-  gap: clamp(28px, 5vw, 68px);
-}
-.bsr-3d-stage {
-  aspect-ratio: 1 / 1;
-  width: 100%;
-  max-width: 520px;
-  min-height: 440px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  display: block;
-}
+/* Baseera 3D Interactive Philosophy Mark (360-degree pivot + color-coded part highlights) */
+.philosophy-layout { grid-template-columns: minmax(340px, 1.08fr) 0.92fr; gap: clamp(28px, 5vw, 68px); }
+.bsr-3d-stage { aspect-ratio: 1 / 1; width: 100%; max-width: 520px; min-height: 440px; cursor: grab; user-select: none; touch-action: none; display: block; }
 .bsr-3d-stage.is-dragging { cursor: grabbing; }
-.bsr-3d-viewport {
-  position: absolute;
-  inset: 0;
-  left: -14%;
-  display: grid;
-  place-items: center;
-  perspective: 960px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  transform: translateY(24px) scale(0.92);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
+.bsr-3d-viewport { position: absolute; inset: 0; left: -14%; display: grid; place-items: center; perspective: 960px; pointer-events: none; z-index: 1; opacity: 0; transform: translateY(24px) scale(0.92); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 .bsr-3d-stage.is-revealed .bsr-3d-viewport { opacity: 1; transform: translateY(0) scale(1); }
-.bsr-3d-pivot {
-  position: relative;
-  display: grid;
-  place-items: center;
-  transform-style: preserve-3d;
-}
-/* Subtle vertical spindle pivot lines along the 3D rotation axis */
-.bsr-3d-pivot::before,
-.bsr-3d-pivot::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  width: 2px;
-  height: 54px;
-  margin-left: -1px;
-  background: rgba(15, 60, 101, 0.45);
-  pointer-events: none;
-}
+.bsr-3d-pivot { position: relative; display: grid; place-items: center; transform-style: preserve-3d; }
+.bsr-3d-pivot::before, .bsr-3d-pivot::after { content: ""; position: absolute; left: 50%; width: 2px; height: 54px; margin-left: -1px; background: rgba(15, 60, 101, 0.45); pointer-events: none; }
 .bsr-3d-pivot::before { top: -64px; }
 .bsr-3d-pivot::after { bottom: -64px; }
-.bsr-3d-object {
-  position: relative;
-  width: 178px;
-  height: 210px;
-  transform-style: preserve-3d;
-  transition: transform 0.12s ease-out;
-}
+.bsr-3d-object { position: relative; width: 178px; height: 210px; transform-style: preserve-3d; transition: transform 0.12s ease-out; }
 .bsr-3d-stage.is-dragging .bsr-3d-object { transition: none; }
 .bsr-3d-slice { position: absolute; inset: 0; display: grid; place-items: center; backface-visibility: visible; }
-.bsr-3d-slice svg { width: 100%; height: 100%; display: block; }
-
-.bsr-hotspot {
-  position: absolute;
-  z-index: 4;
-  left: 52%;
-  width: 28px;
-  height: 28px;
-  margin-left: -14px;
-  margin-top: -14px;
-  border-radius: 999px;
-  border: 2px solid var(--midnight);
-  background: var(--honey);
-  color: var(--midnight);
-  font-size: 10px;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
-}
+.bsr-3d-slice svg { width: 100%; height: 100%; display: block; transition: filter 0.25s ease; }
+.bsr-3d-mode-0 .bsr-3d-slice.is-front svg { outline: 3px solid var(--coral); outline-offset: 6px; }
+.bsr-3d-mode-1 .bsr-hotspot--mid { background: var(--honey); color: var(--midnight); }
+.bsr-3d-mode-1 .bsr-hotspot--bot { background: var(--coral); color: var(--barley); }
+.bsr-3d-mode-2 .bsr-hotspot--top, .bsr-3d-mode-2 .bsr-hotspot--bot { background: var(--honey); color: var(--midnight); }
+.bsr-hotspot { position: absolute; z-index: 4; left: 52%; width: 28px; height: 28px; margin-left: -14px; margin-top: -14px; border-radius: 999px; border: 2px solid var(--midnight); background: var(--honey); color: var(--midnight); font-size: 10px; font-weight: 700; display: grid; place-items: center; cursor: pointer; opacity: 0; transform: scale(0.6); transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease; }
 .bsr-hotspot--top { top: 24%; transition-delay: 0.15s; }
 .bsr-hotspot--mid { top: 50%; transition-delay: 0.28s; }
 .bsr-hotspot--bot { top: 76%; transition-delay: 0.42s; }
 .bsr-3d-stage.is-revealed .bsr-hotspot { opacity: 1; transform: scale(1); }
 .bsr-hotspot.is-active { background: var(--coral); color: var(--barley); transform: scale(1.12); }
-
-.bsr-hotspot-line {
-  position: absolute;
-  z-index: 3;
-  height: 1.5px;
-  background: var(--midnight);
-  transform-origin: left center;
-  transform: scaleX(0);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-}
+.bsr-hotspot-line { position: absolute; z-index: 3; height: 1.5px; background: var(--midnight); transform-origin: left center; transform: scaleX(0); opacity: 0; pointer-events: none; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
 .bsr-3d-stage.is-revealed .bsr-hotspot-line { opacity: 0.85; transform: scaleX(1); }
-
-.bsr-callout {
-  position: absolute;
-  z-index: 5;
-  right: 18px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 11px;
-  background: var(--midnight);
-  color: var(--barley);
-  border: 1.5px solid var(--midnight);
-  border-radius: 6px;
-  font-size: 10.5px;
-  font-weight: 600;
-  cursor: pointer;
-  opacity: 0;
-  transform: translateX(14px);
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
-}
+.bsr-callout { position: absolute; z-index: 5; right: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; background: var(--midnight); color: var(--barley); border: 1.5px solid var(--midnight); border-radius: 6px; font-size: 10.5px; font-weight: 600; cursor: pointer; opacity: 0; transform: translateX(14px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease; }
 .bsr-callout b { color: var(--honey); font-size: 10px; }
 .bsr-callout--top { top: calc(24% - 16px); transition-delay: 0.22s; }
 .bsr-callout--mid { top: calc(50% - 16px); transition-delay: 0.36s; }
@@ -1480,17 +1376,7 @@ html.intro-boot .navbar-logo-target, .navbar-logo-target.intro-hidden { opacity:
 .bsr-3d-stage.is-revealed .bsr-callout { opacity: 1; transform: translateX(0); }
 .bsr-callout.is-active { background: var(--honey); color: var(--midnight); }
 .bsr-callout.is-active b { color: var(--coral); }
-
-/* Always-visible detail descriptions in both desktop and mobile */
-.philosophy .meaning-copy p {
-  display: block;
-  max-width: 440px;
-  color: rgba(255, 242, 207, 0.85);
-  font-size: 12px;
-  line-height: 1.85;
-  margin: 10px 0 0;
-}
-
+.philosophy .meaning-copy p { display: block; max-width: 440px; color: rgba(255, 242, 207, 0.85); font-size: 12px; line-height: 1.85; margin: 10px 0 0; }
 @media (max-width: 720px) {
   .philosophy-layout { grid-template-columns: 1fr; gap: 32px; }
   .bsr-3d-stage { max-width: 100%; min-height: 410px; }
@@ -1502,11 +1388,4 @@ html.intro-boot .navbar-logo-target, .navbar-logo-target.intro-hidden { opacity:
   .bsr-callout { right: 10px; padding: 6px 9px; font-size: 9.5px; }
   .philosophy .meaning-copy p { font-size: 11.5px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .bsr-3d-viewport, .bsr-3d-object, .bsr-hotspot, .bsr-hotspot-line, .bsr-callout {
-    transition: none;
-    transform: none;
-    opacity: 1;
-  }
-}
+@media (prefers-reduced-motion: reduce) { .bsr-3d-viewport, .bsr-3d-object, .bsr-hotspot, .bsr-hotspot-line, .bsr-callout { transition: none; transform: none; opacity: 1; } }
