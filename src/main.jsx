@@ -213,90 +213,106 @@ function CinematicIntro() {
     const introLogo = document.getElementById('intro-logo');
     const targetLogo = document.querySelector('.navbar-logo-target');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     let timers = [];
+    let rafId = 0;
+    let cancelled = false;
     let finished = false;
 
-    const finishImmediately = () => {
-      introEl?.remove();
+    const cleanupClasses = () => {
       targetLogo?.classList.remove('intro-hidden');
       document.body.classList.remove('intro-active');
       document.documentElement.classList.remove('intro-boot');
+    };
+
+    const finish = () => {
+      if (finished || cancelled) return;
+      finished = true;
+      try { sessionStorage.setItem('baseera_intro_seen', 'true'); } catch {}
+      cleanupClasses();
       setVisible(false);
     };
 
     if (!introEl || !introLogo || !targetLogo || reducedMotion) {
-      finishImmediately();
+      finish();
       return undefined;
     }
-
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      try { sessionStorage.setItem('baseera_intro_seen', 'true'); } catch {}
-      targetLogo.classList.remove('intro-hidden');
-      document.body.classList.remove('intro-active');
-      document.documentElement.classList.remove('intro-boot');
-      introEl.remove();
-      setVisible(false);
-    };
 
     const start = async () => {
       if (document.fonts?.ready) {
         await Promise.race([
           document.fonts.ready,
-          new Promise(resolve => window.setTimeout(resolve, 600))
+          new Promise((resolve) => window.setTimeout(resolve, 500))
         ]);
       }
-      if (finished) return;
+      if (cancelled || finished) return;
 
       document.body.classList.add('intro-active');
       targetLogo.classList.add('intro-hidden');
+      document.documentElement.classList.remove('intro-boot');
 
       const targetRect = targetLogo.getBoundingClientRect();
-      const desiredScale = window.innerWidth < 768 ? 1.55 : 2.3;
-      const maxLogoWidth = window.innerWidth < 768 ? window.innerWidth * 0.78 : Math.min(window.innerWidth * 0.46, 560);
+      const desiredScale = window.innerWidth < 768 ? 1.45 : 2.25;
+      const maxLogoWidth = window.innerWidth < 768
+        ? window.innerWidth * 0.72
+        : Math.min(window.innerWidth * 0.44, 520);
       const startScale = Math.min(desiredScale, maxLogoWidth / Math.max(targetRect.width, 1));
       const startX = (window.innerWidth - targetRect.width * startScale) / 2;
       const startY = (window.innerHeight - targetRect.height * startScale) / 2;
 
-      introLogo.style.width = `${targetRect.width}px`;
-      introLogo.style.height = `${targetRect.height}px`;
       introLogo.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(${startScale})`;
-      void introEl.getBoundingClientRect();
+      void introEl.offsetWidth;
 
-      // Failsafe: never leave the visitor trapped behind the intro if an animation is interrupted.
-      timers.push(window.setTimeout(finish, 7800));
-      requestAnimationFrame(() => {
+      timers.push(window.setTimeout(finish, 4500));
+
+      rafId = requestAnimationFrame(() => {
+        if (cancelled || finished) return;
+
         introEl.classList.add('is-opening');
-        timers.push(window.setTimeout(() => introLogo.classList.add('is-visible'), 1550));
+
+        timers.push(window.setTimeout(() => {
+          introLogo.classList.add('is-visible');
+        }, 320));
+
         timers.push(window.setTimeout(() => {
           const freshTarget = targetLogo.getBoundingClientRect();
           introEl.classList.add('is-gliding');
           introLogo.classList.add('is-gliding');
           introLogo.style.transform = `translate3d(${freshTarget.left}px, ${freshTarget.top}px, 0) scale(1)`;
-        }, 5000));
-        timers.push(window.setTimeout(() => introEl.classList.add('is-fading'), 5250));
-        timers.push(window.setTimeout(finish, 6900));
+        }, 1300));
+
+        timers.push(window.setTimeout(() => {
+          introEl.classList.add('is-fading');
+        }, 1550));
+
+        timers.push(window.setTimeout(finish, 2380));
       });
     };
 
     start();
+
     return () => {
+      cancelled = true;
+      if (rafId) cancelAnimationFrame(rafId);
       timers.forEach(window.clearTimeout);
-      targetLogo?.classList.remove('intro-hidden');
-      document.body.classList.remove('intro-active');
-      document.documentElement.classList.remove('intro-boot');
+      if (finished) {
+        cleanupClasses();
+      } else {
+        introEl.classList.remove('is-opening', 'is-gliding', 'is-fading');
+        introLogo.classList.remove('is-visible', 'is-gliding');
+      }
     };
   }, [visible]);
 
   if (!visible) return null;
+
   return createPortal(
     <div id="baseera-intro" aria-hidden="true">
-      <div className="intro-backdrop"/>
-      <div className="intro-seam-glow"/>
-      <div className="intro-curtain intro-curtain--left"><span className="intro-curtain-tie"/></div>
-      <div className="intro-curtain intro-curtain--right"><span className="intro-curtain-tie"/></div>
-      <Wordmark id="intro-logo" className="intro-logo" tabIndex={-1}/>
+      <div className="intro-backdrop" />
+      <div className="intro-seam-glow" />
+      <div className="intro-curtain intro-curtain--left" />
+      <div className="intro-curtain intro-curtain--right" />
+      <Wordmark id="intro-logo" className="intro-logo" tabIndex={-1} />
     </div>,
     document.body
   );
