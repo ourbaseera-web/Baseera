@@ -1403,3 +1403,134 @@ html.intro-boot .navbar-logo-target,
   .intro-backdrop,.intro-seam-glow { transition:none; }
   #intro-logo.is-gliding { transition:none; }
 }
+
+
+/* Video-matched stage reveal: heavy velvet, ornamental embroidery and gathered tie-backs. */
+.intro-backdrop {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255,255,255,.5) 0%, rgba(255,242,207,.18) 34%, transparent 68%),
+    #FFF2CF;
+}
+.intro-seam-glow {
+  width:min(34vw,420px);
+  background:radial-gradient(ellipse at center,rgba(255,216,77,.52) 0%,rgba(255,242,207,.24) 32%,rgba(255,242,207,0) 72%);
+}
+.intro-curtain {
+  width:52%;
+  transition:transform 2.8s cubic-bezier(.77,0,.175,1);
+  background-color:#0F3C65;
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(3,19,35,.72) 0%,rgba(10,42,70,.18) 5%,
+      rgba(54,104,145,.36) 9%,rgba(15,60,101,.08) 14%,
+      rgba(2,19,36,.68) 18%),
+    linear-gradient(180deg,rgba(2,16,31,.62),transparent 20%,rgba(4,23,42,.15) 58%,rgba(2,16,31,.55)),
+    linear-gradient(90deg,#0b2e4e,#174a73 48%,#092844);
+  box-shadow:inset 0 0 35px rgba(0,0,0,.22);
+}
+.intro-curtain::before {
+  opacity:.7;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0 4.8%,rgba(255,242,207,.16) 5.1%,rgba(0,0,0,.25) 6.5%,
+      transparent 8.8%,transparent 12%),
+    linear-gradient(90deg,rgba(0,0,0,.18),transparent 22%,rgba(255,255,255,.07) 38%,transparent 55%,rgba(0,0,0,.22));
+  animation:curtainFabricSway 1.35s ease-in-out infinite alternate;
+}
+.intro-curtain::after {
+  content:"";
+  position:absolute;
+  inset:7% 7% 7% 7%;
+  opacity:.48;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(255,216,77,.8) 0 1px,transparent 1.8px),
+    linear-gradient(45deg,transparent 46%,rgba(255,216,77,.38) 47%,rgba(255,216,77,.38) 48%,transparent 49%),
+    linear-gradient(-45deg,transparent 46%,rgba(255,216,77,.28) 47%,rgba(255,216,77,.28) 48%,transparent 49%),
+    radial-gradient(ellipse at center,transparent 0 26%,rgba(255,216,77,.34) 27% 28%,transparent 29%);
+  background-size:42px 42px,84px 84px,84px 84px,126px 126px;
+  background-position:center;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+}
+.intro-curtain--left { transform-origin:left center; }
+.intro-curtain--right { transform-origin:right center; }
+#baseera-intro.is-opening .intro-curtain--left {
+  transform:translate3d(-2%,0,0) scaleX(.5) skewY(-.8deg);
+}
+#baseera-intro.is-opening .intro-curtain--right {
+  transform:translate3d(2%,0,0) scaleX(.5) skewY(.8deg);
+}
+.intro-curtain-tie {
+  position:absolute;
+  z-index:2;
+  top:48%;
+  left:calc(100% - 72px);
+  width:112px;
+  height:25px;
+  border:1px solid rgba(255,216,77,.8);
+  border-radius:50%;
+  background:linear-gradient(180deg,#285b80 0%,#0b2d4b 45%,#061d34 100%);
+  box-shadow:0 3px 12px rgba(0,0,0,.36),inset 0 1px 2px rgba(255,242,207,.34);
+  opacity:0;
+  transform:translateY(-50%) rotate(-9deg) scale(.45);
+  transition:opacity .55s ease 1.65s,transform .8s cubic-bezier(.2,.8,.2,1) 1.65s;
+}
+.intro-curtain-tie::before {
+  content:"";
+  position:absolute;
+  width:24px;
+  height:24px;
+  left:50%;
+  top:50%;
+  border:1px solid rgba(255,216,77,.78);
+  border-radius:50% 50% 45% 45%;
+  background:linear-gradient(135deg,#386b8d,#0b2d4b 65%);
+  transform:translate(-50%,-50%);
+  box-shadow:0 1px 5px rgba(0,0,0,.35);
+}
+.intro-curtain-tie::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:52px;
+  height:42px;
+  border-left:2px solid rgba(255,216,77,.62);
+  border-right:2px solid rgba(255,216,77,.62);
+  transform:translate(-50%,-50%) rotate(45deg);
+  opacity:.75;
+}
+.intro-curtain--right .intro-curtain-tie {
+  left:auto;
+  right:calc(100% - 72px);
+  transform:translateY(-50%) rotate(9deg) scale(.45);
+}
+#baseera-intro.is-opening .intro-curtain-tie {
+  opacity:1;
+  transform:translateY(-50%) rotate(-5deg) scale(1);
+}
+#baseera-intro.is-opening .intro-curtain--right .intro-curtain-tie {
+  transform:translateY(-50%) rotate(5deg) scale(1);
+}
+@keyframes curtainFabricSway {
+  from { transform:translateX(-.45%) skewX(-.35deg); filter:brightness(.92); }
+  to { transform:translateX(.45%) skewX(.35deg); filter:brightness(1.08); }
+}
+#intro-logo { z-index:3; }
+@media (max-width:767px) {
+  .intro-curtain { width:56%; }
+  #baseera-intro.is-opening .intro-curtain--left {
+    transform:translate3d(-1%,0,0) scaleX(.48) skewY(-.6deg);
+  }
+  #baseera-intro.is-opening .intro-curtain--right {
+    transform:translate3d(1%,0,0) scaleX(.48) skewY(.6deg);
+  }
+  .intro-curtain-tie { width:76px;height:21px;left:calc(100% - 48px); }
+  .intro-curtain--right .intro-curtain-tie { right:calc(100% - 48px); }
+  .intro-curtain::after { opacity:.32;background-size:34px 34px,68px 68px,68px 68px,102px 102px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .intro-curtain { transition:none; }
+  .intro-curtain::before { animation:none; }
+  .intro-curtain-tie { transition:none; }
+}
