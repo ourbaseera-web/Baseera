@@ -139,58 +139,142 @@ const departments = [
   { name:'Digital System', chief:'Haziq Jiratullah', members:['Bhekti Nugroho S','Putra Pandega Halu'] }
 ];
 function Leadership() {
-  const [openPerson, setOpenPerson] = useState(null);
-  const executives = [
-    { role: 'President', name: 'Naufal Zahran Daffa', level: 'president' },
-    { role: 'Vice President', name: 'Muhammad Aldran Adiwangsa Yayin', level: 'vice' }
-  ];
-  const support = [
-    ['Secretary', 'Muflih Zidan Fahmi'],
-    ['Treasurer', 'Muhammad Dzaki Ali Syifaa']
-  ];
-  const togglePerson = (key) => setOpenPerson(openPerson === key ? null : key);
-  const personCard = (role, name, index, level = '') => {
-    const key = role;
-    const isOpen = openPerson === key;
-    return <article className={`org-person org-interactive-person ${level ? `org-${level}` : ''} ${isOpen ? 'org-person-open' : ''}`} key={key}>
-      <button className="org-person-toggle" type="button" aria-expanded={isOpen} onClick={() => togglePerson(key)}>
-        <span className="org-index">0{index}</span><span className="org-person-role">{role}</span><span className="org-person-hint">{isOpen ? 'Tutup detail' : 'Lihat detail'}</span>
-      </button>
-      {isOpen && <div className="org-person-details"><span className="org-detail-label">NAMA PENGURUS</span><strong>{name}</strong></div>}
-    </article>;
-  };
-  return <section className="leadership section-pad" id="kepengurusan">
-    <SectionIntro number="05" label="PEOPLE BEHIND BASEERA" title={<>Digerakkan oleh<br/><em>semangat dan kebersamaan.</em></>}>
-      <p>Kenali tim yang mengemban amanah, mengambil peran, dan berjalan bersama dalam perjalanan BASEERA.</p>
-    </SectionIntro>
-    <div className="org-chart">
-      <div className="org-chart-heading"><span className="detail-label">STRUKTUR KEPENGURUSAN</span><span className="org-chart-caption">BASEERA / ORGANIZATIONAL STRUCTURE</span></div>
-      <div className="org-top">
-        {executives.map((person,i)=>personCard(person.role,person.name,i+1,person.level))}
+  const [openDept, setOpenDept] = useState(null);
+  const toggleDept = (name) => setOpenDept((prev) => (prev === name ? null : name));
+
+  return (
+    <section className="leadership section-pad" id="kepengurusan">
+      <SectionIntro
+        number="05"
+        label="PEOPLE BEHIND BASEERA"
+        title={<>Digerakkan oleh<br/><em>semangat dan kebersamaan.</em></>}
+      >
+        <p>Kenali tim yang mengemban amanah, mengambil peran, dan berjalan bersama dalam perjalanan BASEERA.</p>
+      </SectionIntro>
+
+      <div className="bsr-org-frame" aria-label="Bagan Struktur Kepengurusan Baseera">
+        <span className="bsr-org-corner bsr-org-corner--tl" aria-hidden="true" />
+        <span className="bsr-org-corner bsr-org-corner--tr" aria-hidden="true" />
+        <span className="bsr-org-corner bsr-org-corner--bl" aria-hidden="true" />
+        <span className="bsr-org-corner bsr-org-corner--br" aria-hidden="true" />
+        <span className="bsr-org-dots bsr-org-dots--left" aria-hidden="true" />
+        <span className="bsr-org-dots bsr-org-dots--right" aria-hidden="true" />
+
+        <div className="bsr-org-tier bsr-org-tier--single">
+          <article className="bsr-org-node bsr-org-node--exec">
+            <div className="bsr-org-card-wrap">
+              <div className="bsr-org-card">
+                <h3 className="bsr-org-role">PRESIDENT</h3>
+              </div>
+            </div>
+            <div className="bsr-org-pill bsr-org-pill--static">Naufal Zahran Daffa</div>
+            <span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" />
+          </article>
+        </div>
+
+        <div className="bsr-org-stem" aria-hidden="true" />
+
+        <div className="bsr-org-tier bsr-org-tier--single">
+          <article className="bsr-org-node bsr-org-node--exec">
+            <span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" />
+            <div className="bsr-org-card-wrap">
+              <div className="bsr-org-card">
+                <h3 className="bsr-org-role">VICE PRESIDENT</h3>
+              </div>
+            </div>
+            <div className="bsr-org-pill bsr-org-pill--static">Muhammad Aldran Adiwangsa Yayin</div>
+            <span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" />
+          </article>
+        </div>
+
+        <div className="bsr-org-stem bsr-org-stem--short" aria-hidden="true" />
+
+        <div className="bsr-org-support-grid">
+          <div className="bsr-org-support-col bsr-org-support-col--left">
+            <article className="bsr-org-node bsr-org-node--support">
+              <span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" />
+              <div className="bsr-org-card-wrap">
+                <div className="bsr-org-card">
+                  <h3 className="bsr-org-role">SECRETARY</h3>
+                </div>
+              </div>
+              <div className="bsr-org-pill bsr-org-pill--static">Muflih Zidan Fahmi</div>
+              <span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" />
+            </article>
+          </div>
+          <div className="bsr-org-support-col bsr-org-support-col--right">
+            <article className="bsr-org-node bsr-org-node--support">
+              <span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" />
+              <div className="bsr-org-card-wrap">
+                <div className="bsr-org-card">
+                  <h3 className="bsr-org-role">TREASURER</h3>
+                </div>
+              </div>
+              <div className="bsr-org-pill bsr-org-pill--static">Muhammad Dzaki Ali Syifaa</div>
+              <span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" />
+            </article>
+          </div>
+        </div>
+
+        <div className="bsr-org-bridge">
+          <div className="bsr-org-bridge-arms" aria-hidden="true">
+            <span className="bsr-org-bridge-arm bsr-org-bridge-arm--left" />
+            <span className="bsr-org-bridge-arm bsr-org-bridge-arm--right" />
+          </div>
+          <div className="bsr-org-coord-badge">KOORDINASI DEPARTEMEN</div>
+        </div>
+
+        <div className="bsr-org-stem bsr-org-stem--short" aria-hidden="true" />
+
+        <div className="bsr-org-dept-grid">
+          {departments.map((department) => {
+            const isOpen = openDept === department.name;
+            const panelId = `dept-panel-${department.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+            return (
+              <div className={`bsr-org-dept-col ${isOpen ? 'is-open' : ''}`} key={department.name}>
+                <article className="bsr-org-node bsr-org-node--dept">
+                  <span className="bsr-org-dot bsr-org-dot--top" aria-hidden="true" />
+                  <div className="bsr-org-card-wrap">
+                    <div className="bsr-org-card bsr-org-card--dept">
+                      <h3 className="bsr-org-role bsr-org-role--dept">{department.name}</h3>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className={`bsr-org-pill bsr-org-pill--btn ${isOpen ? 'is-active' : ''}`}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggleDept(department.name)}
+                  >
+                    <span>{isOpen ? 'Tutup Tim' : 'Lihat Tim'}</span>
+                    <svg className="bsr-org-caret" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                  {isOpen && (
+                    <div id={panelId} className="bsr-org-dropdown">
+                      <div className="bsr-org-dd-group">
+                        <span className="bsr-org-dd-label">KETUA</span>
+                        <strong className="bsr-org-dd-chief">{department.chief}</strong>
+                      </div>
+                      <div className="bsr-org-dd-group">
+                        <span className="bsr-org-dd-label">ANGGOTA</span>
+                        <ul className="bsr-org-dd-list">
+                          {department.members.map((member) => (
+                            <li key={member}>{member}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              </div>
+            );
+          })}
+        </div>
       </div>
-      <div className="org-connector org-connector-down"><span/></div>
-      <div className="org-support">
-        {support.map(([role,name],i)=>personCard(role,name,i+3))}
-      </div>
-      <div className="org-department-label"><span className="org-line"/><span className="detail-label">KOORDINASI DEPARTEMEN</span><span className="org-line"/></div>
-      <div className="org-departments">
-        {departments.map((department,i)=>{
-          const key = `department-${department.name}`;
-          const isOpen = openPerson === key;
-          return <article className={`org-department ${isOpen?'org-department-open':''}`} key={department.name}>
-            <button className="org-department-toggle" type="button" aria-expanded={isOpen} onClick={()=>togglePerson(key)}>
-              <span className="org-index">0{i+1}</span><span className="org-dept-name">{department.name}</span><span className="org-dept-hint">{isOpen?'Tutup detail':'Lihat detail'}</span>
-            </button>
-            {isOpen&&<div className="org-department-details">
-              <span className="org-detail-label">KETUA DEPARTEMEN</span><strong>{department.chief}</strong>
-              <span className="org-detail-label org-member-label">ANGGOTA DEPARTEMEN</span>
-              <ul className="org-member-list">{department.members.map(member=><li key={member}>{member}</li>)}</ul>
-            </div>}
-          </article>;
-        })}
-      </div>
-    </div>
-  </section>;
+    </section>
+  );
 }
 function Collaboration() {
   return <section className="collaboration" id="kolaborasi"><div className="collab-mark">✳</div><div><span className="eyebrow">OPEN FOR COLLABORATION</span><h2>Makna tumbuh<br/>saat <em>dibagikan.</em></h2><p>Punya gagasan, ingin belajar bersama, atau tertarik berkolaborasi? Mari mulai percakapan.</p></div><a className="button button-blue" href="mailto:our.baseera@gmail.com?subject=Kolaborasi%20bersama%20Baseera">Mari Berkolaborasi <span>↗</span></a></section>;
@@ -649,7 +733,7 @@ function App() {
     return () => headingObserver.disconnect();
   }, []);
   useEffect(() => {
-    const targets = document.querySelectorAll('.section-intro, .about-stamp, .about-details article, .meaning-item, .motion-card, .principle-grid article, .goals > div, .org-person, .org-department');
+    const targets = document.querySelectorAll('.section-intro, .about-stamp, .about-details article, .meaning-item, .motion-card, .principle-grid article, .goals > div, .bsr-org-node, .bsr-org-coord-badge');
     if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

@@ -1239,6 +1239,605 @@ body { color: var(--midnight); background: var(--barley); }
 }
 
 
+/* Baseera Organizational Chart — Double-layered Honey Yellow cards, Midnight Blue pills & Sunset Coral dropdowns */
+.bsr-org-frame {
+  position: relative;
+  max-width: 1240px;
+  margin: clamp(42px, 5vw, 68px) auto 0;
+  padding: clamp(36px, 4.5vw, 60px) clamp(16px, 3vw, 44px) clamp(44px, 5vw, 68px);
+  background: #FFF7DF;
+  border: 1.5px solid rgba(15, 60, 101, 0.22);
+  border-radius: 18px;
+}
+
+/* Corner L-brackets */
+.bsr-org-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+.bsr-org-corner::before,
+.bsr-org-corner::after {
+  content: "";
+  position: absolute;
+  border-color: var(--midnight);
+  border-style: solid;
+}
+.bsr-org-corner--tl { top: 18px; left: 18px; }
+.bsr-org-corner--tl::before { inset: 0; border-width: 2px 0 0 2px; }
+.bsr-org-corner--tl::after { top: 6px; left: 6px; right: 0; bottom: 0; border-width: 1.2px 0 0 1.2px; opacity: 0.65; }
+
+.bsr-org-corner--tr { top: 18px; right: 18px; }
+.bsr-org-corner--tr::before { inset: 0; border-width: 2px 2px 0 0; }
+.bsr-org-corner--tr::after { top: 6px; right: 6px; left: 0; bottom: 0; border-width: 1.2px 1.2px 0 0; opacity: 0.65; }
+
+.bsr-org-corner--bl { bottom: 18px; left: 18px; }
+.bsr-org-corner--bl::before { inset: 0; border-width: 0 0 2px 2px; }
+.bsr-org-corner--bl::after { bottom: 6px; left: 6px; right: 0; top: 0; border-width: 0 0 1.2px 1.2px; opacity: 0.65; }
+
+.bsr-org-corner--br { bottom: 18px; right: 18px; }
+.bsr-org-corner--br::before { inset: 0; border-width: 0 2px 2px 0; }
+.bsr-org-corner--br::after { bottom: 6px; right: 6px; left: 0; top: 0; border-width: 0 1.2px 1.2px 0; opacity: 0.65; }
+
+/* Subtle dot-grid accents matching Baseera geometric style */
+.bsr-org-dots {
+  position: absolute;
+  pointer-events: none;
+  background-image: radial-gradient(var(--midnight) 2px, transparent 2.2px);
+  background-size: 13px 13px;
+  opacity: 0.82;
+}
+.bsr-org-dots--left {
+  top: 56px;
+  left: 44px;
+  width: 39px;
+  height: 26px;
+}
+.bsr-org-dots--right {
+  top: 56px;
+  right: 44px;
+  width: 39px;
+  height: 78px;
+}
+
+/* Tier wrappers & vertical stems */
+.bsr-org-tier--single {
+  display: flex;
+  justify-content: center;
+}
+
+.bsr-org-stem {
+  width: 2px;
+  height: 30px;
+  margin: 0 auto;
+  background: var(--midnight);
+}
+.bsr-org-stem--short {
+  height: 22px;
+}
+
+/* Node Anatomy: double-layered offset Honey Yellow rear box + Barley White front box + overlapping pill */
+.bsr-org-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-top: 7px; /* Reserves exact space for the top Honey Yellow offset layer */
+}
+.bsr-org-node--exec {
+  max-width: 340px;
+}
+.bsr-org-node--support {
+  max-width: 310px;
+  margin: 0 auto;
+}
+.bsr-org-node--dept {
+  max-width: 230px;
+  margin: 0 auto;
+}
+
+/* Wrapper isolates the Honey Yellow rear layer cleanly behind the Barley White front card */
+.bsr-org-card-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bsr-org-card-wrap::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -7px;
+  left: 7px;
+  right: -7px;
+  bottom: 7px;
+  background: var(--honey);
+  border: 2px solid var(--midnight);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.bsr-org-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 74px;
+  padding: 16px 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--barley);
+  border: 2px solid var(--midnight);
+  border-radius: 14px;
+  transition: border-radius 0.2s ease, background-color 0.2s ease;
+}
+
+.bsr-org-card--dept {
+  min-height: 76px;
+  padding: 14px 12px 24px;
+}
+
+.bsr-org-role {
+  margin: 0;
+  color: var(--midnight);
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.bsr-org-node--support .bsr-org-role {
+  font-size: clamp(15px, 1.5vw, 19px);
+}
+.bsr-org-role--dept {
+  font-size: clamp(11px, 0.96vw, 13.5px);
+  letter-spacing: 0.025em;
+  line-height: 1.3;
+}
+
+/* Overlapping bottom pill badge / button */
+.bsr-org-pill {
+  position: relative;
+  z-index: 4;
+  margin-top: -16px;
+  max-width: calc(100% + 10px);
+  min-height: 31px;
+  padding: 5px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--midnight);
+  color: var(--barley);
+  border: 2px solid var(--midnight);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.bsr-org-pill--static {
+  cursor: default;
+}
+
+.bsr-org-pill--btn {
+  padding: 5px 16px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.bsr-org-pill--btn:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--barley);
+  transform: translateY(-1px);
+}
+.bsr-org-pill--btn.is-active {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--barley);
+}
+.bsr-org-pill--btn:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.bsr-org-caret {
+  flex: 0 0 auto;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bsr-org-pill--btn.is-active .bsr-org-caret {
+  transform: rotate(180deg);
+}
+
+/* Sunset Coral connector node dots */
+.bsr-org-dot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+  border: 2px solid var(--midnight);
+  z-index: 5;
+  pointer-events: none;
+}
+.bsr-org-dot--top {
+  top: -5px;
+}
+.bsr-org-dot--bottom {
+  bottom: -5px;
+}
+
+/* LEVEL 3: Secretary & Treasurer 2-column branch */
+.bsr-org-support-grid {
+  max-width: 780px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.bsr-org-support-col {
+  position: relative;
+  padding: 24px 20px 0;
+}
+.bsr-org-support-col::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 2px;
+  background: var(--midnight);
+}
+.bsr-org-support-col--left::before {
+  left: 50%;
+  right: 0;
+}
+.bsr-org-support-col--right::before {
+  left: 0;
+  right: 50%;
+}
+.bsr-org-support-col::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 24px;
+  background: var(--midnight);
+}
+
+/* BRIDGE: Secretary & Treasurer merging into KOORDINASI DEPARTEMEN */
+.bsr-org-bridge {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  padding-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+.bsr-org-bridge-arms {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.bsr-org-bridge-arm {
+  position: absolute;
+  top: 0;
+  height: calc(24px + 18px);
+  width: 25%;
+  border-color: var(--midnight);
+  border-style: solid;
+}
+.bsr-org-bridge-arm--left {
+  left: calc(25% - 1px);
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 6px;
+}
+.bsr-org-bridge-arm--right {
+  right: calc(25% - 1px);
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 6px;
+}
+
+.bsr-org-coord-badge {
+  position: relative;
+  z-index: 2;
+  min-height: 36px;
+  padding: 7px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--barley);
+  border: 2px solid var(--midnight);
+  border-radius: 8px;
+  color: var(--midnight);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* LEVEL 4: 5 Departments horizontal crossbar + interactive dropdown */
+.bsr-org-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+}
+.bsr-org-dept-col {
+  position: relative;
+  padding: 26px 10px 0;
+}
+.bsr-org-dept-col::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--midnight);
+}
+.bsr-org-dept-col:first-child::before {
+  left: 50%;
+}
+.bsr-org-dept-col:last-child::before {
+  right: 50%;
+}
+.bsr-org-dept-col::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 26px;
+  background: var(--midnight);
+}
+
+.bsr-org-dept-col:hover .bsr-org-card-wrap {
+  transform: translateY(-2px);
+}
+.bsr-org-dept-col.is-open .bsr-org-card--dept {
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* Dropdown panel neatly attached beneath the active department card */
+.bsr-org-dropdown {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: -15px;
+  padding: 26px 14px 16px;
+  background: var(--barley);
+  border: 2px solid var(--midnight);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  text-align: left;
+  animation: bsrOrgDropdownIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes bsrOrgDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bsr-org-dd-group + .bsr-org-dd-group {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed rgba(15, 60, 101, 0.28);
+}
+.bsr-org-dd-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--coral);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bsr-org-dd-chief {
+  display: block;
+  color: var(--midnight);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.bsr-org-dd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+.bsr-org-dd-list li {
+  position: relative;
+  padding-left: 12px;
+  color: var(--midnight);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.bsr-org-dd-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+/* Tablet layout (<= 1080px): clean 3+2 centered flex wrap for departments */
+@media (max-width: 1080px) {
+  .bsr-org-dots {
+    opacity: 0.45;
+  }
+  .bsr-org-dots--left { left: 24px; top: 44px; }
+  .bsr-org-dots--right { right: 24px; top: 44px; }
+  .bsr-org-dept-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px 18px;
+    padding-top: 14px;
+    border-top: 2px solid var(--midnight);
+  }
+  .bsr-org-dept-col {
+    flex: 0 1 calc(33.333% - 14px);
+    min-width: 215px;
+    padding: 0;
+  }
+  .bsr-org-dept-col::before,
+  .bsr-org-dept-col::after {
+    display: none;
+  }
+  .bsr-org-node--dept {
+    max-width: 260px;
+  }
+}
+
+/* Mobile layout (<= 720px): sleek vertical tree spine */
+@media (max-width: 720px) {
+  .bsr-org-frame {
+    margin-top: 34px;
+    padding: 32px 16px 36px;
+    border-radius: 14px;
+  }
+  .bsr-org-corner {
+    width: 18px;
+    height: 18px;
+  }
+  .bsr-org-corner--tl { top: 12px; left: 12px; }
+  .bsr-org-corner--tr { top: 12px; right: 12px; }
+  .bsr-org-corner--bl { bottom: 12px; left: 12px; }
+  .bsr-org-corner--br { bottom: 12px; right: 12px; }
+  .bsr-org-dots {
+    display: none;
+  }
+  .bsr-org-node--exec,
+  .bsr-org-node--support,
+  .bsr-org-node--dept {
+    max-width: 310px;
+  }
+  .bsr-org-card {
+    min-height: 66px;
+    padding: 14px 16px 22px;
+  }
+  .bsr-org-card-wrap::before {
+    top: -6px;
+    left: 6px;
+    right: -6px;
+    bottom: 6px;
+  }
+  .bsr-org-pill {
+    font-size: 11px;
+    padding: 5px 14px;
+  }
+  .bsr-org-stem {
+    height: 24px;
+  }
+  .bsr-org-stem--short {
+    height: 20px;
+  }
+  .bsr-org-support-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .bsr-org-support-col {
+    padding: 0;
+  }
+  .bsr-org-support-col::before {
+    display: none;
+  }
+  .bsr-org-support-col::after {
+    display: none;
+  }
+  .bsr-org-support-col--left::after {
+    display: block;
+    top: auto;
+    bottom: -24px;
+    height: 24px;
+  }
+  .bsr-org-bridge {
+    padding-top: 22px;
+  }
+  .bsr-org-bridge-arm--left,
+  .bsr-org-bridge-arm--right {
+    display: none;
+  }
+  .bsr-org-bridge::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 22px;
+    background: var(--midnight);
+  }
+  .bsr-org-dept-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .bsr-org-dept-col {
+    width: 100%;
+    flex: none;
+    min-width: 0;
+    position: relative;
+  }
+  .bsr-org-dept-col:not(:last-child)::after {
+    display: block;
+    top: auto;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 24px;
+    background: var(--midnight);
+  }
+  .bsr-org-role--dept {
+    font-size: 13px;
+  }
+  .bsr-org-dd-chief {
+    font-size: 13px;
+  }
+  .bsr-org-dd-list li {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bsr-org-card-wrap,
+  .bsr-org-card,
+  .bsr-org-pill--btn,
+  .bsr-org-caret {
+    transition: none;
+  }
+  .bsr-org-dropdown {
+    animation: none;
+  }
+}
+
+
 /* Premium curtain opening: Physics-simulated Midnight Blue velvet cloth + logo-to-navbar glide */
 html.intro-boot {
   overflow: hidden;
