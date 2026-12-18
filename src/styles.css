@@ -1440,3 +1440,110 @@ body { color: var(--midnight); background: var(--barley); }
   .intro-rule { transform:scaleX(1); }
   .cinematic-intro-closing { animation-duration:.01ms; }
 }
+
+
+/* BASEERA fabric-curtain opening: rich textile folds, soft sway and a clean reveal. */
+.cinematic-intro {
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255,216,77,.12), transparent 34%),
+    var(--midnight);
+}
+.intro-curtain {
+  width:53%;
+  top:-1%;
+  bottom:-1%;
+  overflow:hidden;
+  border:0;
+  background-color:#0B3154;
+  background-image:
+    linear-gradient(90deg,
+      rgba(0,0,0,.38) 0%,
+      rgba(255,242,207,.10) 5%,
+      rgba(255,242,207,.025) 10%,
+      rgba(0,0,0,.30) 16%,
+      rgba(255,242,207,.13) 22%,
+      rgba(255,242,207,.025) 29%,
+      rgba(0,0,0,.32) 36%,
+      rgba(255,242,207,.12) 43%,
+      rgba(255,242,207,.025) 50%,
+      rgba(0,0,0,.30) 57%,
+      rgba(255,242,207,.13) 64%,
+      rgba(255,242,207,.025) 71%,
+      rgba(0,0,0,.32) 78%,
+      rgba(255,242,207,.12) 85%,
+      rgba(0,0,0,.24) 100%),
+    repeating-linear-gradient(90deg,rgba(255,242,207,.025) 0 1px,rgba(0,0,0,.025) 1px 3px),
+    linear-gradient(180deg,#174A72 0%,#0F3C65 48%,#092B4B 100%);
+  box-shadow:inset 0 0 42px rgba(0,0,0,.3);
+  transform-style:preserve-3d;
+  animation-duration:2.35s;
+  animation-delay:.72s;
+  animation-timing-function:cubic-bezier(.72,0,.22,1);
+}
+.intro-curtain-left {
+  left:0;
+  border-right:2px solid rgba(255,216,77,.65);
+  transform-origin:left center;
+  animation-name:fabricOpenLeft;
+}
+.intro-curtain-right {
+  right:0;
+  border-left:2px solid rgba(255,216,77,.65);
+  transform-origin:right center;
+  animation-name:fabricOpenRight;
+}
+.intro-curtain::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.8;
+  background:
+    linear-gradient(180deg,rgba(255,216,77,.18),transparent 12%,transparent 87%,rgba(0,0,0,.25)),
+    repeating-linear-gradient(90deg,transparent 0 7%,rgba(0,0,0,.10) 8%,rgba(255,242,207,.055) 10%,transparent 13%);
+  mix-blend-mode:soft-light;
+}
+.intro-curtain::after {
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:18%;
+  opacity:.8;
+  border:0;
+  background:linear-gradient(90deg,rgba(255,242,207,.12),rgba(0,0,0,.18),transparent);
+}
+.intro-curtain-left::after { right:0; }
+.intro-curtain-right::after { left:0; transform:scaleX(-1); }
+.intro-curtain-left { clip-path:polygon(0 0,100% 0,100% 100%,96% 98.8%,92% 100%,88% 98.8%,84% 100%,80% 98.8%,76% 100%,72% 98.8%,68% 100%,64% 98.8%,60% 100%,56% 98.8%,52% 100%,48% 98.8%,44% 100%,40% 98.8%,36% 100%,32% 98.8%,28% 100%,24% 98.8%,20% 100%,16% 98.8%,12% 100%,8% 98.8%,4% 100%,0 98.8%); }
+.intro-curtain-right { clip-path:polygon(0 0,100% 0,100% 98.8%,96% 100%,92% 98.8%,88% 100%,84% 98.8%,80% 100%,76% 98.8%,72% 100%,68% 98.8%,64% 100%,60% 98.8%,56% 100%,52% 98.8%,48% 100%,44% 98.8%,40% 100%,36% 98.8%,32% 100%,28% 98.8%,24% 100%,20% 98.8%,16% 100%,12% 98.8%,8% 100%,4% 98.8%,0 100%); }
+.intro-stage {
+  z-index:1;
+  animation:introStageReveal .9s .55s both cubic-bezier(.2,.7,.2,1);
+}
+.intro-arch {
+  border-color:rgba(255,216,77,.78);
+  box-shadow:0 0 0 9px rgba(255,216,77,.035),0 0 0 10px rgba(255,216,77,.2),0 0 70px rgba(255,216,77,.08);
+}
+.intro-mark { filter:drop-shadow(0 8px 18px rgba(0,0,0,.24)); }
+.intro-floor-light { animation-delay:.45s; }
+@keyframes fabricOpenLeft {
+  0% { transform:translateX(0) skewY(0) scaleX(1); }
+  12% { transform:translateX(0) skewY(-.7deg) scaleX(1.015); }
+  24% { transform:translateX(0) skewY(.8deg) scaleX(.99); }
+  100% { transform:translateX(-104%) skewY(1.5deg) scaleX(.88); }
+}
+@keyframes fabricOpenRight {
+  0% { transform:translateX(0) skewY(0) scaleX(1); }
+  12% { transform:translateX(0) skewY(.7deg) scaleX(1.015); }
+  24% { transform:translateX(0) skewY(-.8deg) scaleX(.99); }
+  100% { transform:translateX(104%) skewY(-1.5deg) scaleX(.88); }
+}
+.cinematic-intro-closing .intro-curtain-left { animation:fabricOpenLeft .68s forwards; }
+.cinematic-intro-closing .intro-curtain-right { animation:fabricOpenRight .68s forwards; }
+@media (max-width:720px) {
+  .intro-curtain { width:55%; }
+  .intro-arch { min-height:270px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .intro-curtain-left,.intro-curtain-right { animation-duration:.01ms; animation-delay:0ms; }
+}
