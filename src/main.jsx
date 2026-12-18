@@ -138,12 +138,13 @@ function Philosophy() {
   const [rot, setRot] = useState({ x: -10, y: 18 });
   const [dragging, setDragging] = useState(false);
   const stageRef = useRef(null);
+  const rotRef = useRef({ x: -10, y: 18 });
   const dragRef = useRef({ active: false, startX: 0, startY: 0, baseX: -10, baseY: 18 });
 
   const presets = [
     { x: -10, y: 18 },
-    { x: -6, y: -22 },
-    { x: 14, y: 26 }
+    { x: -6, y: 198 },
+    { x: 14, y: 386 }
   ];
 
   const hotspots = [
@@ -192,7 +193,7 @@ function Philosophy() {
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -207,9 +208,11 @@ function Philosophy() {
     const t0 = performance.now();
     const tick = (now) => {
       const t = (now - t0) / 1000;
-      const swayY = Math.sin(t * 0.9) * 8;
-      const swayX = Math.cos(t * 0.65) * 3.5;
-      setRot({ x: target.x + swayX, y: target.y + swayY });
+      const swayY = Math.sin(t * 0.85) * 9;
+      const swayX = Math.cos(t * 0.65) * 4;
+      const next = { x: target.x + swayX, y: target.y + swayY };
+      rotRef.current = next;
+      setRot(next);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -220,6 +223,7 @@ function Philosophy() {
     setSelected(idx);
     setRevealed(true);
     const p = presets[idx] || presets[0];
+    rotRef.current = { x: p.x, y: p.y };
     setRot({ x: p.x, y: p.y });
   };
 
@@ -229,8 +233,8 @@ function Philosophy() {
       active: true,
       startX: e.clientX,
       startY: e.clientY,
-      baseX: rot.x,
-      baseY: rot.y
+      baseX: rotRef.current.x,
+      baseY: rotRef.current.y
     };
     setDragging(true);
     e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -240,9 +244,12 @@ function Philosophy() {
     if (!dragRef.current.active) return;
     const dx = e.clientX - dragRef.current.startX;
     const dy = e.clientY - dragRef.current.startY;
-    const nextY = Math.max(-52, Math.min(52, dragRef.current.baseY + dx * 0.35));
-    const nextX = Math.max(-28, Math.min(28, dragRef.current.baseX - dy * 0.25));
-    setRot({ x: nextX, y: nextY });
+    const next = {
+      x: dragRef.current.baseX - dy * 0.55,
+      y: dragRef.current.baseY + dx * 0.62
+    };
+    rotRef.current = next;
+    setRot(next);
   };
 
   const onPointerUp = (e) => {
@@ -272,30 +279,32 @@ function Philosophy() {
           <span className="stage-label">BASEERA / 3D BRAND MARK</span>
           <span className="stage-arabic" lang="ar">بصيرة</span>
 
-          <div className="bsr-3d-viewport" aria-label="Logo 3D Baseera interaktif, geser untuk memutar">
-            <div
-              className="bsr-3d-object"
-              style={{ transform: `rotateX(${rot.x.toFixed(2)}deg) rotateY(${rot.y.toFixed(2)}deg)` }}
-            >
-              {Array.from({ length: depthLayers }, (_, idx) => {
-                const z = (idx - (depthLayers - 1) / 2) * 3.2;
-                const isFront = idx === depthLayers - 1;
-                const isBack = idx === 0;
-                return (
-                  <div
-                    key={idx}
-                    className={`bsr-3d-slice ${isFront ? 'is-front' : ''} ${isBack ? 'is-back' : ''}`}
-                    style={{ transform: `translateZ(${z}px)` }}
-                  >
-                    <Mark
-                      size={210}
-                      frame={isFront || isBack ? C.blue : '#184F82'}
-                      top={isFront ? topFill : isBack ? C.cream : '#134470'}
-                      bottom={isFront ? bottomFill : isBack ? C.cream : '#134470'}
-                    />
-                  </div>
-                );
-              })}
+          <div className="bsr-3d-viewport" aria-label="Logo 3D Baseera berporos 360 derajat">
+            <div className="bsr-3d-pivot">
+              <div
+                className="bsr-3d-object"
+                style={{ transform: `rotateX(${rot.x.toFixed(2)}deg) rotateY(${rot.y.toFixed(2)}deg)` }}
+              >
+                {Array.from({ length: depthLayers }, (_, idx) => {
+                  const z = (idx - (depthLayers - 1) / 2) * 3.2;
+                  const isFront = idx === depthLayers - 1;
+                  const isBack = idx === 0;
+                  return (
+                    <div
+                      key={idx}
+                      className={`bsr-3d-slice ${isFront ? 'is-front' : ''} ${isBack ? 'is-back' : ''}`}
+                      style={{ transform: `translateZ(${z}px)` }}
+                    >
+                      <Mark
+                        size={210}
+                        frame={isFront || isBack ? C.blue : '#184F82'}
+                        top={isFront ? topFill : isBack ? C.cream : '#134470'}
+                        bottom={isFront ? bottomFill : isBack ? C.cream : '#134470'}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
@@ -324,13 +333,6 @@ function Philosophy() {
               </React.Fragment>
             );
           })}
-
-          <div className="bsr-3d-hint">
-            <span>Tarik / putar logo 3D</span>
-            <button type="button" onClick={() => selectMeaning((selected + 1) % 3)}>
-              Sudut berikutnya ↻
-            </button>
-          </div>
         </div>
 
         <div className="meaning-list">
@@ -347,7 +349,7 @@ function Philosophy() {
               <span className="meaning-copy">
                 <strong>{item.title}</strong>
                 <small>{item.subtitle}</small>
-                {selected === i && <p>{item.text}</p>}
+                <p>{item.text}</p>
               </span>
               <span className="meaning-arrow">↗</span>
             </button>
@@ -357,7 +359,6 @@ function Philosophy() {
     </section>
   );
 }
-
 function Direction() {
   return <><section className="motion section-pad" id="arah-gerak"><SectionIntro number="03" label="ARAH GERAK" title={<>Masuk untuk memahami.<br/><em>Keluar untuk berbagi.</em></>}><p>Filosofi dua ruang menjadi cara kami bergerak: belajar dengan sungguh-sungguh, meresapi makna, lalu membawa ilmu itu kembali ke tengah masyarakat.</p></SectionIntro>
     <div className="motion-cards"><article className="motion-card motion-blue"><span className="card-number">01 / INWARD</span><div className="arch-symbol"><span>↓</span></div><h3>Masuk untuk<br/><em>Belajar.</em></h3><p>Memberi ruang untuk bertanya, mengkaji, dan memahami hingga makna yang utuh dapat ditemukan.</p><span className="card-foot">MENERIMA · MEMAHAMI</span></article>
