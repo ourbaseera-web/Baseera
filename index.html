@@ -10,6 +10,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>Baseera — See the Unseen</title>
+    <script>
+      (() => {
+        const DEV_ALWAYS_PLAY = true;
+        window.__BASEERA_INTRO_DEV_ALWAYS_PLAY__ = DEV_ALWAYS_PLAY;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let alreadySeen = false;
+        try { alreadySeen = sessionStorage.getItem('baseera_intro_seen') === 'true'; } catch {}
+        if (!reduced && (DEV_ALWAYS_PLAY || !alreadySeen)) {
+          document.documentElement.classList.add('intro-boot');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
