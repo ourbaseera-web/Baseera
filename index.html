@@ -19,6 +19,12 @@
         try { alreadySeen = sessionStorage.getItem('baseera_intro_seen') === 'true'; } catch {}
         if (!reduced && (DEV_ALWAYS_PLAY || !alreadySeen)) {
           document.documentElement.classList.add('intro-boot');
+          // Last-resort recovery if the app bundle fails before React can mount the intro.
+          window.setTimeout(() => {
+            document.documentElement.classList.remove('intro-boot');
+            document.body?.classList.remove('intro-active');
+            document.querySelector('.navbar-logo-target')?.classList.remove('intro-hidden');
+          }, 8500);
         }
       })();
     </script>
