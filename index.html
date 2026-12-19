@@ -12,7 +12,7 @@
     <title>Baseera — See the Unseen</title>
     <script>
       (() => {
-        const DEV_ALWAYS_PLAY = true; // Ubah ke false saat siap rilis agar intro hanya tampil 1x per kunjungan
+        const DEV_ALWAYS_PLAY = false; // Ubah ke false saat siap rilis agar intro hanya tampil 1x per kunjungan
         window.__BASEERA_INTRO_DEV_ALWAYS_PLAY__ = DEV_ALWAYS_PLAY;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let alreadySeen = false;
