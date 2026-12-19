@@ -1315,25 +1315,16 @@ body { overflow-x: clip; }
 /* Program & Events — homepage teaser and dedicated page */
 .program-teaser { background: var(--barley); }
 .program-teaser .section-intro h2 em, .program-page-intro h2 em, .program-categories h2 em, .program-archive h2 em { color: var(--coral); }
-.program-teaser-panel { display: grid; grid-template-columns: 1.15fr .85fr; min-height: 390px; margin: 58px 0 0 180px; background: var(--midnight); color: var(--barley); overflow: hidden; }
-.program-teaser-copy { padding: clamp(30px,5vw,62px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.program-teaser-panel { display: block; min-height: 0; margin: 58px 0 0 180px; padding: clamp(34px,6vw,76px); background: var(--midnight); color: var(--barley); overflow: hidden; }
+.program-teaser-copy { width: 100%; max-width: 920px; padding: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .program-overline { display: block; color: var(--coral); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
 .program-status { display: inline-flex; width: fit-content; padding: 7px 11px; background: var(--honey); color: var(--midnight); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
 .program-teaser-copy .program-status { margin-top: 22px; }
-.program-teaser-copy h3 { margin: 20px 0 14px; max-width: 620px; font-size: clamp(30px,3.2vw,44px); line-height: 1.14; letter-spacing: -1.6px; }
+.program-teaser-copy h3 { margin: 24px 0 18px; max-width: 900px; font-size: clamp(38px,5.2vw,72px); line-height: 1.04; letter-spacing: -2.8px; }
 .program-teaser-copy h3 em { color: var(--honey); font-style: normal; }
-.program-teaser-copy p { max-width: 490px; color: rgba(255,242,207,.78); font-size: 13px; line-height: 1.9; margin: 0 0 25px; }
-.program-teaser-art { position: relative; min-height: 390px; display: grid; place-items: center; overflow: hidden; background: transparent; color: var(--barley); isolation: isolate; }
-.program-brand-art { position: relative; z-index: 1; display: block; width: min(100%, 520px); height: auto; overflow: visible; }
-.program-brand-b { fill: rgba(255,242,207,.055); }
-.program-book-shadow { fill: rgba(5,32,54,.45); }
-.program-book-left { fill: var(--barley); }
-.program-book-right { fill: var(--honey); }
-.program-book-spine { fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; opacity: .9; }
-.program-book-line { fill: none; stroke: rgba(15,60,101,.28); stroke-width: 2; stroke-linecap: round; }
-.program-art-caption { position: absolute; z-index: 2; right: clamp(18px,4vw,44px); bottom: 26px; display: flex; align-items: center; gap: 14px; color: var(--barley); font-size: 9px; font-weight: 700; letter-spacing: 2px; }
-.program-art-caption i { display: block; width: 48px; height: 1px; background: var(--honey); }
-.program-art-star { position: absolute; z-index: 2; top: 22px; right: 34px; color: var(--coral); font-size: 48px; line-height: 1; }
+.program-teaser-copy p { max-width: 650px; color: rgba(255,242,207,.78); font-size: 14px; line-height: 1.95; margin: 0 0 30px; }
+.program-teaser-copy .button { margin-top: 2px; }
+
 .program-page { min-height: 100vh; background: var(--barley); color: var(--midnight); }
 .program-page-nav { height: 78px; padding: 0 max(6.2%,calc((100vw - 1300px)/2)); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(15,60,101,.15); }
 .program-back-link { font-size: 12px; font-weight: 600; }
@@ -1393,9 +1384,9 @@ body { overflow-x: clip; }
 .program-page-footer > span, .program-page-footer > a:last-child { font-size: 10px; }
 @media (max-width: 1000px) { .program-teaser-panel { margin-left: 0; } .program-category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 720px) {
-  .program-teaser-panel { grid-template-columns: 1fr; margin-top: 38px; }
-  .program-teaser-art { min-height: 240px; }
-  .program-art-b { font-size: 250px; }
+  .program-teaser-panel { margin-top: 38px; padding: 32px 26px; }
+  .program-teaser-copy h3 { font-size: clamp(34px,9vw,48px); letter-spacing: -1.6px; }
+  .program-teaser-copy p { font-size: 13px; }
   .program-page-nav { height: 68px; padding: 0 22px; }
   .program-back-link { font-size: 10px; }
   .program-page-hero { grid-template-columns: 1fr; }
