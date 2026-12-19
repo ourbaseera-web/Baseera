@@ -383,7 +383,7 @@ function Leadership() {
   }, [openDept]);
   return (
     <section className="leadership section-pad" id="kepengurusan">
-      <SectionIntro number="05" label="PEOPLE BEHIND BASEERA" title={<>Digerakkan oleh<br/><em>semangat dan kebersamaan.</em></>}><p>Kenali tim yang mengemban amanah, mengambil peran, dan berjalan bersama dalam perjalanan BASEERA.</p></SectionIntro>
+      <SectionIntro number="06" label="PEOPLE BEHIND BASEERA" title={<>Digerakkan oleh<br/><em>semangat dan kebersamaan.</em></>}><p>Kenali tim yang mengemban amanah, mengambil peran, dan berjalan bersama dalam perjalanan BASEERA.</p></SectionIntro>
       <div className="bsr-org-frame" aria-label="Bagan Struktur Kepengurusan Baseera">
         <div className="bsr-org-tier bsr-org-tier--single"><article className="bsr-org-node bsr-org-node--exec"><div className="bsr-org-card-wrap"><div className="bsr-org-card"><h3 className="bsr-org-role">PRESIDENT</h3></div></div><div className="bsr-org-pill bsr-org-pill--static">Naufal Zahran Daffa</div><span className="bsr-org-dot bsr-org-dot--bottom" aria-hidden="true" /></article></div>
         <div className="bsr-org-stem" aria-hidden="true" />
