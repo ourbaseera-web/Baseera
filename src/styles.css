@@ -1275,3 +1275,38 @@ body { overflow-x: clip; }
   .bsr-hotspot.is-active::before { animation: none; }
   .bsr-3d-stage .bsr-hotspot, .bsr-3d-stage .bsr-callout { transition: none; }
 }
+
+/* Visi & Misi — section baru BASEERA */
+.vision-mission { background: var(--barley); }
+.vision-mission .section-intro h2 em { color: var(--coral); }
+.vm-vision { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 30px; overflow: hidden; margin: 58px 0 0 180px; padding: clamp(28px, 4vw, 52px); background: var(--midnight); color: var(--barley); }
+.vm-vision-label { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.vm-vision-label span:first-child, .vm-index { color: var(--honey); font-size: 10px; font-weight: 700; letter-spacing: 1.8px; }
+.vm-vision-label span:last-child { font-size: 30px; }
+.vm-vision-copy { position: relative; z-index: 1; max-width: 760px; }
+.vm-index { display: block; margin-bottom: 22px; }
+.vm-vision-copy h3 { margin: 0; max-width: 760px; font-size: clamp(22px, 2.6vw, 36px); line-height: 1.45; letter-spacing: -.8px; font-weight: 500; }
+.vm-vision-mark { position: absolute; right: -18px; bottom: -115px; color: rgba(255,242,207,.055); font-size: 330px; line-height: 1; font-weight: 700; pointer-events: none; }
+.vm-mission { display: grid; grid-template-columns: minmax(190px, .7fr) 1.3fr; gap: clamp(30px, 6vw, 85px); margin: 68px 0 0 180px; }
+.vm-mission-heading h3 { margin: 16px 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.12; letter-spacing: -1.5px; }
+.vm-mission-heading h3 em { color: var(--coral); }
+.vm-mission-heading p { max-width: 280px; font-size: 14px; line-height: 1.8; }
+.vm-list { border-top: 1px solid rgba(15,60,101,.45); }
+.vm-item { display: grid; grid-template-columns: 48px minmax(0,1fr) 22px; gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(15,60,101,.3); }
+.vm-item-number { color: var(--coral); font-size: 14px; font-weight: 700; }
+.vm-item p { margin: 0; max-width: 650px; font-size: 16px; line-height: 1.7; }
+.vm-item-arrow { color: var(--coral); font-size: 20px; transition: transform .25s ease; }
+.vm-item:hover .vm-item-arrow { transform: translate(3px,-3px); }
+@media (max-width: 1000px) { .vm-vision, .vm-mission { margin-left: 0; } }
+@media (max-width: 720px) {
+  .vm-vision { grid-template-columns: 1fr; gap: 28px; margin-top: 38px; padding: 26px 22px; }
+  .vm-vision-label { flex-direction: row; align-items: center; }
+  .vm-vision-copy h3 { font-size: 22px; }
+  .vm-vision-mark { right: -8px; bottom: -65px; font-size: 210px; }
+  .vm-mission { grid-template-columns: 1fr; gap: 24px; margin-top: 46px; }
+  .vm-mission-heading h3 br { display: none; }
+  .vm-mission-heading p { max-width: 420px; }
+  .vm-item { grid-template-columns: 34px minmax(0,1fr) 16px; gap: 10px; padding: 17px 0; }
+  .vm-item p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .vm-item-arrow { transition: none; } }
