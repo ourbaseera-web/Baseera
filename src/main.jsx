@@ -456,9 +456,9 @@ function ProgramPage() {
     <main>
       <section className="program-page-hero">
         <div className="program-page-hero-copy"><span className="program-overline">EXPLORE BASEERA</span><h1>Programs<br/><em>& Events.</em></h1><p>Discover our initiatives, upcoming events, and meaningful experiences.</p><span className="program-hero-note">LEARN · GROW · CONTRIBUTE</span></div>
-        <div className="program-page-hero-art" aria-hidden="true"><svg className="program-hero-mark" viewBox="0 0 85 100" role="img" aria-label="B khas Baseera">
-            <path d="M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z" fill={C.blue}/>
-            <path d="M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z" fill={C.blue}/>
+        <div className="program-page-hero-art" aria-hidden="true"><svg className="program-hero-mark" viewBox="0 0 85 100" role="img" aria-label="B khas Baseera" focusable="false">
+            <path d="M14.3 14.3H50.7C69.4 14.3 80.7 20.8 80.7 30.45C80.7 40.1 69.4 46.6 50.7 46.6H14.3Z" fill={C.blue}/>
+            <path d="M14.3 53.4H50.7C69.4 53.4 80.7 59.9 80.7 69.55C80.7 79.2 69.4 85.7 50.7 85.7H14.3Z" fill={C.blue}/>
           </svg><span className="program-hero-spark">✳</span><span className="program-hero-caption">SEE THE UNSEEN.</span></div>
       </section>
       <section className="program-page-intro section-pad"><span className="program-overline">OUR PURPOSE</span><h2>A space to learn,<br/><em>grow, and contribute.</em></h2><p>BASEERA menghadirkan berbagai ruang dan kesempatan untuk mengembangkan potensi, memperluas wawasan, serta menghadirkan kebermanfaatan. Halaman ini akan menjadi pusat informasi seluruh program dan kegiatan kami.</p></section>
