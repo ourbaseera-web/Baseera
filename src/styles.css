@@ -1449,3 +1449,26 @@ body { overflow-x: clip; }
   }
 }
 html, body { max-width:100%; overflow-x:clip; }
+
+
+/* Subtle section boundary between 06 People Behind Baseera and 07 Program & Events.
+   Keep the same Barley White background; use only a fine Midnight Blue rule. */
+.program-teaser {
+  position:relative;
+  border-top:0;
+}
+.program-teaser::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:max(8vw,calc((100vw - 1220px)/2));
+  right:max(8vw,calc((100vw - 1220px)/2));
+  height:1px;
+  background:rgba(15,60,101,.28);
+}
+@media (max-width:1000px) {
+  .program-teaser::before { left:6%; right:6%; }
+}
+@media (max-width:720px) {
+  .program-teaser::before { left:25px; right:25px; }
+}
