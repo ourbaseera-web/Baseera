@@ -440,7 +440,7 @@ function ProgramTeaser() {
     </SectionIntro>
     <div className="program-teaser-panel">
       <div className="program-teaser-copy"><span className="program-overline">PROGRAM &amp; INISIATIF · BASEERA</span><h3>Ruang untuk bertumbuh,<br/><em>bergerak, dan memberi arti.</em></h3><p>Melalui berbagai program dan inisiatif, BASEERA berupaya menghadirkan ruang untuk belajar, mengembangkan potensi, membangun kebersamaan, serta menebarkan kebermanfaatan bagi sesama.</p><a className="button button-coral" href="./program.html">Jelajahi Program Kami <span>↗</span></a></div>
-      <div className="program-teaser-art" aria-hidden="true"><span className="program-art-b">B</span><span className="program-art-caption">LEARN · GROW · CONTRIBUTE</span><span className="program-art-star">✳</span></div>
+      <div className="program-teaser-art" aria-hidden="true"><span className="program-art-mark"><i></i><i></i></span><span className="program-art-caption">LEARN · GROW · CONTRIBUTE</span><span className="program-art-star">✳</span></div>
     </div>
   </section>;
 }
