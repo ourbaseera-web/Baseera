@@ -199,7 +199,7 @@ function VisionMission() {
   ];
   return <section className="vision-mission section-pad" id="visi-misi">
     <SectionIntro number="02" label="VISI & MISI" title={<>Arah yang kami tuju,<br/><em>langkah yang kami hidupi.</em></>} />
-    <div className="vm-vision"><div className="vm-vision-label"><span>OUR VISION</span><span>بصيرة</span></div>
+    <div className="vm-vision"><div className="vm-vision-label"><span>OUR VISION</span></div>
       <div className="vm-vision-copy"><span className="vm-index">01 / VISI</span><h3>Menjadi ruang tumbuh generasi muslim yang memiliki bashirah, memahami dengan ilmu, meyakini dengan iman, serta melangkah dalam kebaikan dan kebermanfaatan bagi sesama.</h3></div>
       <span className="vm-vision-mark" aria-hidden="true">B</span></div>
     <div className="vm-mission"><div className="vm-mission-heading"><span className="detail-label">OUR MISSION / 02</span><h3>Lima langkah<br/><em>yang kami upayakan.</em></h3><p>Misi BASEERA menjadi pijakan dalam menghadirkan ruang belajar, bertumbuh, dan memberi manfaat.</p></div>
