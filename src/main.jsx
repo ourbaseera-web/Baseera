@@ -454,12 +454,8 @@ function ProgramPage() {
   return <div className="program-page">
     <header className="program-page-nav"><a className="wordmark" href="./" aria-label="Kembali ke beranda"><Mark size={32} frame={C.blue}/><span>aseera</span></a><a className="program-back-link" href="./">← Kembali ke Beranda</a></header>
     <main>
-      <section className="program-page-hero">
+      <section className="program-page-hero program-page-hero-text-only">
         <div className="program-page-hero-copy"><span className="program-overline">EXPLORE BASEERA</span><h1>Programs<br/><em>& Events.</em></h1><p>Discover our initiatives, upcoming events, and meaningful experiences.</p><span className="program-hero-note">LEARN · GROW · CONTRIBUTE</span></div>
-        <div className="program-page-hero-art" aria-hidden="true"><svg className="program-hero-mark" viewBox="0 0 85 100" role="img" aria-label="B khas Baseera" focusable="false">
-            <path d="M14.3 14.3H50.7C69.4 14.3 80.7 20.8 80.7 30.45C80.7 40.1 69.4 46.6 50.7 46.6H14.3Z" fill={C.blue}/>
-            <path d="M14.3 53.4H50.7C69.4 53.4 80.7 59.9 80.7 69.55C80.7 79.2 69.4 85.7 50.7 85.7H14.3Z" fill={C.blue}/>
-          </svg><span className="program-hero-spark">✳</span><span className="program-hero-caption">SEE THE UNSEEN.</span></div>
       </section>
       <section className="program-page-intro section-pad"><span className="program-overline">OUR PURPOSE</span><h2>A space to learn,<br/><em>grow, and contribute.</em></h2><p>BASEERA menghadirkan berbagai ruang dan kesempatan untuk mengembangkan potensi, memperluas wawasan, serta menghadirkan kebermanfaatan. Halaman ini akan menjadi pusat informasi seluruh program dan kegiatan kami.</p></section>
       <section className="program-upcoming section-pad"><div className="program-section-heading"><div><span className="program-overline">01 / UPCOMING EVENTS</span><h2>What's coming <em>next.</em></h2></div><span className="program-status">COMING SOON</span></div><div className="program-coming-card"><div><span className="program-card-index">BASEERA · FIRST JOURNEY</span><h3>Our first event<br/><em>is on its way.</em></h3><p>Informasi acara pertama BASEERA akan diumumkan di sini. Nantikan detail kegiatan, jadwal, lokasi, dan informasi pendaftarannya.</p><span className="program-card-status">DETAILS WILL BE ANNOUNCED SOON</span></div><div className="program-coming-art" aria-hidden="true"><span>✳</span><b>01</b></div></div></section>
