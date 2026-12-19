@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 100">
-  <rect width="85" height="100" fill="#0F3C65" />
-  <path fill="#FFF2CF" fill-rule="evenodd" d="M12 12H73V88H12ZM22.6 22.6V77.4H51.2A14.5 14.5 0 0 0 51.2 48.4H22.6ZM22.6 48.4H52.5A14.5 14.5 0 0 0 52.5 22.6H22.6Z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 100" role="img" aria-label="Baseera">
+  <rect width="85" height="100" fill="#0F3C65"/>
+  <path fill="#FFF2CF" fill-rule="evenodd" d="M0 0H85V100H0Z M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z"/>
 </svg>
