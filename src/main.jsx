@@ -432,6 +432,43 @@ function Footer() {
   </div><div className="footer-bottom"><span>© 2026 Digital System Baseera. All Rights Reserved.</span><span>SEE BEYOND THE SURFACE.</span></div></footer>;
 }
 
+
+function ProgramTeaser() {
+  return <section className="program-teaser section-pad" id="program">
+    <SectionIntro number="07" label="PROGRAM & EVENTS" title={<>A journey of growth<br/><em>begins somewhere.</em></>}>
+      <p>Ruang untuk belajar, bertumbuh, berkolaborasi, dan menghadirkan kebermanfaatan. Temukan berbagai program dan kegiatan BASEERA.</p>
+    </SectionIntro>
+    <div className="program-teaser-panel">
+      <div className="program-teaser-copy"><span className="program-overline">OUR PROGRAMS · BASEERA</span><span className="program-status">COMING SOON</span><h3>Something meaningful<br/><em>is coming.</em></h3><p>Perjalanan program BASEERA sedang dipersiapkan. Nantikan informasi kegiatan dan kesempatan untuk menjadi bagian di dalamnya.</p><a className="button button-coral" href="./program.html">Jelajahi Program Kami <span>↗</span></a></div>
+      <div className="program-teaser-art" aria-hidden="true"><span className="program-art-b">B</span><span className="program-art-caption">LEARN · GROW · CONTRIBUTE</span><span className="program-art-star">✳</span></div>
+    </div>
+  </section>;
+}
+function ProgramPage() {
+  const categories = [
+    { icon: 'book-open', title: 'Education', subtitle: 'Ruang belajar dan pengembangan wawasan.' },
+    { icon: 'users', title: 'Community', subtitle: 'Ruang kebersamaan dan pertumbuhan.' },
+    { icon: 'heart-handshake', title: 'Social Impact', subtitle: 'Kolaborasi dan pengabdian bagi masyarakat.' },
+    { icon: 'monitor', title: 'Digital Initiative', subtitle: 'Dakwah dan edukasi melalui media digital.' }
+  ];
+  return <div className="program-page">
+    <header className="program-page-nav"><a className="wordmark" href="./" aria-label="Kembali ke beranda"><Mark size={32} frame={C.blue}/><span>aseera</span></a><a className="program-back-link" href="./">← Kembali ke Beranda</a></header>
+    <main>
+      <section className="program-page-hero">
+        <div className="program-page-hero-copy"><span className="program-overline">EXPLORE BASEERA</span><h1>Programs<br/><em>& Events.</em></h1><p>Discover our initiatives, upcoming events, and meaningful experiences.</p><span className="program-hero-note">LEARN · GROW · CONTRIBUTE</span></div>
+        <div className="program-page-hero-art" aria-hidden="true"><span className="program-hero-b">B</span><span className="program-hero-spark">✳</span><span className="program-hero-caption">SEE THE UNSEEN.</span></div>
+      </section>
+      <section className="program-page-intro section-pad"><span className="program-overline">OUR PURPOSE</span><h2>A space to learn,<br/><em>grow, and contribute.</em></h2><p>BASEERA menghadirkan berbagai ruang dan kesempatan untuk mengembangkan potensi, memperluas wawasan, serta menghadirkan kebermanfaatan. Halaman ini akan menjadi pusat informasi seluruh program dan kegiatan kami.</p></section>
+      <section className="program-upcoming section-pad"><div className="program-section-heading"><div><span className="program-overline">01 / UPCOMING EVENTS</span><h2>What's coming <em>next.</em></h2></div><span className="program-status">COMING SOON</span></div><div className="program-coming-card"><div><span className="program-card-index">BASEERA · FIRST JOURNEY</span><h3>Our first event<br/><em>is on its way.</em></h3><p>Informasi acara pertama BASEERA akan diumumkan di sini. Nantikan detail kegiatan, jadwal, lokasi, dan informasi pendaftarannya.</p><span className="program-card-status">DETAILS WILL BE ANNOUNCED SOON</span></div><div className="program-coming-art" aria-hidden="true"><span>✳</span><b>01</b></div></div></section>
+      <section className="program-categories section-pad"><span className="program-overline">02 / OUR PROGRAMS</span><h2>Explore our <em>initiatives.</em></h2><p className="program-section-desc">Berbagai bidang program yang akan dikembangkan BASEERA.</p><div className="program-category-grid">{categories.map((item,index)=><article className="program-category-card" key={item.title}><span className="program-category-number">0{index+1}</span><span className="program-category-icon">{item.icon === 'book-open' ? '▤' : item.icon === 'users' ? '◉' : item.icon === 'heart-handshake' ? '✳' : '⌘'}</span><h3>{item.title}</h3><p>{item.subtitle}</p><span className="program-category-status">COMING SOON</span></article>)}</div></section>
+      <section className="program-updates section-pad"><div className="program-updates-grid"><div><span className="program-overline">03 / NEWS & UPDATES</span><h2>Stories in <em>motion.</em></h2><p>Berita, pengumuman, dan informasi terbaru BASEERA akan hadir di sini.</p><span className="program-status">COMING SOON</span></div><div className="program-updates-empty"><span>✳</span><strong>Updates will appear here.</strong><small>Belum ada berita untuk ditampilkan.</small></div></div></section>
+      <section className="program-archive section-pad"><span className="program-overline">04 / PAST ACTIVITIES</span><h2>Moments worth <em>remembering.</em></h2><p>Dokumentasi dan cerita dari kegiatan yang telah terlaksana akan dikumpulkan di bagian ini.</p><div className="program-archive-empty"><span>COMING SOON</span><p>Belum ada kegiatan yang diarsipkan.</p></div></section>
+      <section className="program-join"><span className="program-overline">STAY CONNECTED</span><h2>Be part of<br/><em>the journey.</em></h2><p>Ikuti perkembangan BASEERA dan nantikan kesempatan untuk belajar serta bertumbuh bersama.</p><a className="button button-coral" href="mailto:our.baseera@gmail.com?subject=Informasi%20Program%20BASEERA">Hubungi BASEERA <span>↗</span></a></section>
+    </main>
+    <footer className="program-page-footer"><a className="wordmark wordmark-light" href="./"><Mark size={30} frame={C.cream}/><span>aseera</span></a><span>© 2026 Digital System Baseera. All Right Reserved.</span><a href="./">Kembali ke Beranda ↑</a></footer>
+  </div>;
+}
+
 function shouldPlayIntro() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) return false;
@@ -680,6 +717,7 @@ function App() {
     });
     return () => { observer.disconnect(); timers.forEach(window.clearTimeout); };
   }, []);
-  return <><CinematicIntro/><Navbar/><main><Hero/><About/><VisionMission/><Philosophy/><Direction/><Leadership/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
+  return <><CinematicIntro/><Navbar/><main><Hero/><About/><VisionMission/><Philosophy/><Direction/><Leadership/><ProgramTeaser/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
 }
-createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
+const isProgramPage = window.location.pathname.endsWith('/program.html');
+createRoot(document.getElementById('root')).render(<React.StrictMode>{isProgramPage ? <ProgramPage/> : <App/>}</React.StrictMode>);
