@@ -1336,7 +1336,7 @@ body { overflow-x: clip; }
 .program-page-hero-copy p { max-width: 390px; color: rgba(255,242,207,.8); font-size: 14px; line-height: 1.9; }
 .program-hero-note { margin-top: 42px; font-size: 9px; letter-spacing: 2px; color: var(--honey); }
 .program-page-hero-art { display: grid; place-items: center; position: relative; overflow: hidden; background: var(--honey); color: var(--midnight); }
-.program-hero-b { font-size: clamp(280px,38vw,490px); font-weight: 700; line-height: .8; }
+.program-hero-mark { display: block; width: min(74%, 420px); height: auto; }
 .program-hero-spark { position: absolute; top: 13%; right: 15%; color: var(--coral); font-size: 58px; }
 .program-hero-caption { position: absolute; bottom: 28px; left: 28px; font-size: 10px; letter-spacing: 2px; font-weight: 700; }
 .program-page-intro { padding-bottom: 75px; }
