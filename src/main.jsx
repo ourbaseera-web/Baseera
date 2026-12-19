@@ -34,7 +34,7 @@ function Wordmark({ light = false, className = '', id, tabIndex }) {
     </a>
   );
 }
-const nav = [['Beranda', '#beranda'], ['Tentang', '#tentang'], ['Filosofi Logo', '#filosofi'], ['Arah Gerak', '#arah-gerak'], ['Kepengurusan', '#kepengurusan'], ['Kontak', '#kontak']];
+const nav = [['Beranda', '#beranda'], ['Tentang', '#tentang'], ['Visi & Misi', '#visi-misi'], ['Filosofi Logo', '#filosofi'], ['Arah Gerak', '#arah-gerak'], ['Kepengurusan', '#kepengurusan'], ['Kontak', '#kontak']];
 
 function Navbar() {
   const [open, setOpen] = useState(false);
@@ -189,6 +189,23 @@ const meanings = [
   {title:'Dua Kitab Bertumpuk',subtitle:'Al-Qur’an dan Sunnah',text:'Dua kitab bertumpuk melambangkan Al-Qur’an dan Sunnah, rujukan utama yang menentukan arah dan langkah kami.'},
   {title:'Dua Ruang',subtitle:'See the Unseen',text:'Dari luar, isi di dalam belum tampak jelas. Kita masuk untuk belajar hingga memperoleh makna yang utuh, lalu keluar untuk menyebarkan ilmu yang telah didapatkan.'}
 ];
+function VisionMission() {
+  const missions = [
+    'Menghadirkan edukasi dan dakwah yang relevan dengan kebutuhan generasi.',
+    'Mengembangkan potensi dan karakter melalui pembelajaran serta pendampingan.',
+    'Membangun ruang kebersamaan yang mendukung pertumbuhan individu.',
+    'Menggerakkan kolaborasi dan pengabdian untuk menghadirkan manfaat bagi masyarakat.',
+    'Menghadirkan dakwah dan edukasi yang relevan, kreatif, serta mudah dijangkau melalui media digital maupun kegiatan tatap muka.'
+  ];
+  return <section className="vision-mission section-pad" id="visi-misi">
+    <SectionIntro number="02" label="VISI & MISI" title={<>Arah yang kami tuju,<br/><em>langkah yang kami hidupi.</em></>} />
+    <div className="vm-vision"><div className="vm-vision-label"><span>OUR VISION</span><span>بصيرة</span></div>
+      <div className="vm-vision-copy"><span className="vm-index">01 / VISI</span><h3>Menjadi ruang tumbuh generasi muslim yang memiliki bashirah, memahami dengan ilmu, meyakini dengan iman, serta melangkah dalam kebaikan dan kebermanfaatan bagi sesama.</h3></div>
+      <span className="vm-vision-mark" aria-hidden="true">B</span></div>
+    <div className="vm-mission"><div className="vm-mission-heading"><span className="detail-label">OUR MISSION / 02</span><h3>Lima langkah<br/><em>yang kami upayakan.</em></h3><p>Misi BASEERA menjadi pijakan dalam menghadirkan ruang belajar, bertumbuh, dan memberi manfaat.</p></div>
+      <div className="vm-list">{missions.map((mission, index) => <article className="vm-item" key={index}><span className="vm-item-number">0{index + 1}</span><p>{mission}</p><span className="vm-item-arrow" aria-hidden="true">↗</span></article>)}</div></div>
+  </section>;
+}
 function Philosophy() {
   const [selected, setSelected] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -285,7 +302,7 @@ function Philosophy() {
 
   return (
     <section className="philosophy section-pad" id="filosofi">
-      <SectionIntro number="02" label="FILOSOFI LOGO" title={<>Sebuah tanda,<br/><em>sebuah perjalanan.</em></>} />
+      <SectionIntro number="03" label="FILOSOFI LOGO" title={<>Sebuah tanda,<br/><em>sebuah perjalanan.</em></>} />
       <div className="philosophy-layout">
         <div
           ref={stageRef}
@@ -339,11 +356,11 @@ function Philosophy() {
   );
 }
 function Direction() {
-  return <><section className="motion section-pad" id="arah-gerak"><SectionIntro number="03" label="ARAH GERAK" title={<>Masuk untuk memahami.<br/><em>Keluar untuk berbagi.</em></>}><p>Filosofi dua ruang menjadi cara kami bergerak: belajar dengan sungguh-sungguh, meresapi makna, lalu membawa ilmu itu kembali ke tengah masyarakat.</p></SectionIntro>
+  return <><section className="motion section-pad" id="arah-gerak"><SectionIntro number="04" label="ARAH GERAK" title={<>Masuk untuk memahami.<br/><em>Keluar untuk berbagi.</em></>}><p>Filosofi dua ruang menjadi cara kami bergerak: belajar dengan sungguh-sungguh, meresapi makna, lalu membawa ilmu itu kembali ke tengah masyarakat.</p></SectionIntro>
     <div className="motion-cards"><article className="motion-card motion-blue"><span className="card-number">01 / INWARD</span><div className="arch-symbol"><span>↓</span></div><h3>Masuk untuk<br/><em>Belajar.</em></h3><p>Memberi ruang untuk bertanya, mengkaji, dan memahami hingga makna yang utuh dapat ditemukan.</p><span className="card-foot">MENERIMA · MEMAHAMI</span></article>
     <article className="motion-card motion-yellow"><span className="card-number">02 / OUTWARD</span><div className="arch-symbol"><span>↑</span></div><h3>Keluar untuk<br/><em>Menyebarkan.</em></h3><p>Mengubah pemahaman menjadi pesan, karya, dan kontribusi yang membawa manfaat.</p><span className="card-foot">BERBAGI · MEMBERI MANFAAT</span></article></div>
   </section>
-  <section className="principles section-pad"><SectionIntro number="04" label="PRINSIP & TUJUAN" title={<>Berpegang pada nilai,<br/><em>bergerak dengan arah.</em></>}/>
+  <section className="principles section-pad"><SectionIntro number="05" label="PRINSIP & TUJUAN" title={<>Berpegang pada nilai,<br/><em>bergerak dengan arah.</em></>}/>
     <div className="principle-grid"><article><span className="detail-label">PRINSIP KAMI / 01</span><h3>Al-Qur’an dan Sunnah sebagai Pedoman Arah</h3><p>Menjadikan Al-Qur’an dan Sunnah sebagai rujukan utama dalam menentukan arah, sikap, dan langkah.</p></article><article><span className="detail-label">PRINSIP KAMI / 02</span><h3>Mendampingi dan Membersamai, Bukan Menggurui</h3><p>Membangun ruang belajar yang hangat, terbuka, dan saling menguatkan dalam perjalanan bertumbuh.</p></article></div>
     <div className="goals"><span className="detail-label">TUJUAN BASEERA</span><div><b>01</b><p>Menghadirkan pesan dakwah yang relevan di kanal digital maupun tatap muka, agar mudah diterima.</p></div><div><b>02</b><p>Menjadi ruang untuk belajar dan bertumbuh bersama.</p></div></div>
   </section></>;
@@ -663,6 +680,6 @@ function App() {
     });
     return () => { observer.disconnect(); timers.forEach(window.clearTimeout); };
   }, []);
-  return <><CinematicIntro/><Navbar/><main><Hero/><About/><Philosophy/><Direction/><Leadership/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
+  return <><CinematicIntro/><Navbar/><main><Hero/><About/><VisionMission/><Philosophy/><Direction/><Leadership/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
 }
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
