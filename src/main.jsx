@@ -34,7 +34,7 @@ function Wordmark({ light = false, className = '', id, tabIndex }) {
     </a>
   );
 }
-const nav = [['Beranda', '#beranda'], ['Tentang', '#tentang'], ['Visi & Misi', '#visi-misi'], ['Filosofi Logo', '#filosofi'], ['Arah Gerak', '#arah-gerak'], ['Kepengurusan', '#kepengurusan'], ['Kontak', '#kontak']];
+const nav = [['Beranda', '#beranda'], ['Tentang', '#tentang'], ['Visi & Misi', '#visi-misi'], ['Filosofi Logo', '#filosofi'], ['Arah Gerak', '#arah-gerak'], ['Kepengurusan', '#kepengurusan'], ['Program & Events', '#program'], ['Kontak', '#kontak']];
 
 function Navbar() {
   const [open, setOpen] = useState(false);
