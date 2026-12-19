@@ -440,18 +440,7 @@ function ProgramTeaser() {
     </SectionIntro>
     <div className="program-teaser-panel">
       <div className="program-teaser-copy"><span className="program-overline">PROGRAM &amp; INISIATIF · BASEERA</span><h3>Ruang untuk bertumbuh,<br/><em>bergerak, dan memberi arti.</em></h3><p>Melalui berbagai program dan inisiatif, BASEERA berupaya menghadirkan ruang untuk belajar, mengembangkan potensi, membangun kebersamaan, serta menebarkan kebermanfaatan bagi sesama.</p><a className="button button-coral" href="./program.html">Jelajahi Program Kami <span>↗</span></a></div>
-      <div className="program-teaser-art" aria-hidden="true">
-        <svg className="program-brand-art" viewBox="0 0 620 520" role="presentation">
-          <path className="program-brand-b" d="M190 34H365C455 34 500 79 500 145C500 207 455 245 365 250H190V34ZM190 270H365C455 270 500 309 500 376C500 442 455 486 365 486H190V270Z"/>
-          <path className="program-book-shadow" d="M70 300C150 252 218 255 310 315C402 255 470 252 550 300L550 350C460 310 394 315 310 380C226 315 160 310 70 350Z"/>
-          <path className="program-book-left" d="M65 260C151 217 226 230 310 292V352C225 291 151 280 65 318Z"/>
-          <path className="program-book-right" d="M310 292C394 230 469 217 555 260V318C469 280 395 291 310 352Z"/>
-          <path className="program-book-spine" d="M310 292V352"/>
-          <path className="program-book-line" d="M91 274C165 244 226 255 289 300M331 300C394 255 455 244 529 274"/>
-        </svg>
-        <span className="program-art-star">✳</span>
-        <span className="program-art-caption"><i></i> LEARN · GROW · CONTRIBUTE</span>
-      </div>
+
     </div>
   </section>;
 }
