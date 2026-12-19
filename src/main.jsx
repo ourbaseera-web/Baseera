@@ -456,7 +456,10 @@ function ProgramPage() {
     <main>
       <section className="program-page-hero">
         <div className="program-page-hero-copy"><span className="program-overline">EXPLORE BASEERA</span><h1>Programs<br/><em>& Events.</em></h1><p>Discover our initiatives, upcoming events, and meaningful experiences.</p><span className="program-hero-note">LEARN · GROW · CONTRIBUTE</span></div>
-        <div className="program-page-hero-art" aria-hidden="true"><Mark className="program-hero-mark" size={420} frame={C.blue} /><span className="program-hero-spark">✳</span><span className="program-hero-caption">SEE THE UNSEEN.</span></div>
+        <div className="program-page-hero-art" aria-hidden="true"><svg className="program-hero-mark" viewBox="0 0 85 100" role="img" aria-label="B khas Baseera">
+            <path d="M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z" fill={C.blue}/>
+            <path d="M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z" fill={C.blue}/>
+          </svg><span className="program-hero-spark">✳</span><span className="program-hero-caption">SEE THE UNSEEN.</span></div>
       </section>
       <section className="program-page-intro section-pad"><span className="program-overline">OUR PURPOSE</span><h2>A space to learn,<br/><em>grow, and contribute.</em></h2><p>BASEERA menghadirkan berbagai ruang dan kesempatan untuk mengembangkan potensi, memperluas wawasan, serta menghadirkan kebermanfaatan. Halaman ini akan menjadi pusat informasi seluruh program dan kegiatan kami.</p></section>
       <section className="program-upcoming section-pad"><div className="program-section-heading"><div><span className="program-overline">01 / UPCOMING EVENTS</span><h2>What's coming <em>next.</em></h2></div><span className="program-status">COMING SOON</span></div><div className="program-coming-card"><div><span className="program-card-index">BASEERA · FIRST JOURNEY</span><h3>Our first event<br/><em>is on its way.</em></h3><p>Informasi acara pertama BASEERA akan diumumkan di sini. Nantikan detail kegiatan, jadwal, lokasi, dan informasi pendaftarannya.</p><span className="program-card-status">DETAILS WILL BE ANNOUNCED SOON</span></div><div className="program-coming-art" aria-hidden="true"><span>✳</span><b>01</b></div></div></section>
