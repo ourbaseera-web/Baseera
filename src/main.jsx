@@ -175,27 +175,27 @@ function SectionIntro({number,label,title,children,id}) {
 }
 function About() {
   return <section className="about section-pad" id="tentang"><SectionIntro number="01" label="TENTANG BASEERA" title={<>Ruang untuk belajar,<br/><em>bertumbuh, dan bergerak.</em></>}>
-    <p>BASEERA merupakan sebuah ruang gerak dakwah yang berangkat dari iman, ilmu, dan kepedulian terhadap kebutuhan umat.</p>
-    <p>Kami hadir sebagai ruang bagi setiap individu untuk belajar, bertumbuh, dan menemukan perspektif dalam menjalani kehidupan. Melalui pendekatan dakwah yang edukatif, komunikatif, dan inklusif, BASEERA berupaya menghadirkan nilai-nilai Islam dengan cara yang dekat, relevan, dan mudah dipahami oleh berbagai kalangan.</p>
-    <p>Bagi kami, dakwah bukan sekadar menyampaikan pesan, melainkan juga tentang membersamai dan mendampingi.</p>
+    <p>BASEERA merupakan ruang gerak dakwah yang berlandaskan iman, ilmu, dan kepedulian terhadap kebutuhan umat.</p>
+    <p>Kami percaya bahwa setiap generasi membutuhkan ruang untuk mengenal, memahami, dan mendalami nilai-nilai Islam. Karena itu, BASEERA berupaya menghadirkan dakwah yang edukatif, komunikatif, dan inklusif agar pesan kebaikan dapat disampaikan dengan cara yang dekat dengan kehidupan.</p>
+    <p>Bagi BASEERA, dakwah bukan hanya tentang menyampaikan pengetahuan, tetapi juga membangun proses belajar, mendampingi perjalanan, dan mendorong lahirnya kebermanfaatan.</p>
     <p className="about-quote">“We believe that every journey of growth deserves a space to begin.”</p>
   </SectionIntro><div className="about-stamp"><span>بصيرة</span><strong>Look closer.<br/>Understand deeper.</strong><span className="stamp-cross">✳</span></div>
-    <div className="about-details"><article><span className="detail-label">LATAR BELAKANG</span><h3>Setiap perjalanan punya titik awal.</h3><p>Di tengah perkembangan zaman dan derasnya arus informasi, kebutuhan terhadap ruang belajar dan lingkungan yang mendukung pertumbuhan keislaman menjadi semakin penting.</p><p>Tidak setiap orang memulai perjalanan keilmuannya dari titik yang sama. Ada yang sedang mencari arah, ada yang baru mengenal dasar-dasar agama, dan ada pula yang ingin memperdalam pemahaman serta mengembangkan potensinya.</p><p>Berangkat dari kesadaran tersebut, BASEERA dibangun sebagai ruang yang berupaya mendekatkan ilmu, menghadirkan perspektif, dan membersamai setiap individu dalam perjalanan bertumbuh. Kami percaya bahwa setiap orang berhak mendapatkan kesempatan untuk belajar, bertanya, memahami, dan berkembang.</p></article>
-    <article><span className="detail-label">SEJARAH KAMI</span><h3>Berawal dari sebuah gagasan.</h3><p>BASEERA lahir dari sebuah gagasan untuk menghadirkan ruang dakwah yang tidak hanya berorientasi pada penyampaian materi, tetapi juga pada proses pendampingan dan pertumbuhan individu.</p><p>Gagasan ini kemudian berkembang menjadi sebuah gerakan yang mengintegrasikan edukasi, media, komunitas, dan berbagai kegiatan kolaboratif.</p><p>Dengan semangat untuk menghadirkan dakwah yang lebih dekat dan bermakna, BASEERA terus membangun fondasi, memperkuat identitas, dan mengembangkan kontribusi bagi masyarakat.</p><span className="established">ESTABLISHED · DECEMBER 2026</span></article></div>
+    <div className="about-details"><article><span className="detail-label">LATAR BELAKANG</span><h3>Setiap perjalanan punya titik awal.</h3><p>Di tengah perkembangan zaman dan derasnya arus informasi, kebutuhan terhadap ruang belajar dan lingkungan yang mendukung pertumbuhan keislaman menjadi semakin penting.</p><p>Tidak setiap orang memulai perjalanan keilmuannya dari titik yang sama. Ada yang sedang mencari arah, ada yang baru mengenal dasar-dasar agama, dan ada pula yang ingin memperdalam pemahaman serta mengembangkan potensinya.</p><p>Berangkat dari kebutuhan tersebut, BASEERA hadir dengan gagasan untuk mendekatkan ilmu, membuka ruang dialog, serta menghadirkan pendekatan dakwah yang relevan dengan kehidupan generasi masa kini.</p></article>
+    <article><span className="detail-label">SEJARAH KAMI</span><h3>Berawal dari sebuah gagasan.</h3><p>BASEERA lahir dari sebuah gagasan untuk menghadirkan ruang dakwah yang tidak hanya berorientasi pada penyampaian materi, tetapi juga pada proses pendampingan dan pertumbuhan individu.</p><p>Dari gagasan tersebut, BASEERA mulai membangun fondasi organisasi, merumuskan arah gerak, serta menyusun bidang-bidang yang akan menjadi ruang pengembangan kontribusinya.</p><p>Saat ini, BASEERA berada pada tahap awal perjalanannya. Dengan semangat untuk menghadirkan dakwah yang lebih dekat dan bermakna, kami terus menyiapkan langkah untuk bertumbuh dan memberikan manfaat bagi masyarakat.</p><span className="established">ESTABLISHED · DECEMBER 2026</span></article></div>
   </section>;
 }
 const meanings = [
   {title:'Inisial B — Basirah',subtitle:'Kejernihan pandangan',text:'Logo BASEERA terinspirasi dari inisial huruf B yang merepresentasikan Basirah: kejernihan pandangan dan kedalaman pemahaman.'},
   {title:'Dua Kitab Bertumpuk',subtitle:'Al-Qur’an dan Sunnah',text:'Dua kitab bertumpuk melambangkan Al-Qur’an dan Sunnah, rujukan utama yang menentukan arah dan langkah kami.'},
-  {title:'Dua Ruang',subtitle:'See the Unseen',text:'Dari luar, isi di dalam belum tampak jelas. Kita masuk untuk belajar hingga memperoleh makna yang utuh, lalu keluar untuk menyebarkan ilmu yang telah didapatkan.'}
+  {title:'Dua Ruang',subtitle:'See the Unseen',text:'Dua ruang menggambarkan perjalanan memahami sesuatu yang belum sepenuhnya terlihat. Kita masuk untuk belajar, menggali, dan menemukan pemahaman yang lebih utuh. Setelah itu, kita kembali keluar untuk membagikan ilmu dan menghadirkan manfaat bagi sekitar.'}
 ];
 function VisionMission() {
   const missions = [
-    'Menghadirkan edukasi dan dakwah yang relevan dengan kebutuhan generasi.',
-    'Mengembangkan potensi dan karakter melalui pembelajaran serta pendampingan.',
-    'Membangun ruang kebersamaan yang mendukung pertumbuhan individu.',
-    'Menggerakkan kolaborasi dan pengabdian untuk menghadirkan manfaat bagi masyarakat.',
-    'Menghadirkan dakwah dan edukasi yang relevan, kreatif, serta mudah dijangkau melalui media digital maupun kegiatan tatap muka.'
+    'Menghadirkan edukasi dan dakwah Islam yang relevan dengan kebutuhan generasi.',
+    'Mendukung pengembangan potensi, karakter, dan pemahaman keislaman melalui proses belajar dan pendampingan.',
+    'Menumbuhkan lingkungan kebersamaan yang terbuka, suportif, dan saling menguatkan.',
+    'Mendorong kolaborasi dan kepedulian sosial sebagai jalan menghadirkan manfaat bagi masyarakat.',
+    'Memanfaatkan media digital dan pertemuan langsung secara kreatif agar pesan edukasi dan dakwah dapat dijangkau lebih luas.'
   ];
   return <section className="vision-mission section-pad" id="visi-misi">
     <SectionIntro number="02" label="VISI & MISI" title={<>Arah yang kami tuju,<br/><em>langkah yang kami hidupi.</em></>} />
@@ -356,13 +356,13 @@ function Philosophy() {
   );
 }
 function Direction() {
-  return <><section className="motion section-pad" id="arah-gerak"><SectionIntro number="04" label="ARAH GERAK" title={<>Masuk untuk memahami.<br/><em>Keluar untuk berbagi.</em></>}><p>Filosofi dua ruang menjadi cara kami bergerak: belajar dengan sungguh-sungguh, meresapi makna, lalu membawa ilmu itu kembali ke tengah masyarakat.</p></SectionIntro>
-    <div className="motion-cards"><article className="motion-card motion-blue"><span className="card-number">01 / INWARD</span><div className="arch-symbol"><span>↓</span></div><h3>Masuk untuk<br/><em>Belajar.</em></h3><p>Memberi ruang untuk bertanya, mengkaji, dan memahami hingga makna yang utuh dapat ditemukan.</p><span className="card-foot">MENERIMA · MEMAHAMI</span></article>
-    <article className="motion-card motion-yellow"><span className="card-number">02 / OUTWARD</span><div className="arch-symbol"><span>↑</span></div><h3>Keluar untuk<br/><em>Menyebarkan.</em></h3><p>Mengubah pemahaman menjadi pesan, karya, dan kontribusi yang membawa manfaat.</p><span className="card-foot">BERBAGI · MEMBERI MANFAAT</span></article></div>
+  return <><section className="motion section-pad" id="arah-gerak"><SectionIntro number="04" label="ARAH GERAK" title={<>Dari pemahaman,<br/><em>menjadi kebermanfaatan.</em></>}><p>Bagi BASEERA, pemahaman tidak berhenti pada apa yang dipelajari. Nilai dan pengetahuan perlu diterapkan melalui proses pengembangan diri, karya, kolaborasi, serta kontribusi yang membawa manfaat bagi lingkungan sekitar.</p></SectionIntro>
+    <div className="motion-cards"><article className="motion-card motion-blue"><span className="card-number">01 / PENGEMBANGAN</span><div className="arch-symbol"><span>↓</span></div><h3>Belajar dan<br/><em>Mengembangkan.</em></h3><p>Mendorong proses belajar, memperluas wawasan, dan mengembangkan potensi melalui pendekatan edukatif serta pendampingan.</p><span className="card-foot">BELAJAR · BERTUMBUH</span></article>
+    <article className="motion-card motion-yellow"><span className="card-number">02 / KONTRIBUSI</span><div className="arch-symbol"><span>↑</span></div><h3>Berkarya dan<br/><em>Memberi Manfaat.</em></h3><p>Mendorong lahirnya gagasan, karya, kolaborasi, dan kepedulian yang dapat memberikan dampak positif bagi lingkungan sekitar.</p><span className="card-foot">BERKARYA · BERKONTRIBUSI</span></article></div>
   </section>
   <section className="principles section-pad"><SectionIntro number="05" label="PRINSIP & TUJUAN" title={<>Berpegang pada nilai,<br/><em>bergerak dengan arah.</em></>}/>
-    <div className="principle-grid"><article><span className="detail-label">PRINSIP KAMI / 01</span><h3>Al-Qur’an dan Sunnah sebagai Pedoman Arah</h3><p>Menjadikan Al-Qur’an dan Sunnah sebagai rujukan utama dalam menentukan arah, sikap, dan langkah.</p></article><article><span className="detail-label">PRINSIP KAMI / 02</span><h3>Mendampingi dan Membersamai, Bukan Menggurui</h3><p>Membangun ruang belajar yang hangat, terbuka, dan saling menguatkan dalam perjalanan bertumbuh.</p></article></div>
-    <div className="goals"><span className="detail-label">TUJUAN BASEERA</span><div><b>01</b><p>Menghadirkan pesan dakwah yang relevan di kanal digital maupun tatap muka, agar mudah diterima.</p></div><div><b>02</b><p>Menjadi ruang untuk belajar dan bertumbuh bersama.</p></div></div>
+    <div className="principle-grid"><article><span className="detail-label">PRINSIP KAMI / 01</span><h3>Al-Qur’an dan Sunnah sebagai Pedoman</h3><p>Menjadikan Al-Qur’an dan Sunnah sebagai landasan dalam membangun pemahaman, menentukan sikap, dan mengambil keputusan.</p></article><article><span className="detail-label">PRINSIP KAMI / 02</span><h3>Mendampingi dan Membersamai</h3><p>Mengedepankan pendekatan yang terbuka, komunikatif, dan saling menghargai dalam setiap proses pembelajaran.</p></article></div>
+    <div className="goals"><span className="detail-label">TUJUAN BASEERA</span><div><b>01</b><p><strong>Memperluas akses terhadap edukasi dan dakwah.</strong> Menghadirkan pendekatan pembelajaran melalui media digital maupun pertemuan langsung agar pengetahuan dan pesan kebaikan dapat dijangkau lebih luas.</p></div><div><b>02</b><p><strong>Mendorong lahirnya kontribusi positif.</strong> Membangun lingkungan yang mendukung individu untuk mengembangkan potensi, bekerja sama, dan mengambil bagian dalam kegiatan yang bermanfaat.</p></div></div>
   </section></>;
 }
 const departments = [
@@ -435,21 +435,21 @@ function Footer() {
 
 function ProgramTeaser() {
   return <section className="program-teaser section-pad" id="program">
-    <SectionIntro number="07" label="PROGRAM & EVENTS" title={<>A journey of growth<br/><em>begins somewhere.</em></>}>
-      <p>Ruang untuk belajar, bertumbuh, berkolaborasi, dan menghadirkan kebermanfaatan. Temukan berbagai program dan kegiatan BASEERA.</p>
+    <SectionIntro number="07" label="PROGRAM & EVENTS" title={<>Dari gagasan,<br/><em>menuju aksi.</em></>}>
+      <p>Kenali bidang pengembangan dan ruang kontribusi yang sedang disiapkan BASEERA.</p>
     </SectionIntro>
     <div className="program-teaser-panel">
-      <div className="program-teaser-copy"><span className="program-overline">PROGRAM &amp; INISIATIF · BASEERA</span><h3>Ruang untuk bertumbuh,<br/><em>bergerak, dan memberi arti.</em></h3><p>Melalui berbagai program dan inisiatif, BASEERA berupaya menghadirkan ruang untuk belajar, mengembangkan potensi, membangun kebersamaan, serta menebarkan kebermanfaatan bagi sesama.</p><a className="button button-coral" href="./program.html">Jelajahi Program Kami <span>↗</span></a></div>
+      <div className="program-teaser-copy"><span className="program-overline">PROGRAM &amp; INISIATIF · BASEERA</span><h3>Setiap gagasan punya<br/><em>ruang untuk diwujudkan.</em></h3><p>Jelajahi empat bidang pengembangan BASEERA dan temukan bagaimana kami merancang ruang belajar, kolaborasi, serta kontribusi.</p><a className="button button-coral" href="./program.html">Jelajahi Program Kami <span>↗</span></a></div>
 
     </div>
   </section>;
 }
 function ProgramPage() {
   const categories = [
-    { number: '01', title: 'Education', subtitle: 'Ruang belajar untuk memperluas wawasan dan memperdalam pemahaman.', symbol: '↗' },
-    { number: '02', title: 'Community', subtitle: 'Membangun kebersamaan dan lingkungan yang saling menguatkan.', symbol: '◎' },
-    { number: '03', title: 'Social Impact', subtitle: 'Menghadirkan kepedulian dan kontribusi nyata bagi sesama.', symbol: '✳' },
-    { number: '04', title: 'Digital Initiative', subtitle: 'Mengembangkan dakwah dan edukasi melalui ruang digital.', symbol: '⌘' }
+    { number: '01', title: 'Education', subtitle: 'Menghadirkan ruang edukasi dan pembelajaran untuk memperluas wawasan, memperdalam pemahaman keislaman, serta mengembangkan pengetahuan.', symbol: '↗' },
+    { number: '02', title: 'Community', subtitle: 'Mendorong terbentuknya lingkungan yang saling mendukung, memperkuat hubungan antarindividu, dan membuka kesempatan untuk tumbuh bersama.', symbol: '◎' },
+    { number: '03', title: 'Social Impact', subtitle: 'Mengembangkan inisiatif yang berangkat dari kepedulian terhadap lingkungan dan masyarakat, dengan orientasi pada kebermanfaatan.', symbol: '✳' },
+    { number: '04', title: 'Digital Initiative', subtitle: 'Memanfaatkan media dan teknologi digital untuk mengembangkan konten edukatif, menyampaikan pesan dakwah, dan memperluas jangkauan informasi.', symbol: '⌘' }
   ];
   return <div className="program-page">
     <header className="program-page-nav"><a className="wordmark" href="./" aria-label="Kembali ke beranda"><Mark size={32} frame={C.blue}/><span>aseera</span></a><a className="program-back-link" href="./">← Kembali ke Beranda</a></header>
@@ -458,7 +458,7 @@ function ProgramPage() {
         <div className="program-page-hero-copy">
           <span className="program-overline">RUANG GERAK BASEERA</span>
           <h1>Programs<br/><em>& Events.</em></h1>
-          <p>Tempat berbagai gagasan bertemu, potensi dikembangkan, dan langkah kebaikan dimulai.</p>
+          <p>Kenali bidang pengembangan, inisiatif, dan kegiatan yang menjadi bagian dari perjalanan BASEERA.</p>
           <a className="program-hero-link" href="#bidang-pengembangan">Jelajahi bidang <span>↓</span></a>
           <span className="program-hero-note">LEARN · GROW · CONTRIBUTE</span>
         </div>
@@ -466,8 +466,9 @@ function ProgramPage() {
       </section>
       <section className="program-page-intro section-pad">
         <span className="program-overline">A PLACE TO BEGIN</span>
-        <h2>Setiap langkah<br/><em>berawal dari ruang.</em></h2>
-        <p>BASEERA menghadirkan ruang untuk belajar, bertumbuh, membangun kebersamaan, dan memberi manfaat. Melalui program serta kegiatan yang kami kembangkan, kami ingin membuka kesempatan bagi lebih banyak orang untuk mengambil bagian dalam perjalanan kebaikan.</p>
+        <h2>Mengenal ruang<br/><em>pengembangan BASEERA.</em></h2>
+        <p>Program dan inisiatif BASEERA dirancang berdasarkan empat bidang pengembangan. Setiap bidang memiliki fokus yang berbeda, mulai dari edukasi, penguatan komunitas, kepedulian sosial, hingga pemanfaatan ruang digital.</p>
+        <p>Melalui bidang-bidang ini, BASEERA menyiapkan arah pengembangan kegiatan yang dapat disesuaikan dengan kebutuhan dan kesempatan.</p>
       </section>
       <section className="program-categories section-pad" id="bidang-pengembangan">
         <div className="program-category-heading"><div><span className="program-overline">01 / BIDANG PENGEMBANGAN</span><h2>Where ideas<br/><em>take shape.</em></h2></div><p>Empat ruang yang menjadi arah pengembangan program BASEERA. Bentuk kegiatannya akan tumbuh mengikuti kebutuhan dan kesempatan.</p></div>
@@ -482,13 +483,13 @@ function ProgramPage() {
           <div className="program-coming-copy">
             <span className="program-card-index">BASEERA · KEGIATAN PERDANA</span>
             <h3>Langkah pertama<br/><em>segera dimulai.</em></h3>
-            <p>Kami sedang menyiapkan kegiatan pertama BASEERA. Informasi mengenai konsep acara, waktu, tempat, dan pendaftaran akan diumumkan melalui halaman ini.</p>
+            <p>Saat ini, BASEERA sedang menyiapkan kegiatan perdananya. Informasi mengenai konsep kegiatan, jadwal, lokasi, serta mekanisme pendaftaran akan diumumkan melalui halaman ini.</p>
             <span className="program-card-status"><i/> INFORMASI SEGERA HADIR</span>
           </div>
           <div className="program-coming-art" aria-hidden="true"><span className="program-art-spark">✳</span><strong>01</strong><small>THE FIRST STEP</small></div>
         </article>
       </section>
-      <section className="program-join"><span className="program-overline">GROW WITH BASEERA</span><h2>Be part of<br/><em>the journey.</em></h2><p>Ingin mengenal BASEERA lebih dekat atau mendapatkan informasi tentang kegiatan kami?</p><a className="button button-coral" href="mailto:our.baseera@gmail.com?subject=Informasi%20Program%20BASEERA">Hubungi BASEERA <span>↗</span></a></section>
+      <section className="program-join"><span className="program-overline">GROW WITH BASEERA</span><h2>Temukan ruangmu.<br/><em>Jadilah bagian dari perjalanan.</em></h2><p>Ingin mengenal BASEERA lebih dekat, mengikuti kegiatan, atau menjajaki peluang kolaborasi? Kami terbuka untuk memulai percakapan.</p><a className="button button-coral" href="mailto:our.baseera@gmail.com?subject=Informasi%20Program%20BASEERA">Hubungi BASEERA <span>↗</span></a></section>
     </main>
     <footer className="program-page-footer"><a className="wordmark wordmark-light" href="./"><Mark size={30} frame={C.cream}/><span>aseera</span></a><span>© 2026 Digital System Baseera. All Right Reserved.</span><a href="./">Kembali ke Beranda ↑</a></footer>
   </div>;
