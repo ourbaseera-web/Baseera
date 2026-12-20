@@ -1860,12 +1860,7 @@ html, body { max-width:100%; overflow-x:clip; }
 }
 .program-page [data-program-reveal].is-visible { opacity:1; transform:translateY(0); }
 .program-category-card[data-program-reveal] { transition-delay:calc(var(--card-index,0) * 90ms); }
-.program-category-card { position:relative; isolation:isolate; overflow:hidden; }
-.program-category-card::before {
-  content:""; position:absolute; inset:0; z-index:-1; background:var(--honey);
-  transform:translateY(102%); transition:transform .45s cubic-bezier(.2,.7,.2,1);
-}
-.program-category-card:hover::before { transform:translateY(0); }
+.program-category-card { position:relative; overflow:hidden; }
 .program-category-card:hover .program-category-icon { transform:translateY(-5px) rotate(-8deg); }
 .program-category-icon { display:inline-block; transition:transform .35s ease,color .35s ease; }
 .program-category-card:hover .program-category-status b { transform:translate(4px,-4px); }
@@ -1884,8 +1879,8 @@ html, body { max-width:100%; overflow-x:clip; }
   content:"B"; position:absolute; z-index:-1; right:5%; bottom:-.42em; color:rgba(255,242,207,.045);
   font-size:clamp(260px,38vw,560px); line-height:1; font-weight:700; pointer-events:none;
 }
-.program-page-footer a:last-child { transition:color .25s ease,transform .25s ease; }
-.program-page-footer a:last-child:hover { color:var(--honey); transform:translateY(-3px); }
+.program-page-footer a:last-child { transition:transform .25s ease; }
+.program-page-footer a:last-child:hover { transform:translateY(-3px); }
 @keyframes program-title-mask { to { clip-path:inset(0 0 0 0); } }
 @keyframes program-hero-enter { to { opacity:1; transform:translateY(0); } }
 @keyframes program-orbit { to { rotate:360deg; } }
@@ -1898,7 +1893,6 @@ html, body { max-width:100%; overflow-x:clip; }
   .program-page [data-program-reveal] { transform:translateY(22px); }
 }
 @media (hover:none) {
-  .program-category-card:hover::before { transform:translateY(0); }
   .program-category-card:hover { transform:none; }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -1906,5 +1900,4 @@ html, body { max-width:100%; overflow-x:clip; }
   .program-hero-link span,.program-card-status i { animation:none !important; }
   .program-page-hero h1,.program-hero-enter { opacity:1; clip-path:none; transform:none; animation:none !important; }
   .program-page [data-program-reveal] { opacity:1; transform:none; transition:none !important; }
-  .program-category-card::before { display:none; }
 }
