@@ -1968,3 +1968,10 @@ html, body { max-width:100%; overflow-x:clip; }
   }
   .goals p { font-size: 14px; }
 }
+
+/* HP: ukuran penjelasan Filosofi Logo disamakan dengan daftar Misi (14px). */
+@media (max-width: 720px) {
+  .philosophy .meaning-copy p { font-size: 14px; line-height: 1.7; }
+  .philosophy .meaning-copy strong { font-size: 17px; }
+  .philosophy .meaning-copy small { font-size: 13px; }
+}
