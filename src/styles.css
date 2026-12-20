@@ -1918,3 +1918,53 @@ html, body { max-width:100%; overflow-x:clip; }
   padding: 18px 20px;
   margin-bottom: 12px;
 }
+
+
+/* Principles & Goals: cream section, yellow principle panels, mission-style goal rows. */
+.principles {
+  background: var(--barley) !important;
+}
+.principle-grid article {
+  background: var(--honey) !important;
+}
+.goals > div {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 22px;
+  gap: 16px;
+  align-items: center;
+  margin: 0;
+  padding: 20px 0;
+  background: transparent !important;
+  border: 0;
+  border-bottom: 1px solid rgba(15,60,101,.3);
+}
+.goals > div:first-of-type {
+  border-top: 1px solid rgba(15,60,101,.45);
+}
+.goals > div::after {
+  content: "↗";
+  color: var(--coral);
+  font-size: 20px;
+  transition: transform .25s ease;
+}
+.goals > div:hover::after {
+  transform: translate(3px,-3px);
+}
+.goals b {
+  color: var(--coral);
+  font-size: 14px;
+}
+.goals p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 650px;
+}
+@media (max-width: 720px) {
+  .goals > div {
+    grid-template-columns: 34px minmax(0,1fr) 16px;
+    gap: 10px;
+    padding: 17px 0;
+  }
+  .goals p { font-size: 14px; }
+}
