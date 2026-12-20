@@ -1975,3 +1975,56 @@ html, body { max-width:100%; overflow-x:clip; }
   .philosophy .meaning-copy strong { font-size: 17px; }
   .philosophy .meaning-copy small { font-size: 13px; }
 }
+
+/* ===== Perapian tampilan HP ===== */
+@media (max-width: 720px) {
+  /* Jarak antarbagian: dikurangi agar halaman tidak terlalu panjang */
+  .section-pad { padding-top: 60px; padding-bottom: 60px; }
+
+  /* Judul: kerapatan huruf dilonggarkan supaya tidak saling menempel */
+  .section-intro h2,
+  .program-page-intro h2,
+  .program-coming-copy h3,
+  .program-join h2,
+  .program-page-hero h1 { letter-spacing: -.035em; }
+  .about-details h3,
+  .principle-grid h3,
+  .vm-mission-heading h3,
+  .motion-card h3,
+  .program-teaser-copy h3,
+  .collaboration h2 { letter-spacing: -.03em; }
+
+  /* Judul besar halaman Program: tidak mepet/terpotong di HP sempit */
+  .program-page-intro h2,
+  .program-coming-copy h3 { font-size: clamp(30px, 9vw, 40px); line-height: 1.08; }
+  .program-join h2 { font-size: clamp(38px, 11.5vw, 50px); line-height: 1.02; }
+  .program-category-heading h2,
+  .program-section-heading h2 { overflow-wrap: break-word; }
+
+  /* Ukuran teks seragam: paragraf isi 15px, daftar 14px */
+  .about .intro-body p,
+  .about-details p,
+  .principle-grid p,
+  .motion-card p,
+  .collaboration p { font-size: 15px; line-height: 1.8; }
+  .program-teaser-copy p,
+  .program-page-intro p,
+  .program-page-hero-copy p,
+  .program-category-heading p,
+  .program-coming-copy p,
+  .program-join p { font-size: 14px; line-height: 1.8; }
+  .program-category-card p { font-size: 13px; line-height: 1.7; }
+  .program-category-foot { font-size: 10px; }
+  .program-back-link { font-size: 12px; padding: 10px 0; }
+  .program-page-footer > span,
+  .program-page-footer a:last-child { font-size: 12px; }
+
+  /* Kolaborasi: ikon di atas, teks memakai seluruh lebar */
+  .collaboration { grid-template-columns: 1fr; gap: 22px; }
+  .collaboration > .button { grid-column: 1; justify-self: start; }
+
+  /* Footer: kontak selebar layar agar alamat/email tidak sesak */
+  .footer-main { row-gap: 38px; column-gap: 20px; }
+  .footer-contact { grid-column: 1 / -1; }
+  .footer-bottom span { font-size: 11.5px; letter-spacing: .3px; }
+}
