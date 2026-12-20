@@ -367,8 +367,8 @@ function Direction() {
 }
 const departments = [
   { name:'Event & Production', chief:'Tsaqif Ibrahimovic', members:['Ravi Ramadhan Aviantara Pakaya','Shidqie Kamil Muhammad','Arkaan Muhammad Hafiizh Shabri','Maslamah Syafiq Basalamah'] },
-  { name:'Resources & Logistics', chief:'Muhammad Hafiz Putra Susanto', members:['Amirulhafizh Muhammad Fatih Darul','M. Khikam Muzadi'] },
-  { name:'Public Relations', chief:"Muhammad Rafi' Syahid Putra", members:['Naufal Fakhri Maulana','Abdullah Umair','Roshan Kalevi','Muhammad Kinza'] },
+  { name:'Logistics & Resources', chief:'Muhammad Hafiz Putra Susanto', members:['Amirulhafizh Muhammad Fatih Darul','M. Khikam Muzadi'] },
+  { name:'Public Relations', chief:"Muhammad Rafi Syahid", members:['Naufal Fakhri Maulana','Abdullah Umair','Roshan Kalevi','Muhammad Kinza'] },
   { name:'Creative & Media', chief:'Muhammad Rafi Aulia', members:['Muhammad Haikal','Hikam A’thoillah Al Hakim','Gigar Muhammad Razzan','Haikal Baihakki'] },
   { name:'Digital System', chief:'Haziq Jiratullah', members:['Bhekti Nugroho S','Putra Pandega Halu'] }
 ];
@@ -378,11 +378,16 @@ function Leadership() {
   const toggleDept = (name) => setOpenDept((prev) => (prev === name ? null : name));
   const toggleExec = (role) => setOpenExec((prev) => (prev === role ? null : role));
   useEffect(() => {
-    if (!openDept) return undefined;
-    const closeOnEscape = (event) => { if (event.key === 'Escape') setOpenDept(null); };
+    if (!openDept && !openExec) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setOpenDept(null);
+        setOpenExec(null);
+      }
+    };
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [openDept]);
+  }, [openDept, openExec]);
   return (
     <section className="leadership section-pad" id="kepengurusan">
       <SectionIntro number="06" label="PEOPLE BEHIND BASEERA" title={<>Digerakkan oleh<br/><em>semangat dan kebersamaan.</em></>}><p>Kenali tim yang mengemban amanah, mengambil peran, dan berjalan bersama dalam perjalanan BASEERA.</p></SectionIntro>
