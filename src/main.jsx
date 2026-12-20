@@ -459,7 +459,7 @@ function ProgramPage() {
           <span className="program-overline">RUANG GERAK BASEERA</span>
           <h1>Programs<br/><em>& Events.</em></h1>
           <p>Tempat berbagai gagasan bertemu, potensi dikembangkan, dan langkah kebaikan dimulai.</p>
-          <a className="program-hero-link" href="#program-unggulan">Jelajahi kegiatan <span>↓</span></a>
+          <a className="program-hero-link" href="#bidang-pengembangan">Jelajahi bidang <span>↓</span></a>
           <span className="program-hero-note">LEARN · GROW · CONTRIBUTE</span>
         </div>
         <div className="program-hero-index" aria-hidden="true"><span>BASEERA</span><strong>01</strong><span>OUR JOURNEY</span></div>
@@ -469,9 +469,13 @@ function ProgramPage() {
         <h2>Setiap langkah<br/><em>berawal dari ruang.</em></h2>
         <p>BASEERA menghadirkan ruang untuk belajar, bertumbuh, membangun kebersamaan, dan memberi manfaat. Melalui program serta kegiatan yang kami kembangkan, kami ingin membuka kesempatan bagi lebih banyak orang untuk mengambil bagian dalam perjalanan kebaikan.</p>
       </section>
+      <section className="program-categories section-pad" id="bidang-pengembangan">
+        <div className="program-category-heading"><div><span className="program-overline">01 / BIDANG PENGEMBANGAN</span><h2>Where ideas<br/><em>take shape.</em></h2></div><p>Empat ruang yang menjadi arah pengembangan program BASEERA. Bentuk kegiatannya akan tumbuh mengikuti kebutuhan dan kesempatan.</p></div>
+        <div className="program-category-grid">{categories.map((item)=><article className="program-category-card" key={item.number}><div className="program-category-top"><span className="program-category-number">{item.number}</span><span className="program-category-icon">{item.symbol}</span></div><h3>{item.title}</h3><p>{item.subtitle}</p><span className="program-category-status">AREA OF GROWTH <b>↗</b></span></article>)}</div>
+      </section>
       <section className="program-upcoming section-pad" id="program-unggulan">
         <div className="program-section-heading">
-          <div><span className="program-overline">01 / KEGIATAN TERDEKAT</span><h2>Something meaningful<br/><em>is on its way.</em></h2></div>
+          <div><span className="program-overline">02 / KEGIATAN TERDEKAT</span><h2>Something meaningful<br/><em>is on its way.</em></h2></div>
           <span className="program-status">COMING SOON</span>
         </div>
         <article className="program-coming-card">
@@ -483,16 +487,6 @@ function ProgramPage() {
           </div>
           <div className="program-coming-art" aria-hidden="true"><span className="program-art-spark">✳</span><strong>01</strong><small>THE FIRST STEP</small></div>
         </article>
-      </section>
-      <section className="program-categories section-pad">
-        <div className="program-category-heading"><div><span className="program-overline">02 / BIDANG PENGEMBANGAN</span><h2>Where ideas<br/><em>take shape.</em></h2></div><p>Empat ruang yang menjadi arah pengembangan program BASEERA. Bentuk kegiatannya akan tumbuh mengikuti kebutuhan dan kesempatan.</p></div>
-        <div className="program-category-grid">{categories.map((item)=><article className="program-category-card" key={item.number}><div className="program-category-top"><span className="program-category-number">{item.number}</span><span className="program-category-icon">{item.symbol}</span></div><h3>{item.title}</h3><p>{item.subtitle}</p><span className="program-category-status">AREA OF GROWTH <b>↗</b></span></article>)}</div>
-      </section>
-      <section className="program-updates section-pad">
-        <div className="program-updates-grid">
-          <div><span className="program-overline">03 / KABAR BASEERA</span><h2>Stay close<br/><em>to the journey.</em></h2><p>Informasi, pengumuman, dan cerita dari perjalanan BASEERA akan kami bagikan di sini seiring berjalannya kegiatan.</p></div>
-          <div className="program-updates-empty"><span>✳</span><strong>Ruang informasi sedang disiapkan.</strong><small>Belum ada pembaruan untuk ditampilkan. Sampai saat itu, nantikan kabar berikutnya dari BASEERA.</small></div>
-        </div>
       </section>
       <section className="program-join"><span className="program-overline">GROW WITH BASEERA</span><h2>Be part of<br/><em>the journey.</em></h2><p>Ingin mengenal BASEERA lebih dekat atau mendapatkan informasi tentang kegiatan kami?</p><a className="button button-coral" href="mailto:our.baseera@gmail.com?subject=Informasi%20Program%20BASEERA">Hubungi BASEERA <span>↗</span></a></section>
     </main>
