@@ -458,31 +458,51 @@ function ProgramPage() {
     { number: '03', title: 'Social Impact', subtitle: 'Mengembangkan inisiatif yang berangkat dari kepedulian terhadap lingkungan dan masyarakat, dengan orientasi pada kebermanfaatan.', symbol: '✳' },
     { number: '04', title: 'Digital Initiative', subtitle: 'Memanfaatkan media dan teknologi digital untuk mengembangkan konten edukatif, menyampaikan pesan dakwah, dan memperluas jangkauan informasi.', symbol: '⌘' }
   ];
+  useEffect(() => {
+    const page = document.querySelector('.program-page');
+    if (!page) return undefined;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    page.classList.add('program-motion-ready');
+    if (reduced || !('IntersectionObserver' in window)) {
+      page.querySelectorAll('[data-program-reveal]').forEach((el) => el.classList.add('is-visible'));
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -45px 0px' });
+    page.querySelectorAll('[data-program-reveal]').forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
   return <div className="program-page">
     <a className="skip-link" href="#program-main-content">Lewati ke konten utama</a>
     <header className="program-page-nav"><a className="wordmark" href="./" aria-label="Kembali ke beranda"><Mark size={32} frame={C.blue}/><span>aseera</span></a><a className="program-back-link" href="./">← Kembali ke Beranda</a></header>
     <main id="program-main-content" tabIndex="-1">
-      <section className="program-page-hero program-page-hero-text-only">
+      <section className="program-page-hero program-page-hero-text-only program-hero-animated">
         <div className="program-page-hero-copy">
-          <span className="program-overline">RUANG GERAK BASEERA</span>
-          <h1>Programs<br/><em>& Events.</em></h1>
-          <p>Kenali bidang pengembangan, inisiatif, dan kegiatan yang menjadi bagian dari perjalanan BASEERA.</p>
-          <a className="program-hero-link" href="#bidang-pengembangan">Jelajahi bidang <span>↓</span></a>
+          <span className="program-overline program-hero-enter">RUANG GERAK BASEERA</span>
+          <h1 className="program-title-reveal">Programs<br/><em>&amp; Events.</em></h1>
+          <p className="program-hero-enter">Kenali bidang pengembangan, inisiatif, dan kegiatan yang menjadi bagian dari perjalanan BASEERA.</p>
+          <a className="program-hero-link program-hero-enter" href="#bidang-pengembangan">Jelajahi bidang <span>↓</span></a>
           <span className="program-hero-note">LEARN · GROW · CONTRIBUTE</span>
         </div>
         <div className="program-hero-index" aria-hidden="true"><span>BASEERA</span><strong>01</strong><span>OUR JOURNEY</span></div>
       </section>
-      <section className="program-page-intro section-pad">
+      <section className="program-page-intro section-pad" data-program-reveal>
         <span className="program-overline">A PLACE TO BEGIN</span>
         <h2>Mengenal ruang<br/><em>pengembangan BASEERA.</em></h2>
         <p>Program dan inisiatif BASEERA dirancang berdasarkan empat bidang pengembangan. Setiap bidang memiliki fokus yang berbeda, mulai dari edukasi, penguatan komunitas, kepedulian sosial, hingga pemanfaatan ruang digital.</p>
         <p>Melalui bidang-bidang ini, BASEERA menyiapkan arah pengembangan kegiatan yang dapat disesuaikan dengan kebutuhan dan kesempatan.</p>
       </section>
-      <section className="program-categories section-pad" id="bidang-pengembangan">
+      <section className="program-categories section-pad" id="bidang-pengembangan" data-program-reveal>
         <div className="program-category-heading"><div><span className="program-overline">01 / BIDANG PENGEMBANGAN</span><h2>Where ideas<br/><em>take shape.</em></h2></div><p>Empat ruang yang menjadi arah pengembangan program BASEERA. Bentuk kegiatannya akan tumbuh mengikuti kebutuhan dan kesempatan.</p></div>
-        <div className="program-category-grid">{categories.map((item)=><article className="program-category-card" key={item.number}><div className="program-category-top"><span className="program-category-number">{item.number}</span><span className="program-category-icon">{item.symbol}</span></div><h3>{item.title}</h3><p>{item.subtitle}</p><span className="program-category-status">AREA OF GROWTH <b>↗</b></span></article>)}</div>
+        <div className="program-category-grid">{categories.map((item)=><article className="program-category-card" key={item.number} style={{ "--card-index": Number(item.number) - 1 }} data-program-reveal><div className="program-category-top"><span className="program-category-number">{item.number}</span><span className="program-category-icon">{item.symbol}</span></div><h3>{item.title}</h3><p>{item.subtitle}</p><span className="program-category-status">AREA OF GROWTH <b>↗</b></span></article>)}</div>
       </section>
-      <section className="program-upcoming section-pad" id="program-unggulan">
+      <section className="program-upcoming section-pad" id="program-unggulan" data-program-reveal>
         <div className="program-section-heading">
           <div><span className="program-overline">02 / KEGIATAN TERDEKAT</span><h2>Something meaningful<br/><em>is on its way.</em></h2></div>
           <span className="program-status">COMING SOON</span>
@@ -497,7 +517,7 @@ function ProgramPage() {
           <div className="program-coming-art" aria-hidden="true"><span className="program-art-spark">✳</span><strong>01</strong><small>THE FIRST STEP</small></div>
         </article>
       </section>
-      <section className="program-join"><span className="program-overline">GROW WITH BASEERA</span><h2>Temukan ruangmu.<br/><em>Jadilah bagian dari perjalanan.</em></h2><p>Ingin mengenal BASEERA lebih dekat, mengikuti kegiatan, atau menjajaki peluang kolaborasi? Kami terbuka untuk memulai percakapan.</p><a className="button button-coral" href="mailto:our.baseera@gmail.com?subject=Informasi%20Program%20BASEERA">Hubungi BASEERA <span>↗</span></a></section>
+      <section className="program-join" data-program-reveal><span className="program-overline">GROW WITH BASEERA</span><h2>Temukan ruangmu.<br/><em>Jadilah bagian dari perjalanan.</em></h2><p>Ingin mengenal BASEERA lebih dekat, mengikuti kegiatan, atau menjajaki peluang kolaborasi? Kami terbuka untuk memulai percakapan.</p><a className="button button-coral" href="mailto:our.baseera@gmail.com?subject=Informasi%20Program%20BASEERA">Hubungi BASEERA <span>↗</span></a></section>
     </main>
     <footer className="program-page-footer"><a className="wordmark wordmark-light" href="./"><Mark size={30} frame={C.cream}/><span>aseera</span></a><span>© 2026 Digital System Baseera. All Right Reserved.</span><a href="./">Kembali ke Beranda ↑</a></footer>
   </div>;
