@@ -2028,3 +2028,37 @@ html, body { max-width:100%; overflow-x:clip; }
   .footer-contact { grid-column: 1 / -1; }
   .footer-bottom span { font-size: 11.5px; letter-spacing: .3px; }
 }
+
+/* ===== Penyelarasan ukuran teks: Program & Events = beranda (HP) ===== */
+@media (max-width: 720px) {
+  /* Setelah tulisan Arab dihapus, teks art-note tidak boleh ikut membesar */
+  .art-note span:first-child { font-size: inherit; }
+
+  /* Paragraf: samakan dengan beranda (15px) */
+  .program-teaser-copy p,
+  .program-page-intro p,
+  .program-page-hero-copy p,
+  .program-category-heading p,
+  .program-coming-copy p,
+  .program-join p { font-size: 15px; line-height: 1.8; }
+
+  /* Deskripsi kartu bidang: 13px jadi 14px, warna lebih pekat */
+  .program-category-card p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(15,60,101,.88);
+  }
+
+  /* Label kecil: samakan dengan label beranda (12px) */
+  .program-overline,
+  .program-status,
+  .program-hero-note,
+  .program-card-index,
+  .program-card-status,
+  .program-coming-art small,
+  .program-hero-index span,
+  .program-category-number { font-size: 12px; }
+
+  /* "AREA OF GROWTH": dari 7px jadi 10px (tidak 12px agar muat di kartu sempit) */
+  .program-category-status { font-size: 10px; letter-spacing: .5px; }
+}
