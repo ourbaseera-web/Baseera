@@ -1901,3 +1901,20 @@ html, body { max-width:100%; overflow-x:clip; }
   .program-page-hero h1,.program-hero-enter { opacity:1; clip-path:none; transform:none; animation:none !important; }
   .program-page [data-program-reveal] { opacity:1; transform:none; transition:none !important; }
 }
+
+
+/* PRINCIPLES & GOALS — restore the cream section with yellow content cards. */
+.principles {
+  background: var(--barley);
+  color: var(--midnight);
+}
+.principle-grid article {
+  background: var(--honey);
+}
+.goals > div {
+  background: var(--honey);
+  border: 1px solid var(--midnight);
+  border-bottom: 1px solid var(--midnight);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+}
