@@ -97,7 +97,7 @@ function Navbar() {
     <div className="site-progress" aria-hidden="true"><span style={{width: progress + '%'}}/></div>
     <div className="nav-inner">
       <Wordmark className="navbar-logo-target"/>
-      <nav className={open ? 'nav-links nav-open' : 'nav-links'} aria-label="Navigasi utama">
+      <nav id="primary-navigation" className={open ? 'nav-links nav-open' : 'nav-links'} aria-label="Navigasi utama">
         <div className="nav-pill-track" ref={trackRef}>
           <span
             className={`nav-pill-indicator${ind.placed ? ' is-placed' : ''}${ind.animated ? ' is-animated' : ''}`}
@@ -115,7 +115,7 @@ function Navbar() {
         </div>
         <a className="button button-coral nav-cta" href="#kolaborasi" onClick={closeMenu}>Mari Terhubung <span>↗</span></a>
       </nav>
-      <button className={open ? 'menu-toggle menu-toggle-open' : 'menu-toggle'} type="button" aria-label={open ? 'Tutup navigasi' : 'Buka navigasi'} aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button className={open ? 'menu-toggle menu-toggle-open' : 'menu-toggle'} type="button" aria-label={open ? 'Tutup navigasi' : 'Buka navigasi'} aria-controls="primary-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span/><span/>
       </button>
     </div>
@@ -459,8 +459,9 @@ function ProgramPage() {
     { number: '04', title: 'Digital Initiative', subtitle: 'Memanfaatkan media dan teknologi digital untuk mengembangkan konten edukatif, menyampaikan pesan dakwah, dan memperluas jangkauan informasi.', symbol: '⌘' }
   ];
   return <div className="program-page">
+    <a className="skip-link" href="#program-main-content">Lewati ke konten utama</a>
     <header className="program-page-nav"><a className="wordmark" href="./" aria-label="Kembali ke beranda"><Mark size={32} frame={C.blue}/><span>aseera</span></a><a className="program-back-link" href="./">← Kembali ke Beranda</a></header>
-    <main>
+    <main id="program-main-content" tabIndex="-1">
       <section className="program-page-hero program-page-hero-text-only">
         <div className="program-page-hero-copy">
           <span className="program-overline">RUANG GERAK BASEERA</span>
@@ -750,7 +751,7 @@ function App() {
     });
     return () => { observer.disconnect(); timers.forEach(window.clearTimeout); };
   }, []);
-  return <><CinematicIntro/><Navbar/><main><Hero/><About/><VisionMission/><Philosophy/><Direction/><Leadership/><ProgramTeaser/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
+  return <><a className="skip-link" href="#main-content">Lewati ke konten utama</a><CinematicIntro/><Navbar/><main id="main-content" tabIndex="-1"><Hero/><About/><VisionMission/><Philosophy/><Direction/><Leadership/><ProgramTeaser/><Collaboration/></main><Footer/><a className="back-to-top" href="#beranda" aria-label="Kembali ke atas">↑</a></>;
 }
 const isProgramPage = window.location.pathname.endsWith('/program.html');
 createRoot(document.getElementById('root')).render(<React.StrictMode>{isProgramPage ? <ProgramPage/> : <App/>}</React.StrictMode>);
