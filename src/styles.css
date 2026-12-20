@@ -535,13 +535,13 @@ body { color: var(--midnight); background: var(--barley); }
 
 /* BASEERA signature watermark — an outlined geometric B engraved into section backgrounds. */
 .about,.motion,.principles,.leadership {
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='500' viewBox='0 0 420 500'%3E%3Cg fill='none' stroke='%230F3C65' stroke-width='2.2' stroke-opacity='.10'%3E%3Cpath d='M105 55V445 M105 55H222C325 55 325 210 222 210H105 M105 210H242C360 210 360 445 242 445H105'/%3E%3Cpath d='M125 75V425 M125 75H218C298 75 298 190 218 190H125 M125 230H238C332 230 332 425 238 425H125'/%3E%3Cpath d='M72 35H255 M72 465H275' stroke-opacity='.07'/%3E%3Ccircle cx='105' cy='55' r='7'/%3E%3Ccircle cx='105' cy='445' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='500' viewBox='0 0 420 500'%3E%3Cg fill='none' stroke='%230F3C65' stroke-width='2.2' stroke-opacity='.10' stroke-linejoin='miter'%3E%3Cpath d='M45 55H376.5V445H45Z'/%3E%3Cpath d='M100.8 110.8H242.7A78 62.99 0 0 1 242.7 236.7H100.8Z M100.8 263.3H242.7A78 62.99 0 0 1 242.7 389.2H100.8Z'/%3E%3Cpath d='M20 35H300 M20 465H320' stroke-opacity='.07'/%3E%3Ccircle cx='45' cy='55' r='7'/%3E%3Ccircle cx='45' cy='445' r='7'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:right 7% center;
   background-size:clamp(220px,34vw,440px) auto;
 }
 .philosophy {
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='500' viewBox='0 0 420 500'%3E%3Cg fill='none' stroke='%23FFF2CF' stroke-width='2.2' stroke-opacity='.10'%3E%3Cpath d='M105 55V445 M105 55H222C325 55 325 210 222 210H105 M105 210H242C360 210 360 445 242 445H105'/%3E%3Cpath d='M125 75V425 M125 75H218C298 75 298 190 218 190H125 M125 230H238C332 230 332 425 238 425H125'/%3E%3Cpath d='M72 35H255 M72 465H275' stroke-opacity='.07'/%3E%3Ccircle cx='105' cy='55' r='7'/%3E%3Ccircle cx='105' cy='445' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='500' viewBox='0 0 420 500'%3E%3Cg fill='none' stroke='%23FFF2CF' stroke-width='2.2' stroke-opacity='.10' stroke-linejoin='miter'%3E%3Cpath d='M45 55H376.5V445H45Z'/%3E%3Cpath d='M100.8 110.8H242.7A78 62.99 0 0 1 242.7 236.7H100.8Z M100.8 263.3H242.7A78 62.99 0 0 1 242.7 389.2H100.8Z'/%3E%3Cpath d='M20 35H300 M20 465H320' stroke-opacity='.07'/%3E%3Ccircle cx='45' cy='55' r='7'/%3E%3Ccircle cx='45' cy='445' r='7'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:right 7% center;
   background-size:clamp(220px,34vw,440px) auto;
@@ -1292,7 +1292,7 @@ body { overflow-x: clip; }
 .vm-vision-copy { position: relative; z-index: 1; max-width: 760px; }
 .vm-index { display: block; margin-bottom: 22px; }
 .vm-vision-copy h3 { margin: 0; max-width: 760px; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.5; letter-spacing: -.8px; font-weight: 500; }
-.vm-vision-mark { position: absolute; right: -18px; bottom: -115px; color: rgba(255,242,207,.055); font-size: 330px; line-height: 1; font-weight: 700; pointer-events: none; }
+.vm-vision-mark { position: absolute; right: -18px; bottom: -115px; width: 250px; height: 294px; font-size: 0; color: transparent; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 85 100'%3E%3Cpath fill='%23FFF2CF' fill-opacity='.055' fill-rule='evenodd' d='M0 0H85V100H0Z M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z'/%3E%3C/svg%3E") center/contain no-repeat; pointer-events: none; }
 .vm-mission { display: grid; grid-template-columns: minmax(190px, .7fr) 1.3fr; gap: clamp(30px, 6vw, 85px); margin: 68px 0 0 180px; }
 .vm-mission-heading h3 { margin: 16px 0; font-size: clamp(25px, 2.5vw, 34px); line-height: 1.18; letter-spacing: -1.5px; }
 .vm-mission-heading h3 em { color: var(--coral); }
@@ -1308,7 +1308,7 @@ body { overflow-x: clip; }
   .vm-vision { grid-template-columns: 1fr; gap: 28px; margin-top: 38px; padding: 26px 22px; }
   .vm-vision-label { flex-direction: row; align-items: center; }
   .vm-vision-copy h3 { font-size: 20px; }
-  .vm-vision-mark { right: -8px; bottom: -65px; font-size: 210px; }
+  .vm-vision-mark { right: -8px; bottom: -65px; width: 160px; height: 188px; }
   .vm-mission { grid-template-columns: 1fr; gap: 24px; margin-top: 46px; }
   .vm-mission-heading h3 br { display: none; }
   .vm-mission-heading p { max-width: 420px; }
@@ -1876,8 +1876,8 @@ html, body { max-width:100%; overflow-x:clip; }
 .program-card-status i { animation:program-status-pulse 2.2s ease-in-out infinite; }
 .program-join { position:relative; isolation:isolate; overflow:hidden; }
 .program-join::after {
-  content:"B"; position:absolute; z-index:-1; right:5%; bottom:-.42em; color:rgba(255,242,207,.045);
-  font-size:clamp(260px,38vw,560px); line-height:1; font-weight:700; pointer-events:none;
+  content:""; position:absolute; z-index:-1; right:5%; bottom:-14%; width:clamp(200px,30vw,440px); aspect-ratio:85/100;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 85 100'%3E%3Cpath fill='%23FFF2CF' fill-opacity='.045' fill-rule='evenodd' d='M0 0H85V100H0Z M14.3 14.3H50.7A20 16.15 0 0 1 50.7 46.6H14.3Z M14.3 53.4H50.7A20 16.15 0 0 1 50.7 85.7H14.3Z'/%3E%3C/svg%3E") center/contain no-repeat; pointer-events:none;
 }
 .program-page-footer a:last-child { transition:transform .25s ease; }
 .program-page-footer a:last-child:hover { transform:translateY(-3px); }
